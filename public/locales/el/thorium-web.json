@@ -103,6 +103,19 @@
                     "trigger": "Περισσότερα διαστήματα"
                 }
             }
+        },
+        "preferences": {
+            "divinaSpreads": {
+                "label": "Προβολή δύο σελίδων δίπλα-δίπλα"
+            },
+            "divinaStripWidth": "Πλάτος λωρίδας",
+            "divinaQuality": {
+                "title": "Ποιότητα εικόνας",
+                "auto": "Αυτόματη",
+                "low": "Χαμηλή",
+                "high": "Υψηλή",
+                "max": "Μέγιστη"
+            }
         }
     },
     "audio": {
