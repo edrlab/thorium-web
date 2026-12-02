@@ -143,9 +143,9 @@
     "home": {
         "title": "Velkommen til Thorium Web",
         "description": [
-            "Thorium Web er en open-source web-læser til e-bøger, lydbøger og tegneserier, som alle kan køre.",
-            "Denne instans er designet til at understøtte læsning af bøger i det offentlige domæne og open-access bøger på nettet og vil i fremtiden tilbyde et API, der er specifikt rettet mod disse.",
-            "I mellemtiden udgiver vi nogle test-bøger, som kan bruges til at udforske hvad den er i stand til."
+            "Thorium Web er en webbaseret open-source platform til e-bøger, lydbøger og tegneserier, som alle kan tilgå.",
+            "Denne platform er designet til at understøtte læsning af offentligt tilgængelige publikationer på internettet og vil i fremtiden levere en API-løsning specifikt til dette.",
+            "I mellemtiden kan du tilgå et antal test-publikationer, så du kan opleve hvad platformen er i stand til."
         ]
     }
 }
