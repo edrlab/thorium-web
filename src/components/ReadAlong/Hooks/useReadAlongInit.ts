@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 
-import { getVoiceId, IReadAloudDefaults, PublicationGuidedNavigationProvider, ReadAloudListeners, ReadiumSpeechVoice } from "@readium/navigator";
+import { getVoiceId, IReadAloudDefaults, PublicationGuidedNavigationProvider, ReadAloudListeners, ReadiumSpeechPlaybackEngine, ReadiumSpeechVoice } from "@readium/navigator";
 
 import { ReadAlongConfig } from "@/components/Reader/StatefulReaderWrapper";
 
@@ -159,7 +159,7 @@ export const useReadAlongInit = ({
 
     const { publication } = visualNavigator;
     const provider = configRef.current?.provider?.(publication) ?? new PublicationGuidedNavigationProvider(publication, { generateFromMarkup });
-    const engine = configRef.current?.engine?.(publication);
+    const engineFactory = configRef.current?.engine;
     const { readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions } = configRef.current ?? {};
 
     let cancelled = false;
@@ -167,14 +167,30 @@ export const useReadAlongInit = ({
     // Fixed layout splits sentences into positioned text fragments
     const defaults: IReadAloudDefaults = { ...readAlongDefaults, reconstruct: isFXL, detachable, readFromPointer, startInViewport };
 
-    ReadAloudNavigatorLoad({ navigator: visualNavigator, listeners, preferences, defaults, provider, engine, keepAwake, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
-      // Same voices as the voice selector, an empty list leaves it unknown
-      const { publicationLanguage } = cache.current;
-      voices = await getVoices({ languages: publicationLanguage ? [publicationLanguage] : undefined });
-      if (cancelled) return;
-      syncVoiceControls();
-      dispatch(setReadAlongAnyVoiceHasBoundaries(voices.length > 0 ? voices.some((item) => getVoiceControls(item).boundary) : null));
-    });
+    const load = async () => {
+      let engine: ReadiumSpeechPlaybackEngine | undefined;
+      try {
+        engine = await engineFactory?.(publication);
+      } catch (error) {
+        console.warn("Read along:", error);
+        return;
+      }
+      if (cancelled) {
+        await engine?.destroy().catch((error) => console.warn("Read along:", error));
+        return;
+      }
+
+      ReadAloudNavigatorLoad({ navigator: visualNavigator, listeners, preferences, defaults, provider, engine, keepAwake, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
+        // Same voices as the voice selector, an empty list leaves it unknown
+        const { publicationLanguage } = cache.current;
+        voices = await getVoices({ languages: publicationLanguage ? [publicationLanguage] : undefined });
+        if (cancelled) return;
+        syncVoiceControls();
+        dispatch(setReadAlongAnyVoiceHasBoundaries(voices.length > 0 ? voices.some((item) => getVoiceControls(item).boundary) : null));
+      });
+    };
+
+    load();
 
     return () => {
       cancelled = true;

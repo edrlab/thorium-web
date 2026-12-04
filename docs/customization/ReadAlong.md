@@ -94,7 +94,7 @@ It applies when read along starts.
 The reader’s `readAlong` prop, for the `"epub"` and `"webPub"` profiles, replaces what the TS-Toolkit `ReadAloudNavigator` uses by default. Both are factories, called with the publication each time read along starts:
 
 - `provider`: returns the `GuidedNavigationProvider` giving what is read. It replaces the default one, so `generateFromMarkup` is then ignored.
-- `engine`: returns the `ReadiumSpeechPlaybackEngine` speaking it. Defaults to the TS-Toolkit’s Web Speech engine. A new engine is needed on each start, as it is destroyed when read along stops.
+- `engine`: returns the `ReadiumSpeechPlaybackEngine` speaking it, or a promise of it. Defaults to the TS-Toolkit’s Web Speech engine. A new engine is needed on each start, as it is destroyed when read along stops. If the promise rejects, read along doesn’t start.
 
 ```tsx
 <StatefulReaderWrapper
@@ -107,6 +107,38 @@ The reader’s `readAlong` prop, for the `"epub"` and `"webPub"` profiles, repla
   }}
 />
 ```
+
+### Mixing Speech Engines
+
+`@readium/speech`’s `RoutingEngineProvider` gives one engine speaking each utterance with the provider of its voice, for instance speech-server voices for some languages and Web Speech voices for others. Read along keeps the same engine when the language changes.
+
+```tsx
+import { FallbackEngineProvider, RoutingEngineProvider, SpeechServerEngineProvider, WebSpeechEngineProvider } from "@readium/speech";
+
+<StatefulReaderWrapper
+  profile="epub"
+  publication={ publication }
+  localDataKey={ localDataKey }
+  readAlong={{
+    engine: async () => {
+      const provider = new RoutingEngineProvider({
+        providers: [
+          new FallbackEngineProvider({
+            primary: new SpeechServerEngineProvider({ endpoints: { voices: "…", synthesize: "…", service: "…" } }),
+            fallback: new WebSpeechEngineProvider()
+          }),
+          new WebSpeechEngineProvider()
+        ]
+      });
+      return await provider.createEngine();
+    }
+  }}
+/>
+```
+
+- The voice list combines every provider’s voices, and stored `voice` preferences keep the ids `getVoiceId()` returns.
+- The order of `providers` decides which one speaks a voice id several of them list.
+- `@readium/speech` must be the version the TS-Toolkit navigator uses.
 
 ## Navigator Configuration
 

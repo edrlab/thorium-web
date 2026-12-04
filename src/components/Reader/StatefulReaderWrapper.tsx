@@ -70,7 +70,7 @@ export interface SettingsStorage {
 export interface ReadAlongConfig {
   provider?: (publication: Publication) => GuidedNavigationProvider;
   // Called on each start, as the read-aloud navigator destroys its engine when it stops
-  engine?: (publication: Publication) => ReadiumSpeechPlaybackEngine;
+  engine?: (publication: Publication) => ReadiumSpeechPlaybackEngine | Promise<ReadiumSpeechPlaybackEngine>;
   readFromPointerRules?: ReadFromPointerRule[];
   contextualizationOverrides?: ContextualizationOverrides;
   segmentationOverrides?: SegmentationOverrides;
