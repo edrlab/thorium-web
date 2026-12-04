@@ -358,6 +358,7 @@ In both the mini and expanded players.
 
 - `.thorium_web_readAlong_skipBackwardButton` - Previous sentence button
 - `.thorium_web_readAlong_playPauseButton` - Play/pause button
+- `.thorium_web_readAlong_playPauseButtonLoading` - Added to the mini player’s play/pause button while read along is loading or waiting for speech, drawing a ring around it
 - `.thorium_web_readAlong_skipForwardButton` - Next sentence button
 
 #### Custom Properties

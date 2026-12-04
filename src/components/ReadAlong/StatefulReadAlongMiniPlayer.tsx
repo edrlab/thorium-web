@@ -134,7 +134,7 @@ export const StatefulReadAlongMiniPlayer = ({
           className={ readAlongStyles.miniPlayerPlaybackControls }
           aria-label={ t("audio.player.controls") }
           skipBackward={ <StatefulSkipBackwardButton className={ readAlongStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
-          playPause={ <StatefulPlayPauseButton ref={ playPauseRef } className={ readAlongStyles.playPauseButton } isDisabled={ isDisabled } /> }
+          playPause={ <StatefulPlayPauseButton ref={ playPauseRef } className={ readAlongStyles.playPauseButton } loadingClassName={ readAlongStyles.playPauseButtonLoading } isDisabled={ isDisabled } /> }
           skipForward={ <StatefulSkipForwardButton className={ readAlongStyles.skipForwardButton } isDisabled={ isDisabled } /> }
         />
       }

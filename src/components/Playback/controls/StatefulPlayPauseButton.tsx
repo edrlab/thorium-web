@@ -14,11 +14,25 @@ import { useI18n } from "@/i18n/useI18n";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setImmersive, setUserNavigated } from "@/lib/readerReducer";
 
-export const StatefulPlayPauseButton = ({ ref, id, className, isDisabled }: { ref?: Ref<HTMLButtonElement>, id?: string, className: string, isDisabled?: boolean }) => {
+import classNames from "classnames";
+
+export const StatefulPlayPauseButton = ({ 
+  ref, 
+  id, 
+  className, 
+  loadingClassName, 
+  isDisabled 
+}: { 
+  ref?: Ref<HTMLButtonElement>, 
+  id?: string, 
+  className: string, 
+  loadingClassName?: string, 
+  isDisabled?: boolean 
+}) => {
   const { t } = useI18n();
   const { playback } = useNavigator();
   const { play, pause } = playback;
-  const { isPlaying } = usePlaybackStatus();
+  const { isPlaying, isLoading } = usePlaybackStatus();
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
   const dispatch = useAppDispatch();
 
@@ -42,7 +56,7 @@ export const StatefulPlayPauseButton = ({ ref, id, className, isDisabled }: { re
       isDisabled={ isDisabled }
       aria-label={ isPlaying ? t("reader.playback.actions.pause") : t("reader.playback.actions.play") }
       tooltipLabel={ isPlaying ? t("reader.playback.actions.pause") : t("reader.playback.actions.play") }
-      className={ className }
+      className={ classNames(className, isLoading && loadingClassName) }
     >
       {isPlaying ? (
         <PauseIcon aria-hidden="true" focusable="false" />

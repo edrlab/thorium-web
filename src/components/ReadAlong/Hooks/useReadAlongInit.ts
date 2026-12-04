@@ -10,7 +10,7 @@ import { ReadAloudNavigatorLoadProps, useReadAloudNavigator } from "@/core/Hooks
 import { useReadAlongPreferences } from "@/preferences/hooks/useReadAlongPreferences";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
-import { resetReadAlongPlayer, setReadAlongAnyVoiceHasBoundaries, setReadAlongDetached, setReadAlongNavigationLocked, setReadAlongNavigatorVoice, setReadAlongStatus, setReadAlongVoiceControls } from "@/lib/readAlongPlayerReducer";
+import { resetReadAlongPlayer, setReadAlongAnyVoiceHasBoundaries, setReadAlongDetached, setReadAlongNavigationLocked, setReadAlongNavigatorVoice, setReadAlongStatus, setReadAlongVoiceControls, setReadAlongWaiting } from "@/lib/readAlongPlayerReducer";
 import { useReadAlongState } from "./useReadAlongState";
 import { useReadAlongStatelessCache } from "./useReadAlongStatelessCache";
 import { useReadAlongLanguage } from "./useReadAlongLanguage";
@@ -148,6 +148,7 @@ export const useReadAlongInit = ({
         dispatch(setReadAlongNavigationLocked(!isDetachable() && (state === "playing" || state === "loading")));
         syncVoiceControls();
       },
+      waiting: (isWaiting) => dispatch(setReadAlongWaiting(isWaiting)),
       detachedChanged: (detached) => dispatch(setReadAlongDetached(detached)),
       voicesChanged: () => {
         dispatch(setReadAlongNavigatorVoice(getSetting("voice") ?? null));

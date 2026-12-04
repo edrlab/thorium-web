@@ -327,6 +327,28 @@
   padding: calc(var(--th-icon-size) * (1/8));
 }
 
+.playPauseButtonLoading {
+  position: relative;
+}
+
+.playPauseButtonLoading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-block-start-color: var(--th-theme-text);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: readAlongCoverSpin 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playPauseButtonLoading::after {
+    border-color: color-mix(in srgb, var(--th-theme-text) 40%, transparent);
+    animation: none;
+  }
+}
+
 .readAlongExpandedActions {
   display: flex;
   align-items: flex-start;

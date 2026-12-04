@@ -28,6 +28,7 @@ export interface ReadAlongPlayerReducerState {
   layout: ReadAlongLayout;
   metadata: ReadAlongMetadata | null;
   status: ReadAloudState;
+  isWaiting: boolean;
   isNavigationLocked: boolean;
   isDetached: boolean;
   voiceControls: ReadAlongVoiceControls;
@@ -43,6 +44,7 @@ const initialState: ReadAlongPlayerReducerState = {
   layout: "mini",
   metadata: null,
   status: "idle",
+  isWaiting: false,
   isNavigationLocked: false,
   isDetached: false,
   voiceControls: { boundary: true, speed: true, pitch: true },
@@ -64,6 +66,9 @@ export const readAlongPlayerSlice = createSlice({
     },
     setReadAlongStatus: (state, action: PayloadAction<ReadAloudState>) => {
       state.status = action.payload;
+    },
+    setReadAlongWaiting: (state, action: PayloadAction<boolean>) => {
+      state.isWaiting = action.payload;
     },
     setReadAlongNavigationLocked: (state, action: PayloadAction<boolean>) => {
       state.isNavigationLocked = action.payload;
@@ -102,6 +107,7 @@ export const {
   setReadAlongActive,
   setReadAlongLayout,
   setReadAlongStatus,
+  setReadAlongWaiting,
   setReadAlongNavigationLocked,
   setReadAlongDetached,
   setReadAlongVoiceControls,
