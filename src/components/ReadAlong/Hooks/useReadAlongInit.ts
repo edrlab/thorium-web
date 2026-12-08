@@ -14,28 +14,15 @@ import { resetReadAlongPlayer, setReadAlongAnyVoiceHasBoundaries, setReadAlongDe
 import { useReadAlongState } from "./useReadAlongState";
 import { useReadAlongStatelessCache } from "./useReadAlongStatelessCache";
 import { useReadAlongLanguage } from "./useReadAlongLanguage";
+import { useReadAlongMediaOverlay } from "./useReadAlongMediaOverlay";
 import { useReadAlongVerbosity } from "./useReadAlongVerbosity";
 import { useSleepTimerCountdown } from "../../Playback/actions/SleepTimer/hooks/useSleepTimerCountdown";
 import { getMainVoiceId } from "../helpers/getMainVoiceId";
-import { getVoiceControls } from "../helpers/getVoiceControls";
+import { getVoiceControls, mediaOverlayControls } from "../helpers/getVoiceControls";
+import { readAlongDefaults } from "../helpers/readAlongDefaults";
 import { getStoredVoices, toVoicePreference } from "../helpers/voicePreference";
 import { useHighlightPresets } from "../Settings/Highlight/hooks/useHighlightPresets";
 import { useProsodyPresets } from "../Settings/Prosody/hooks/useProsodyPresets";
-
-// Pinned rather than left to the navigator's own defaults
-const readAlongDefaults: IReadAloudDefaults = {
-  segmentation: "sentence",
-  format: "plain",
-  verbosity: "none",
-  mediaOverlay: true,
-  interruptions: {
-    abbreviation: "after",
-    biblioref: "never",
-    glossref: "never",
-    noteref: "after",
-    pagebreak: "never"
-  }
-};
 
 interface UseReadAlongInitProps {
   navigatorReady: boolean;
@@ -70,6 +57,7 @@ export const useReadAlongInit = ({
   const storedVoices = useAppSelector(state => state.readAlongSettings.voice);
   const languageOverride = useAppSelector(state => state.readAlongSettings.languageOverride);
   const mediaOverlay = useAppSelector(state => state.readAlongSettings.mediaOverlay);
+  const { classNames } = useReadAlongMediaOverlay();
   const voiceControls = useAppSelector(state => state.readAlongPlayer.voiceControls);
   const publicationLanguage = useReadAlongLanguage();
   const voice = useMemo(() => toVoicePreference(getStoredVoices(storedVoices), publicationLanguage), [storedVoices, publicationLanguage]);
@@ -91,6 +79,7 @@ export const useReadAlongInit = ({
     voice,
     languageOverride,
     mediaOverlay,
+    classNames,
     voiceControls,
     publicationLanguage
   );
@@ -132,13 +121,17 @@ export const useReadAlongInit = ({
     dispatch(resetReadAlongPlayer());
 
     let voices: ReadiumSpeechVoice[] = [];
+    let mediaOverlays: MediaOverlays | undefined;
 
     // The default voice is picked asynchronously by the engine, so it is only known once state changes
     const syncVoiceControls = () => {
-      const voiceId = getMainVoiceId(getSetting("voice"), cache.current.publicationLanguage);
-      const mainVoice = voices.find((item) => getVoiceId(item) === voiceId);
-      if (!mainVoice) return;
-      const voiceControls = getVoiceControls(mainVoice);
+      let voiceControls = mediaOverlayControls;
+      if (!mediaOverlays || !getSetting("mediaOverlay")) {
+        const voiceId = getMainVoiceId(getSetting("voice"), cache.current.publicationLanguage);
+        const mainVoice = voices.find((item) => getVoiceId(item) === voiceId);
+        if (!mainVoice) return;
+        voiceControls = getVoiceControls(mainVoice);
+      }
       const current = cache.current.voiceControls;
       if (current.boundary !== voiceControls.boundary || current.speed !== voiceControls.speed || current.pitch !== voiceControls.pitch) {
         dispatch(setReadAlongVoiceControls(voiceControls));
@@ -173,7 +166,6 @@ export const useReadAlongInit = ({
 
     const load = async () => {
       let engine: ReadiumSpeechPlaybackEngine | undefined;
-      let mediaOverlays: MediaOverlays | undefined;
       try {
         [engine, mediaOverlays] = await Promise.all([
           engineFactory?.(publication),

@@ -181,9 +181,9 @@ export type ReadAlongVerbositySettingsKey<K extends CustomizableKeys> =
 
 export interface ThReadAlongHighlightPresets<K extends CustomizableKeys = DefaultKeys> {
   order: Array<ThReadAlongHighlightPresetKeys>;
-  // None and custom are not included as they are special cases
+  // Authored, none and custom are not included as they are special cases
   keys: {
-    [key in Exclude<ThReadAlongHighlightPresetKeys, ThReadAlongHighlightPresetKeys.none | ThReadAlongHighlightPresetKeys.custom>]?: ThReadAlongHighlightPreset<K>;
+    [key in Exclude<ThReadAlongHighlightPresetKeys, ThReadAlongHighlightPresetKeys.authored | ThReadAlongHighlightPresetKeys.none | ThReadAlongHighlightPresetKeys.custom>]?: ThReadAlongHighlightPreset<K>;
   };
 }
 
@@ -500,7 +500,7 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
       [params.readAlong.settings.highlight.presets.order],
       params.readAlong.settings.highlight.presets.keys as Record<string, ThReadAlongHighlightPreset>,
       "readAlong.settings.highlight.presets",
-      ["none", "custom"]
+      ["authored", "none", "custom"]
     );
   }
 

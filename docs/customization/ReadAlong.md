@@ -321,7 +321,7 @@ readAlong: {
 
 `readAlong.settings.voice` configures the voice group, like the [text group](./Settings.md#text-optional). Use enum `ThReadAlongVoiceKeys` to reference its components:
 
-- `voice`: a list of the voices for the publication’s main language, sorted by the TS-Toolkit;
+- `voice`: a list of the voices for the publication’s main language, sorted by the TS-Toolkit. When the publication has media overlays, it starts with “Prerecorded voice”, picked by default, which reads them in place of speech. The choice is stored for the publication only;
 - `additionalVoices`: a collapsed “Additional languages” section with a list of voices for each other language of the publication, rendered only when its metadata declares several. Content in a language without a voice chosen is spoken with one the navigator picks;
 - `volume`, `pitch`: ranges, see [Keys](#keys);
 - `language`: whether to switch voices for passages in another language;
@@ -364,6 +364,7 @@ readAlong: {
 
 Presets set the sentence and word styles, using enum `ThReadAlongHighlightPresetKeys`:
 
+- `authored`: applies the class names of the publication’s media overlays, in place of the styles. It is shown only for fixed-layout EPUB with media overlays declaring an `activeClass`, picked by default, and disabled when a synthetic voice is picked, the stored preset showing and applying instead. It can’t be set in `keys`, and the choice is stored for the publication only;
 - `sentenceAndWord`: highlights the sentence and the word;
 - `sentence`: highlights the sentence only;
 - `word`: highlights the word only;
@@ -371,7 +372,7 @@ Presets set the sentence and word styles, using enum `ThReadAlongHighlightPreset
 - `none`: highlights nothing. It can’t be set in `keys`, as it has nothing to configure, but can be ordered or removed like the others;
 - `custom`: selected automatically when the user changes a style in the subpanel. It isn’t configured in `keys`, and is hidden when the subpanel has no style components.
 
-A preset needs word boundaries when, without its word style, it highlights nothing or matches another preset. With the defaults, these are `sentenceAndWord` and `word`. They are hidden when no voice for the publication’s language reports word boundaries, e.g. on Android, and disabled when the current voice doesn’t.
+A preset needs word boundaries when, without its word style, it highlights nothing or matches another preset. With the defaults, these are `sentenceAndWord` and `word`. They are hidden when no voice for the publication’s language reports word boundaries, e.g. on Android, and disabled when the current voice doesn’t. Media overlays always offer them, their text ranges being highlighted as words.
 
 ```typescript
 readAlong: {
@@ -387,6 +388,7 @@ readAlong: {
       ],
       presets: {
         order: [
+          ThReadAlongHighlightPresetKeys.authored,
           ThReadAlongHighlightPresetKeys.sentenceAndWord,
           ThReadAlongHighlightPresetKeys.sentence,
           ThReadAlongHighlightPresetKeys.word,

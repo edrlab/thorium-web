@@ -137,6 +137,8 @@ export interface ReadAlongSettingsReducerState {
   language: ReadAloudSettings["language"] | null;
   languageOverride: string | null;
   mediaOverlay: boolean | null;
+  // Whether the authored highlight preset was picked, kept apart from the presets of the other publications
+  classNames: boolean | null;
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
@@ -158,6 +160,7 @@ const initialState: ReadAlongSettingsReducerState = {
   language: null,
   languageOverride: null,
   mediaOverlay: null,
+  classNames: null,
   segmentation: null,
   pauseDuration: null,
   autoPause: null,
@@ -205,6 +208,9 @@ export const readAlongSettingsSlice = createSlice({
     },
     setReadAlongMediaOverlay: (state, action) => {
       state.mediaOverlay = action.payload
+    },
+    setReadAlongClassNames: (state, action) => {
+      state.classNames = action.payload
     },
     setReadAlongSegmentation: (state, action) => {
       state.segmentation = action.payload
@@ -302,6 +308,7 @@ export const {
   setReadAlongLanguage,
   setReadAlongLanguageOverride,
   setReadAlongMediaOverlay,
+  setReadAlongClassNames,
   setReadAlongSegmentation,
   setReadAlongPauseDuration,
   setReadAlongAutoPause,

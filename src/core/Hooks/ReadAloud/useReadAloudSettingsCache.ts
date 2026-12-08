@@ -21,6 +21,7 @@ export interface ReadAloudSettingsObject {
   voice: ReadAloudSettings["voice"] | null;
   primaryLanguageOverride: string | null;
   mediaOverlay: boolean | null;
+  classNames: boolean | null;
 }
 
 export interface ReadAloudSettingsCache {
@@ -43,7 +44,8 @@ export const useReadAloudSettingsCache = (
   wordStyle: ReadAloudSettings["wordStyle"] | null,
   voice: ReadAloudSettings["voice"] | null,
   languageOverride: string | null,
-  mediaOverlay: boolean | null
+  mediaOverlay: boolean | null,
+  classNames: boolean | null
 ) => {
   const cache = useRef<ReadAloudSettingsCache>({
     settings: {
@@ -63,6 +65,7 @@ export const useReadAloudSettingsCache = (
       voice,
       primaryLanguageOverride: languageOverride,
       mediaOverlay,
+      classNames,
     },
   });
 
@@ -84,6 +87,7 @@ export const useReadAloudSettingsCache = (
       voice,
       primaryLanguageOverride: languageOverride,
       mediaOverlay,
+      classNames,
     },
   }), [
     format,
@@ -102,6 +106,7 @@ export const useReadAloudSettingsCache = (
     voice,
     languageOverride,
     mediaOverlay,
+    classNames,
   ]);
 
   cache.current = memoizedCache;

@@ -65,6 +65,7 @@ const FIELD_SETTINGS: { [S in SettingsSlice]: Partial<Record<keyof RootState[S],
   },
   readAlongSettings: {
     autoPause: ThReadAlongKeys.autoPause,
+    classNames: ThReadAlongKeys.classNames,
     format: ThReadAlongKeys.format,
     highlight: ThReadAlongKeys.highlightPresets,
     interruptions: ThReadAlongKeys.verbosity,

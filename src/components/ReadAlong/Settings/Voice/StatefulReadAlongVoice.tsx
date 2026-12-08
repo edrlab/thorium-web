@@ -9,7 +9,7 @@ import { StatefulSettingsItemProps } from "../../../Settings/models/settings";
 import { StatefulReadAlongLanguageVoice } from "./StatefulReadAlongLanguageVoice";
 
 import { useI18n } from "@/i18n/useI18n";
-import { getVoiceControls } from "../../helpers/getVoiceControls";
+import { getVoiceControls, mediaOverlayControls } from "../../helpers/getVoiceControls";
 import { useReadAlongLanguage } from "../../Hooks/useReadAlongLanguage";
 
 import { useAppDispatch } from "@/lib/hooks";
@@ -22,8 +22,8 @@ export const StatefulReadAlongVoice = ({ standalone = true }: StatefulSettingsIt
   const dispatch = useAppDispatch();
 
   // The highlights offered follow the publication's voice only
-  const updateVoiceControls = useCallback((voice: ReadiumSpeechVoice) => {
-    dispatch(setReadAlongVoiceControls(getVoiceControls(voice)));
+  const updateVoiceControls = useCallback((voice: ReadiumSpeechVoice | null) => {
+    dispatch(setReadAlongVoiceControls(voice ? getVoiceControls(voice) : mediaOverlayControls));
   }, [dispatch]);
 
   return (

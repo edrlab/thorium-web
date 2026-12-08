@@ -8,3 +8,10 @@ export const getVoiceControls = (voice: ReadiumSpeechVoice | null): ReadAlongVoi
   speed: voice?.controls?.speed !== false,
   pitch: voice?.controls?.pitch !== false
 });
+
+// Recorded audio can change speed, and its text ranges are highlighted as words
+export const mediaOverlayControls: ReadAlongVoiceControls = {
+  boundary: true,
+  speed: true,
+  pitch: false
+};

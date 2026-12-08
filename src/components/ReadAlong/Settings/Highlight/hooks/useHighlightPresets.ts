@@ -19,10 +19,12 @@ import { getPreferenceKey } from "../../../../Settings/helpers/settingsKeyMappin
 
 import { usePreferences } from "@/preferences/hooks/usePreferences";
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud/useReadAloudNavigator";
+import { useReadAlongMediaOverlay } from "../../../Hooks/useReadAlongMediaOverlay";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import {
   HighlightStateKey,
+  setReadAlongClassNames,
   setReadAlongHighlightEffective,
   setReadAlongHighlightPreset,
   setReadAlongUtteranceStyle,
@@ -80,7 +82,7 @@ const isUnderlineOnUnderline = (
     && (utterance as BuiltinDecorationStyle).type === DecorationStyleType.Underline;
 };
 
-type KeyedPresetKeys = Exclude<ThReadAlongHighlightPresetKeys, ThReadAlongHighlightPresetKeys.none | ThReadAlongHighlightPresetKeys.custom>;
+type KeyedPresetKeys = Exclude<ThReadAlongHighlightPresetKeys, ThReadAlongHighlightPresetKeys.authored | ThReadAlongHighlightPresetKeys.none | ThReadAlongHighlightPresetKeys.custom>;
 
 const isSameStyle = (a: ThReadAlongHighlightPreset[ThReadAlongHighlightKeys.utteranceStyle], b: ThReadAlongHighlightPreset[ThReadAlongHighlightKeys.utteranceStyle]) => {
   if (a === false || b === false) return a === b;
@@ -93,6 +95,7 @@ const isSameStyle = (a: ThReadAlongHighlightPreset[ThReadAlongHighlightKeys.utte
  * Styles without a tint take the highlight theme's color for the reading theme,
  * the word's depending on the utterance style it is drawn on.
  * Tints set in a preset or picked by the user are used as-is
+ * The authored preset applies the media overlays' class names, in place of the stored preset's styles
  */
 export const useHighlightPresets = () => {
   const { preferences } = usePreferences();
@@ -104,11 +107,13 @@ export const useHighlightPresets = () => {
   const colorScheme = useAppSelector(state => state.theming.colorScheme);
   const highlight = useAppSelector(state => state.readAlongSettings.highlight);
   const anyVoiceHasBoundaries = useAppSelector(state => state.readAlongPlayer.anyVoiceHasBoundaries);
+  const mediaOverlay = useReadAlongMediaOverlay();
 
   const dispatch = useAppDispatch();
 
   const utteranceStylePrefKey = getPreferenceKey(ThReadAlongKeys.utteranceStyle, "readAlong");
   const wordStylePrefKey = getPreferenceKey(ThReadAlongKeys.wordStyle, "readAlong");
+  const classNamesPrefKey = getPreferenceKey(ThReadAlongKeys.classNames, "readAlong");
 
   const highlightPrefs = preferences.readAlong.settings.highlight;
   const presets = highlightPrefs?.presets ?? defaultReadAlongHighlightPresets;
@@ -158,17 +163,35 @@ export const useHighlightPresets = () => {
     return wordPresetFallbacks.has(key);
   }, [wordPresetFallbacks]);
 
+  // Media overlays highlight their text ranges as words, whatever the voices
+  const hidesWordPresets = anyVoiceHasBoundaries === false && !mediaOverlay.isActive;
+
   const presetKeys = useMemo(() => {
     return presets.order.filter((key) => {
+      if (key === ThReadAlongHighlightPresetKeys.authored) return mediaOverlay.hasClassNames;
       if (key === ThReadAlongHighlightPresetKeys.custom) return hasCustomizableStyles;
-      return anyVoiceHasBoundaries !== false || !wordPresetFallbacks.has(key);
+      return !hidesWordPresets || !wordPresetFallbacks.has(key);
     });
-  }, [presets.order, hasCustomizableStyles, anyVoiceHasBoundaries, wordPresetFallbacks]);
+  }, [presets.order, mediaOverlay.hasClassNames, hasCustomizableStyles, hidesWordPresets, wordPresetFallbacks]);
+
+  // Speech ignores the class names, so the stored preset shows
+  const isAuthored = mediaOverlay.classNames && mediaOverlay.isActive;
 
   // A hidden preset shows as the one it matches without the word
-  const displayedPreset = anyVoiceHasBoundaries === false && wordPresetFallbacks.has(preset)
-    ? wordPresetFallbacks.get(preset) ?? null
-    : preset;
+  const displayedPreset = isAuthored
+    ? ThReadAlongHighlightPresetKeys.authored
+    : hidesWordPresets && wordPresetFallbacks.has(preset)
+      ? wordPresetFallbacks.get(preset) ?? null
+      : preset;
+
+  const requiresMediaOverlay = useCallback((key: ThReadAlongHighlightPresetKeys) => {
+    return key === ThReadAlongHighlightPresetKeys.authored;
+  }, []);
+
+  // Turned off by any other preset or style, in the publications offering them only
+  const classNamesOff = useMemo(() => {
+    return mediaOverlay.hasClassNames ? { [classNamesPrefKey]: false } : {};
+  }, [mediaOverlay.hasClassNames, classNamesPrefKey]);
 
   // Same resolution as the reader's theme, auto following the color scheme
   // Fixed-layout pages keep their own colors whatever the theme, like WebPub's
@@ -222,6 +245,10 @@ export const useHighlightPresets = () => {
   }, [resolveStyle]);
 
   const getPresetValues = useCallback((presetKey: ThReadAlongHighlightPresetKeys): HighlightStyles => {
+    if (presetKey === ThReadAlongHighlightPresetKeys.authored) {
+      return {};
+    }
+
     if (presetKey === ThReadAlongHighlightPresetKeys.custom) {
       return highlight?.custom ?? {};
     }
@@ -241,16 +268,25 @@ export const useHighlightPresets = () => {
     return getPresetValues(preset)[key];
   }, [getPresetValues, preset]);
 
+  // The authored preset keeps the stored one, which speech still uses
   const applyPreset = useCallback(async (presetKey: ThReadAlongHighlightPresetKeys) => {
+    if (presetKey === ThReadAlongHighlightPresetKeys.authored) {
+      await submitPreferences({ [classNamesPrefKey]: true });
+      dispatch(setReadAlongClassNames(true));
+      return;
+    }
+
     const values = getPresetValues(presetKey);
     const effective = resolveStyles(values);
 
     await submitPreferences({
       [utteranceStylePrefKey]: effective[ThReadAlongHighlightKeys.utteranceStyle],
-      [wordStylePrefKey]: effective[ThReadAlongHighlightKeys.wordStyle]
+      [wordStylePrefKey]: effective[ThReadAlongHighlightKeys.wordStyle],
+      ...classNamesOff
     });
     dispatch(setReadAlongHighlightPreset({ preset: presetKey, values, effective }));
-  }, [getPresetValues, resolveStyles, submitPreferences, utteranceStylePrefKey, wordStylePrefKey, dispatch]);
+    if (mediaOverlay.hasClassNames) dispatch(setReadAlongClassNames(false));
+  }, [getPresetValues, resolveStyles, submitPreferences, utteranceStylePrefKey, wordStylePrefKey, classNamesPrefKey, classNamesOff, mediaOverlay.hasClassNames, dispatch]);
 
   // Both styles are resolved again, as each one can depend on the other
   const setStyle = useCallback(async (key: HighlightStateKey, value: ReadAloudDecorationStyle) => {
@@ -259,8 +295,10 @@ export const useHighlightPresets = () => {
 
     await submitPreferences({
       [utteranceStylePrefKey]: effective[ThReadAlongHighlightKeys.utteranceStyle],
-      [wordStylePrefKey]: effective[ThReadAlongHighlightKeys.wordStyle]
+      [wordStylePrefKey]: effective[ThReadAlongHighlightKeys.wordStyle],
+      ...classNamesOff
     });
+    if (mediaOverlay.hasClassNames) dispatch(setReadAlongClassNames(false));
 
     // Stored even without presets, so that the styles can be resolved again
     const payload = { value, effective: effective[key], preset, baseline };
@@ -270,7 +308,7 @@ export const useHighlightPresets = () => {
       dispatch(setReadAlongWordStyle(payload));
     }
     dispatch(setReadAlongHighlightEffective(effective));
-  }, [getPresetValues, resolveStyles, submitPreferences, utteranceStylePrefKey, wordStylePrefKey, preset, dispatch]);
+  }, [getPresetValues, resolveStyles, submitPreferences, utteranceStylePrefKey, wordStylePrefKey, classNamesOff, mediaOverlay.hasClassNames, preset, dispatch]);
 
   // Recolors the current styles, keeping the colors the user picked, presets displayed or not
   const applyTheme = useCallback(async () => {
@@ -290,6 +328,7 @@ export const useHighlightPresets = () => {
     displayedPreset,
     presetKeys,
     requiresWordBoundaries,
+    requiresMediaOverlay,
     shouldApplyPresets,
     getStoredStyle,
     applyPreset,

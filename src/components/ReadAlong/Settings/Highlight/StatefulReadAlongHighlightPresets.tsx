@@ -10,6 +10,7 @@ import SentenceIcon from "./assets/icons/short_text.svg";
 import WordIcon from "./assets/icons/match_word.svg";
 import MaskIcon from "./assets/icons/filter_center_focus.svg";
 import TuneIcon from "../../../Settings/Spacing/assets/icons/tune.svg";
+import BookIcon from "../../../Epub/Settings/assets/icons/menu_book.svg";
 
 import { StatefulSettingsItemProps } from "../../../Settings/models/settings";
 
@@ -18,10 +19,12 @@ import { StatefulRadioGroup } from "../../../Settings/StatefulRadioGroup";
 import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
 import { useHighlightPresets } from "./hooks/useHighlightPresets";
+import { useReadAlongMediaOverlay } from "../../Hooks/useReadAlongMediaOverlay";
 
 import { useAppSelector } from "@/lib/hooks";
 
 const iconMap = {
+  [ThReadAlongHighlightPresetKeys.authored]: BookIcon,
   [ThReadAlongHighlightPresetKeys.none]: NoneIcon,
   [ThReadAlongHighlightPresetKeys.sentenceAndWord]: HighlighterIcon,
   [ThReadAlongHighlightPresetKeys.sentence]: SentenceIcon,
@@ -35,7 +38,8 @@ export const StatefulReadAlongHighlightPresets = ({ standalone }: StatefulSettin
 
   const readAloud = useNavigator().readAloud;
   const currentVoiceHasBoundaries = useAppSelector(state => state.readAlongPlayer.voiceControls.boundary);
-  const { displayedPreset, presetKeys, requiresWordBoundaries, applyPreset } = useHighlightPresets();
+  const { isActive: readsMediaOverlay } = useReadAlongMediaOverlay();
+  const { displayedPreset, presetKeys, requiresWordBoundaries, requiresMediaOverlay, applyPreset } = useHighlightPresets();
 
   const items = useMemo(() => {
     return presetKeys.map((key) => ({
@@ -43,9 +47,11 @@ export const StatefulReadAlongHighlightPresets = ({ standalone }: StatefulSettin
       icon: iconMap[key],
       value: key,
       label: t(`reader.playback.preferences.readAloud.highlight.presets.${ key }`),
-      isDisabled: !readAloud || (!currentVoiceHasBoundaries && requiresWordBoundaries(key))
+      isDisabled: !readAloud
+        || (!currentVoiceHasBoundaries && requiresWordBoundaries(key))
+        || (!readsMediaOverlay && requiresMediaOverlay(key))
     }));
-  }, [presetKeys, readAloud, currentVoiceHasBoundaries, requiresWordBoundaries, t]);
+  }, [presetKeys, readAloud, currentVoiceHasBoundaries, requiresWordBoundaries, readsMediaOverlay, requiresMediaOverlay, t]);
 
   if (items.length === 0) {
     return null;

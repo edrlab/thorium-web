@@ -49,6 +49,7 @@ const SETTINGS_KEY_TO_PREFERENCE = {
   },
   readAlong: {
     [ThReadAlongKeys.abbreviations]: "interruptions",
+    [ThReadAlongKeys.classNames]: "classNames",
     [ThReadAlongKeys.additionalVoices]: "voice",
     [ThReadAlongKeys.autoPause]: "autoPause",
     [ThReadAlongKeys.bibliography]: "interruptions",

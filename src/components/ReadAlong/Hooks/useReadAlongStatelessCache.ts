@@ -29,6 +29,7 @@ export const useReadAlongStatelessCache = (
   voice: ReadAloudSettings["voice"] | null,
   languageOverride: string | null,
   mediaOverlay: boolean | null,
+  classNames: boolean | null,
   voiceControls: ReadAlongVoiceControls,
   publicationLanguage: string | undefined
 ) => {
@@ -48,7 +49,8 @@ export const useReadAlongStatelessCache = (
     wordStyle,
     voice,
     languageOverride,
-    mediaOverlay
+    mediaOverlay,
+    classNames
   );
 
   const cache = useRef<ReadAlongStatelessCache>({

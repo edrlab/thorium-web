@@ -30,6 +30,7 @@ export enum ThReadAlongKeys {
   language = "language",
   languageOverride = "languageOverride",
   mediaOverlay = "mediaOverlay",
+  classNames = "classNames",
   format = "format",
   notes = "notes",
   pageBreaks = "pageBreaks",
@@ -56,6 +57,7 @@ export enum ThReadAlongHighlightKeys {
 }
 
 export enum ThReadAlongHighlightPresetKeys {
+  authored = "authored",
   none = "none",
   sentenceAndWord = "sentenceAndWord",
   sentence = "sentence",
@@ -316,6 +318,7 @@ export const defaultReadAlongHighlightSubpanel = [
 
 export const defaultReadAlongHighlightPresets = {
   order: [
+    ThReadAlongHighlightPresetKeys.authored,
     ThReadAlongHighlightPresetKeys.sentenceAndWord,
     ThReadAlongHighlightPresetKeys.sentence,
     ThReadAlongHighlightPresetKeys.word,
