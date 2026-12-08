@@ -17,5 +17,5 @@ export * from "./webPubSettingsReducer";
 export * from "./divinaSettingsReducer";
 export * from "./audioSettingsReducer";
 export * from "./playerReducer";
-export * from "./readAlongPlayerReducer";
-export * from "./readAlongSettingsReducer";
+export * from "./readAloudPlayerReducer";
+export * from "./readAloudSettingsReducer";

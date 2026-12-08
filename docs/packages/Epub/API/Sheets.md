@@ -43,7 +43,7 @@ Features:
 
 #### useBottomSheetSnap
 
-The snapping and drag indicator behavior of `StatefulBottomSheet`, as a hook, for sheets built directly on `ThBottomSheet` (the read-along sheet uses it).
+The snapping and drag indicator behavior of `StatefulBottomSheet`, as a hook, for sheets built directly on `ThBottomSheet` (the read-aloud sheet uses it).
 
 ```typescript
 interface UseBottomSheetSnapProps {

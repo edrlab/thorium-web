@@ -86,16 +86,16 @@ AR (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -145,16 +145,16 @@ DA (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -204,16 +204,16 @@ ES (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -263,16 +263,16 @@ ET (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -322,16 +322,16 @@ FI (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -381,16 +381,16 @@ FR (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -440,16 +440,16 @@ IT (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -499,16 +499,16 @@ LT (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -558,16 +558,16 @@ SV (67% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -617,16 +617,16 @@ PL (65% complete, 75% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (26 keys):
    • reader.playback.preferences.readAloud.highlight.title
@@ -688,16 +688,16 @@ PT-PT (61% complete, 63% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (35 keys):
    • reader.playback.preferences.audio.title
@@ -796,16 +796,16 @@ SL (51% complete, 45% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -888,16 +888,16 @@ PT-BR (42% complete, 49% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (51 keys):
    • reader.playback.preferences.audio.title
@@ -992,16 +992,16 @@ TA (28% complete, 45% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (59 keys):
    • reader.playback.preferences.audio.title
@@ -1124,16 +1124,16 @@ TR (27% complete, 23% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -1234,16 +1234,16 @@ EL (16% complete, 30% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
    SHARED (105 keys):
    • reader.actions.goToPosition.descriptive
@@ -1400,16 +1400,16 @@ BG (3% complete, 7% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -1589,16 +1589,16 @@ HE (2% complete, 3% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -1777,16 +1777,16 @@ BN (0% complete, 0% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -1968,16 +1968,16 @@ BRH (0% complete, 0% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -2159,16 +2159,16 @@ FA (0% complete, 0% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -2350,16 +2350,16 @@ NB-NO (0% complete, 0% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -2541,16 +2541,16 @@ UK (0% complete, 0% of inferred usage)
    • audio.settings.sleepTimer.remaining
    • audio.settings.sleepTimer.instruction
    • audio.settings.sleepTimer.start
-   • reader.readAlong.settings.highlight.advanced.trigger
-   • reader.readAlong.settings.highlight.advanced.tooltip
-   • reader.readAlong.settings.prosody.advanced.trigger
-   • reader.readAlong.settings.prosody.advanced.tooltip
-   • reader.readAlong.settings.verbosity.advanced.trigger
-   • reader.readAlong.settings.verbosity.advanced.tooltip
-   • reader.readAlong.settings.voice.advanced.trigger
-   • reader.readAlong.settings.voice.advanced.tooltip
-   • reader.readAlong.player.mediaActions
-   • reader.readAlong.player.actions
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
    • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
@@ -2689,23 +2689,23 @@ DYNAMIC TEMPLATE LITERALS WARNING
       t(`${ translationKey }.tooltip`)
    📄 components/Docking/StatefulDockingWrapper.tsx:111
       t(`reader.${ actionKey }.heading`)
-   📄 components/ReadAlong/Settings/Highlight/StatefulReadAlongHighlightPresets.tsx:45
+   📄 components/ReadAloud/Settings/Highlight/StatefulReadAloudHighlightPresets.tsx:45
       t(`reader.playback.preferences.readAloud.highlight.presets.${ key }`)
-   📄 components/ReadAlong/Settings/Highlight/StatefulReadAlongUtteranceStyle.tsx:39
+   📄 components/ReadAloud/Settings/Highlight/StatefulReadAloudUtteranceStyle.tsx:39
       t(`reader.playback.preferences.readAloud.highlight.styles.${ type }`)
-   📄 components/ReadAlong/Settings/Highlight/StatefulReadAlongWordStyle.tsx:49
+   📄 components/ReadAloud/Settings/Highlight/StatefulReadAloudWordStyle.tsx:49
       t(`reader.playback.preferences.readAloud.highlight.styles.${ type }`)
-   📄 components/ReadAlong/Settings/Prosody/StatefulReadAlongAutoPause.tsx:36
+   📄 components/ReadAloud/Settings/Prosody/StatefulReadAloudAutoPause.tsx:36
       t(`reader.playback.preferences.readAloud.autoPause.${ value }`)
-   📄 components/ReadAlong/Settings/Prosody/StatefulReadAlongProsodyPresets.tsx:42
+   📄 components/ReadAloud/Settings/Prosody/StatefulReadAloudProsodyPresets.tsx:42
       t(`reader.playback.preferences.readAloud.prosody.presets.${ key }`)
-   📄 components/ReadAlong/Settings/Verbosity/StatefulReadAlongInterruption.tsx:31
+   📄 components/ReadAloud/Settings/Verbosity/StatefulReadAloudInterruption.tsx:31
       t(`reader.playback.preferences.readAloud.${ settingKey }.${ value }`)
-   📄 components/ReadAlong/Settings/Verbosity/StatefulReadAlongInterruption.tsx:42
+   📄 components/ReadAloud/Settings/Verbosity/StatefulReadAloudInterruption.tsx:42
       t(`reader.playback.preferences.readAloud.${ settingKey }.title`)
-   📄 components/ReadAlong/Settings/Verbosity/StatefulReadAlongVerbosity.tsx:37
+   📄 components/ReadAloud/Settings/Verbosity/StatefulReadAloudVerbosity.tsx:37
       t(`reader.playback.preferences.readAloud.verbosity.${ value }`)
-   📄 components/ReadAlong/Settings/Voice/StatefulReadAlongLanguage.tsx:34
+   📄 components/ReadAloud/Settings/Voice/StatefulReadAloudLanguage.tsx:34
       t(`reader.playback.preferences.readAloud.language.${ value === "block-level" ? "blockLevel" : value }`)
    📄 components/Settings/Spacing/StatefulSpacingPresets.tsx:171
       t(`reader.preferences.spacing.presets.${ key === ThSpacingPresetKeys.publisher ? "default" : key }`)

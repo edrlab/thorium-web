@@ -91,7 +91,7 @@ The Core package exposes several hooks specific to preferences management:
 
 - `usePreferenceKeys`: returns the keys of the preferences’ object e.g. `actions.reflowOrder`;
 - `usePreferences`: returns the preferences object and an update method;
-- `useReadAlongPreferences`: returns the read-along preferences, or their defaults when they aren’t set;
+- `useReadAloudPreferences`: returns the read-aloud preferences, or their defaults when they aren’t set;
 - `useTheming`: sets up responsive breakpoints based on preferences, and accessibility hooks – this can then be stored in the `themeReducer` of `lib`.
 
 For instance, if your component needs to access the preferences, you can use the `usePreferences` hook:
@@ -146,17 +146,17 @@ const myEnum = {
 }
 ```
 
-Read-along has its own models:
+Read-aloud has its own models:
 
-- `ThReadAlongActionKeys`: the player’s actions (`volume`, `rate`, `sleepTimer`, `settings`, `reattach`);
-- `ThReadAlongKeys`: its settings, including the `voiceGroup`, `highlightGroup`, `highlightPresets`, `prosodyGroup`, `prosodyPresets` and `verbosityGroup` components;
-- `ThReadAlongVoiceKeys`: the voice group’s components;
-- `ThReadAlongVerbosityKeys`: the verbosity group’s components;
-- `ThReadAlongHighlightKeys` and `ThReadAlongHighlightPresetKeys`: the highlight group’s components and presets;
-- `ThReadAlongProsodyKeys` and `ThReadAlongProsodyPresetKeys`: the prosody group’s components and presets;
-- `ThReadAlongHighlightPresets<K>` and `ThReadAlongProsodyPresets<K>`: the presets of both groups, whose values accept the `readAlongHighlight` and `readAlongProsody` customizable keys;
-- `ThReadAlongHighlightThemeKeys`, `ThReadAlongHighlightThemes<K>`, `ThReadAlongHighlightTheme<K>`, `ThReadAlongHighlightColors` and `ThReadAlongHighlightWordColors`: the highlight themes, declaring colors for every reading theme;
+- `ThReadAloudActionKeys`: the player’s actions (`volume`, `rate`, `sleepTimer`, `settings`, `reattach`);
+- `ThReadAloudKeys`: its settings, including the `voiceGroup`, `highlightGroup`, `highlightPresets`, `prosodyGroup`, `prosodyPresets` and `verbosityGroup` components;
+- `ThReadAloudVoiceKeys`: the voice group’s components;
+- `ThReadAloudVerbosityKeys`: the verbosity group’s components;
+- `ThReadAloudHighlightKeys` and `ThReadAloudHighlightPresetKeys`: the highlight group’s components and presets;
+- `ThReadAloudProsodyKeys` and `ThReadAloudProsodyPresetKeys`: the prosody group’s components and presets;
+- `ThReadAloudHighlightPresets<K>` and `ThReadAloudProsodyPresets<K>`: the presets of both groups, whose values accept the `readAloudHighlight` and `readAloudProsody` customizable keys;
+- `ThReadAloudHighlightThemeKeys`, `ThReadAloudHighlightThemes<K>`, `ThReadAloudHighlightTheme<K>`, `ThReadAloudHighlightColors` and `ThReadAloudHighlightWordColors`: the highlight themes, declaring colors for every reading theme;
 - `ThMiniPlayerTypes`: what the mini player shows (`withMetadata` or `controlsOnly`);
-- `defaultReadAlongPreferences` and the default constants it is built from, e.g. `defaultReadAlongAction`, `defaultReadAlongHighlightPresets`, `defaultReadAlongHighlightThemes` or `defaultReadAlongProsodyPresets`.
+- `defaultReadAloudPreferences` and the default constants it is built from, e.g. `defaultReadAloudAction`, `defaultReadAloudHighlightPresets`, `defaultReadAloudHighlightThemes` or `defaultReadAloudProsodyPresets`.
 
 Default `const`ants provides default preferences for multiple components, such as settings e.g. line-heights, font-size, word-spacing, etc. They also list settings components for text and spacing subpanels, see [Settings document in Customization](../../customization/Settings.md#advanced-components) for more details.

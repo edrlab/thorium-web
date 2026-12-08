@@ -130,7 +130,7 @@ Note the user’s customization will override this preference.
 
 When `defaultSheet` (or a breakpoint’s resolved sheet) is `dockedStart`/`dockedEnd` but no dock slot is actually available — no breakpoint match in `docking.dock`, `docked.dockable` doesn’t allow the slot, or the slot is currently held by a [reserved](#reserved-actions) action — the container falls back to `fallbackSheet` instead. This only happens when the user opens the action; it’s never used to auto-pop a sheet open on its own.
 
-`fallbackSheet` accepts any `ThSheetTypes` value except `dockedStart`/`dockedEnd`. Primary-zone audio actions (`actions.primary.keys`) additionally exclude `popover` (they use `compactPopover` instead); every other action — reader actions and secondary-zone audio actions (`actions.secondary.keys`) alike — additionally excludes `compactPopover`. Read-along actions (`readAlong.actions.keys`) accept either set, per action. It defaults to `ThSheetTypes.modal` if not set.
+`fallbackSheet` accepts any `ThSheetTypes` value except `dockedStart`/`dockedEnd`. Primary-zone audio actions (`actions.primary.keys`) additionally exclude `popover` (they use `compactPopover` instead); every other action — reader actions and secondary-zone audio actions (`actions.secondary.keys`) alike — additionally excludes `compactPopover`. Read-aloud actions (`readAloud.actions.keys`) accept either set, per action. It defaults to `ThSheetTypes.modal` if not set.
 
 ## Reserved actions
 

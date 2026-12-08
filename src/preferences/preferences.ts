@@ -30,17 +30,17 @@ import {
   ThDockingSizeValue,
   ThSettingsGroupPref,
   ValidatedLanguageCollection,
-  ThReadAlongActionTokens,
-  ThReadAlongActionKeys,
-  ThReadAlongKeys,
-  ThReadAlongHighlightKeys,
-  ThReadAlongHighlightPresetKeys,
-  ThReadAlongHighlightStyle,
-  ThReadAlongHighlightColors,
-  ThReadAlongProsodyKeys,
-  ThReadAlongProsodyPresetKeys,
-  ThReadAlongVoiceKeys,
-  ThReadAlongVerbosityKeys,
+  ThReadAloudActionTokens,
+  ThReadAloudActionKeys,
+  ThReadAloudKeys,
+  ThReadAloudHighlightKeys,
+  ThReadAloudHighlightPresetKeys,
+  ThReadAloudHighlightStyle,
+  ThReadAloudHighlightColors,
+  ThReadAloudProsodyKeys,
+  ThReadAloudProsodyPresetKeys,
+  ThReadAloudVoiceKeys,
+  ThReadAloudVerbosityKeys,
   ThAudioActionsTokens,
   ThSettingsTimerPref,
 } from "./models";
@@ -55,12 +55,12 @@ export type CustomizableKeys = {
   settings?: string;
   text?: string;
   spacing?: string;
-  readAlongAction?: string;
-  readAlong?: string;
-  readAlongVoice?: string;
-  readAlongHighlight?: string;
-  readAlongProsody?: string;
-  readAlongVerbosity?: string;
+  readAloudAction?: string;
+  readAloud?: string;
+  readAloudVoice?: string;
+  readAloudHighlight?: string;
+  readAloudProsody?: string;
+  readAloudVerbosity?: string;
 };
 
 // Default internal keys alias for convenience
@@ -70,12 +70,12 @@ export type DefaultKeys = {
   settings: ThSettingsKeys;
   text: ThTextSettingsKeys;
   spacing: ThSpacingSettingsKeys;
-  readAlongAction: ThReadAlongActionKeys;
-  readAlong: ThReadAlongKeys;
-  readAlongVoice: ThReadAlongVoiceKeys;
-  readAlongHighlight: ThReadAlongHighlightKeys;
-  readAlongProsody: ThReadAlongProsodyKeys;
-  readAlongVerbosity: ThReadAlongVerbosityKeys;
+  readAloudAction: ThReadAloudActionKeys;
+  readAloud: ThReadAloudKeys;
+  readAloudVoice: ThReadAloudVoiceKeys;
+  readAloudHighlight: ThReadAloudHighlightKeys;
+  readAloudProsody: ThReadAloudProsodyKeys;
+  readAloudVerbosity: ThReadAloudVerbosityKeys;
 };
 
 // Key types to better handle custom keys for external consumers
@@ -114,40 +114,40 @@ export type SpacingSettingsKey<K extends CustomizableKeys> =
       : ThSpacingSettingsKeys
     : ThSpacingSettingsKeys;
 
-export type ReadAlongActionKey<K extends CustomizableKeys> =
-  K extends { readAlongAction: infer A }
+export type ReadAloudActionKey<K extends CustomizableKeys> =
+  K extends { readAloudAction: infer A }
     ? A extends string
-      ? ThReadAlongActionKeys | A
-      : ThReadAlongActionKeys
-    : ThReadAlongActionKeys;
+      ? ThReadAloudActionKeys | A
+      : ThReadAloudActionKeys
+    : ThReadAloudActionKeys;
 
-export type ReadAlongSettingsKey<K extends CustomizableKeys> =
-  K extends { readAlong: infer R }
+export type ReadAloudSettingsKey<K extends CustomizableKeys> =
+  K extends { readAloud: infer R }
     ? R extends string
-      ? ThReadAlongKeys | R
-      : ThReadAlongKeys
-    : ThReadAlongKeys;
+      ? ThReadAloudKeys | R
+      : ThReadAloudKeys
+    : ThReadAloudKeys;
 
-export type ReadAlongVoiceSettingsKey<K extends CustomizableKeys> =
-  K extends { readAlongVoice: infer V }
+export type ReadAloudVoiceSettingsKey<K extends CustomizableKeys> =
+  K extends { readAloudVoice: infer V }
     ? V extends string
-      ? ThReadAlongVoiceKeys | V
-      : ThReadAlongVoiceKeys
-    : ThReadAlongVoiceKeys;
+      ? ThReadAloudVoiceKeys | V
+      : ThReadAloudVoiceKeys
+    : ThReadAloudVoiceKeys;
 
-export type ReadAlongHighlightSettingsKey<K extends CustomizableKeys> =
-  K extends { readAlongHighlight: infer H }
+export type ReadAloudHighlightSettingsKey<K extends CustomizableKeys> =
+  K extends { readAloudHighlight: infer H }
     ? H extends string
-      ? ThReadAlongHighlightKeys | H
-      : ThReadAlongHighlightKeys
-    : ThReadAlongHighlightKeys;
+      ? ThReadAloudHighlightKeys | H
+      : ThReadAloudHighlightKeys
+    : ThReadAloudHighlightKeys;
 
-export type ReadAlongProsodySettingsKey<K extends CustomizableKeys> =
-  K extends { readAlongProsody: infer P }
+export type ReadAloudProsodySettingsKey<K extends CustomizableKeys> =
+  K extends { readAloudProsody: infer P }
     ? P extends string
-      ? ThReadAlongProsodyKeys | P
-      : ThReadAlongProsodyKeys
-    : ThReadAlongProsodyKeys;
+      ? ThReadAloudProsodyKeys | P
+      : ThReadAloudProsodyKeys
+    : ThReadAloudProsodyKeys;
 
 
 export interface ThSettingsSpacingPresets<K extends CustomizableKeys = DefaultKeys> {
@@ -172,54 +172,54 @@ export type ThSpacingPreset<K extends CustomizableKeys = DefaultKeys> = {
     : {}
   : {});
 
-export type ReadAlongVerbositySettingsKey<K extends CustomizableKeys> =
-  K extends { readAlongVerbosity: infer V }
+export type ReadAloudVerbositySettingsKey<K extends CustomizableKeys> =
+  K extends { readAloudVerbosity: infer V }
     ? V extends string
-      ? ThReadAlongVerbosityKeys | V
-      : ThReadAlongVerbosityKeys
-    : ThReadAlongVerbosityKeys;
+      ? ThReadAloudVerbosityKeys | V
+      : ThReadAloudVerbosityKeys
+    : ThReadAloudVerbosityKeys;
 
-export interface ThReadAlongHighlightPresets<K extends CustomizableKeys = DefaultKeys> {
-  order: Array<ThReadAlongHighlightPresetKeys>;
+export interface ThReadAloudHighlightPresets<K extends CustomizableKeys = DefaultKeys> {
+  order: Array<ThReadAloudHighlightPresetKeys>;
   // None and custom are not included as they are special cases
   keys: {
-    [key in Exclude<ThReadAlongHighlightPresetKeys, ThReadAlongHighlightPresetKeys.none | ThReadAlongHighlightPresetKeys.custom>]?: ThReadAlongHighlightPreset<K>;
+    [key in Exclude<ThReadAloudHighlightPresetKeys, ThReadAloudHighlightPresetKeys.none | ThReadAloudHighlightPresetKeys.custom>]?: ThReadAloudHighlightPreset<K>;
   };
 }
 
-export type ThReadAlongHighlightPreset<K extends CustomizableKeys = DefaultKeys> = {
-  [ThReadAlongHighlightKeys.utteranceStyle]: ThReadAlongHighlightStyle | false;
-  [ThReadAlongHighlightKeys.wordStyle]: (Omit<ThReadAlongHighlightStyle, "type"> & { type?: Exclude<ThReadAlongHighlightStyle["type"], "mask"> }) | false;
-} & (K extends { readAlongHighlight: infer H }
+export type ThReadAloudHighlightPreset<K extends CustomizableKeys = DefaultKeys> = {
+  [ThReadAloudHighlightKeys.utteranceStyle]: ThReadAloudHighlightStyle | false;
+  [ThReadAloudHighlightKeys.wordStyle]: (Omit<ThReadAloudHighlightStyle, "type"> & { type?: Exclude<ThReadAloudHighlightStyle["type"], "mask"> }) | false;
+} & (K extends { readAloudHighlight: infer H }
   ? H extends string
-      ? { [key in Exclude<H, ThReadAlongHighlightKeys>]?: ThReadAlongHighlightStyle | false }
+      ? { [key in Exclude<H, ThReadAloudHighlightKeys>]?: ThReadAloudHighlightStyle | false }
     : {}
   : {});
 
 // A highlight theme declares its colors for every reading theme
-export type ThReadAlongHighlightTheme<K extends CustomizableKeys = DefaultKeys> = Record<Exclude<ThemeKey<K>, "auto"> & string, ThReadAlongHighlightColors>;
+export type ThReadAloudHighlightTheme<K extends CustomizableKeys = DefaultKeys> = Record<Exclude<ThemeKey<K>, "auto"> & string, ThReadAloudHighlightColors>;
 
-export interface ThReadAlongHighlightThemes<K extends CustomizableKeys = DefaultKeys> {
+export interface ThReadAloudHighlightThemes<K extends CustomizableKeys = DefaultKeys> {
   default: string;
-  keys: Record<string, ThReadAlongHighlightTheme<K>>;
+  keys: Record<string, ThReadAloudHighlightTheme<K>>;
 }
 
-export interface ThReadAlongProsodyPresets<K extends CustomizableKeys = DefaultKeys> {
-  order: Array<ThReadAlongProsodyPresetKeys>;
+export interface ThReadAloudProsodyPresets<K extends CustomizableKeys = DefaultKeys> {
+  order: Array<ThReadAloudProsodyPresetKeys>;
   // Default and custom are not included as they are special cases
   keys: {
-    [key in Exclude<ThReadAlongProsodyPresetKeys, ThReadAlongProsodyPresetKeys.default | ThReadAlongProsodyPresetKeys.custom>]?: ThReadAlongProsodyPreset<K>;
+    [key in Exclude<ThReadAloudProsodyPresetKeys, ThReadAloudProsodyPresetKeys.default | ThReadAloudProsodyPresetKeys.custom>]?: ThReadAloudProsodyPreset<K>;
   };
 }
 
 // Values left out fall back to the navigator's defaults
-export type ThReadAlongProsodyPreset<K extends CustomizableKeys = DefaultKeys> = {
-  [ThReadAlongProsodyKeys.rate]?: number;
-  [ThReadAlongProsodyKeys.pauseDuration]?: number;
-  [ThReadAlongProsodyKeys.autoPause]?: ReadAloudAutoPause;
-} & (K extends { readAlongProsody: infer P }
+export type ThReadAloudProsodyPreset<K extends CustomizableKeys = DefaultKeys> = {
+  [ThReadAloudProsodyKeys.rate]?: number;
+  [ThReadAloudProsodyKeys.pauseDuration]?: number;
+  [ThReadAloudProsodyKeys.autoPause]?: ReadAloudAutoPause;
+} & (K extends { readAloudProsody: infer P }
   ? P extends string
-      ? { [key in Exclude<P, ThReadAlongProsodyKeys>]?: number | ReadAloudAutoPause }
+      ? { [key in Exclude<P, ThReadAloudProsodyKeys>]?: number | ReadAloudAutoPause }
     : {}
   : {});
 
@@ -230,25 +230,25 @@ export interface ThActionsPref<K extends CustomizableKeys> {
   divinaOrder: Array<ActionKey<K>>;
   collapse: ThCollapsibility;
   keys: Record<ActionKey<K>, ThActionsTokens> & {
-    [ThActionsKeys.readAlong]: ThReadAlongActionTokens;
+    [ThActionsKeys.readAloud]: ThReadAloudActionTokens;
   };
 };
 
-export type ThReadAlongSettingsKeyTypes<K extends CustomizableKeys = DefaultKeys> = {
-  [ThReadAlongKeys.rate]: ThSettingsRangePrefRequired;
-  [ThReadAlongKeys.pitch]: ThSettingsRangePrefRequired;
-  [ThReadAlongKeys.volume]: ThSettingsRangePrefRequired;
-  [ThReadAlongKeys.pauseDuration]: ThSettingsRangePrefRequired;
-  [ThReadAlongKeys.sleepTimer]: ThSettingsTimerPref;
+export type ThReadAloudSettingsKeyTypes<K extends CustomizableKeys = DefaultKeys> = {
+  [ThReadAloudKeys.rate]: ThSettingsRangePrefRequired;
+  [ThReadAloudKeys.pitch]: ThSettingsRangePrefRequired;
+  [ThReadAloudKeys.volume]: ThSettingsRangePrefRequired;
+  [ThReadAloudKeys.pauseDuration]: ThSettingsRangePrefRequired;
+  [ThReadAloudKeys.sleepTimer]: ThSettingsTimerPref;
 } & (
-  K extends { readAlong: infer R }
+  K extends { readAloud: infer R }
     ? [R] extends [string]
-      ? { [key in Exclude<R, ThReadAlongKeys>]: ThSettingsRangePrefRequired }
+      ? { [key in Exclude<R, ThReadAloudKeys>]: ThSettingsRangePrefRequired }
       : {}
     : {}
 );
 
-export interface ThReadAlongPref<K extends CustomizableKeys = DefaultKeys> {
+export interface ThReadAloudPref<K extends CustomizableKeys = DefaultKeys> {
   generateFromMarkup: boolean;
   readFromPointer: boolean;
   detachable: boolean;
@@ -256,21 +256,21 @@ export interface ThReadAlongPref<K extends CustomizableKeys = DefaultKeys> {
   keepAwake: boolean;
   actions: {
     miniPlayer: {
-      displayOrder: Array<ReadAlongActionKey<K>>;
+      displayOrder: Array<ReadAloudActionKey<K>>;
       collapse: ThCollapsibility;
     };
     expanded: {
-      displayOrder: Array<ReadAlongActionKey<K>>;
+      displayOrder: Array<ReadAloudActionKey<K>>;
     };
-    keys: Record<ReadAlongActionKey<K>, ThAudioActionsTokens | ThActionsTokens>;
+    keys: Record<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>;
   };
   settings: {
-    order: Array<ReadAlongSettingsKey<K>>;
-    keys: ThReadAlongSettingsKeyTypes<K>;
-    voice: ThSettingsGroupPref<ReadAlongVoiceSettingsKey<K>>;
-    highlight: ThSettingsGroupPref<ReadAlongHighlightSettingsKey<K>> & { presets?: ThReadAlongHighlightPresets<K>; themes?: ThReadAlongHighlightThemes<K> };
-    prosody: ThSettingsGroupPref<ReadAlongProsodySettingsKey<K>> & { presets?: ThReadAlongProsodyPresets<K> };
-    verbosity: ThSettingsGroupPref<ReadAlongVerbositySettingsKey<K>>;
+    order: Array<ReadAloudSettingsKey<K>>;
+    keys: ThReadAloudSettingsKeyTypes<K>;
+    voice: ThSettingsGroupPref<ReadAloudVoiceSettingsKey<K>>;
+    highlight: ThSettingsGroupPref<ReadAloudHighlightSettingsKey<K>> & { presets?: ThReadAloudHighlightPresets<K>; themes?: ThReadAloudHighlightThemes<K> };
+    prosody: ThSettingsGroupPref<ReadAloudProsodySettingsKey<K>> & { presets?: ThReadAloudProsodyPresets<K> };
+    verbosity: ThSettingsGroupPref<ReadAloudVerbositySettingsKey<K>>;
   };
 }
 
@@ -408,7 +408,7 @@ export interface ThPreferences<K extends CustomizableKeys = {}> {
     }
   };
   actions: ThActionsPref<K>;
-  readAlong: ThReadAlongPref<K>;
+  readAloud: ThReadAloudPref<K>;
   shortcuts: ThShortcutsPref;
   docking: ThDockingPref<ThDockingKeys>;
   settings: {
@@ -444,15 +444,15 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
     );
   }
 
-  // Validate read along actions
-  if (params.readAlong?.actions?.keys) {
-    validateObjectKeys<ReadAlongActionKey<K>, ThAudioActionsTokens | ThActionsTokens>(
+  // Validate read aloud actions
+  if (params.readAloud?.actions?.keys) {
+    validateObjectKeys<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>(
       [
-        params.readAlong.actions.miniPlayer.displayOrder,
-        params.readAlong.actions.expanded.displayOrder
+        params.readAloud.actions.miniPlayer.displayOrder,
+        params.readAloud.actions.expanded.displayOrder
       ],
-      params.readAlong.actions.keys as Record<string, ThAudioActionsTokens | ThActionsTokens>,
-      "readAlong.actions"
+      params.readAloud.actions.keys as Record<string, ThAudioActionsTokens | ThActionsTokens>,
+      "readAloud.actions"
     );
   }
 
@@ -469,13 +469,13 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
     );
   }
 
-  // Validate read along highlight themes, each declaring every reading theme
-  if (params.readAlong?.settings?.highlight?.themes) {
-    const highlightThemes = params.readAlong.settings.highlight.themes;
-    validateObjectKeys<string, ThReadAlongHighlightTheme<K>>(
+  // Validate read aloud highlight themes, each declaring every reading theme
+  if (params.readAloud?.settings?.highlight?.themes) {
+    const highlightThemes = params.readAloud.settings.highlight.themes;
+    validateObjectKeys<string, ThReadAloudHighlightTheme<K>>(
       [[highlightThemes.default]],
       highlightThemes.keys,
-      "readAlong.settings.highlight.themes"
+      "readAloud.settings.highlight.themes"
     );
 
     if (params.theming?.themes) {
@@ -484,32 +484,32 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
         params.theming.themes.fxlOrder as Array<ThemeKey<K> | "auto">,
       ];
       Object.entries(highlightThemes.keys).forEach(([key, highlightTheme]) => {
-        validateObjectKeys<ThemeKey<K> | "auto", ThReadAlongHighlightColors>(
+        validateObjectKeys<ThemeKey<K> | "auto", ThReadAloudHighlightColors>(
           readingThemesOrders,
-          highlightTheme as Record<string, ThReadAlongHighlightColors>,
-          `readAlong.settings.highlight.themes.keys.${ key }`,
+          highlightTheme as Record<string, ThReadAloudHighlightColors>,
+          `readAloud.settings.highlight.themes.keys.${ key }`,
           "auto"
         );
       });
     }
   }
 
-  // Validate read along highlight presets
-  if (params.readAlong?.settings?.highlight?.presets) {
-    validateObjectKeys<ThReadAlongHighlightPresetKeys, ThReadAlongHighlightPreset>(
-      [params.readAlong.settings.highlight.presets.order],
-      params.readAlong.settings.highlight.presets.keys as Record<string, ThReadAlongHighlightPreset>,
-      "readAlong.settings.highlight.presets",
+  // Validate read aloud highlight presets
+  if (params.readAloud?.settings?.highlight?.presets) {
+    validateObjectKeys<ThReadAloudHighlightPresetKeys, ThReadAloudHighlightPreset>(
+      [params.readAloud.settings.highlight.presets.order],
+      params.readAloud.settings.highlight.presets.keys as Record<string, ThReadAloudHighlightPreset>,
+      "readAloud.settings.highlight.presets",
       ["none", "custom"]
     );
   }
 
-  // Validate read along prosody presets
-  if (params.readAlong?.settings?.prosody?.presets) {
-    validateObjectKeys<ThReadAlongProsodyPresetKeys, ThReadAlongProsodyPreset>(
-      [params.readAlong.settings.prosody.presets.order],
-      params.readAlong.settings.prosody.presets.keys as Record<string, ThReadAlongProsodyPreset>,
-      "readAlong.settings.prosody.presets",
+  // Validate read aloud prosody presets
+  if (params.readAloud?.settings?.prosody?.presets) {
+    validateObjectKeys<ThReadAloudProsodyPresetKeys, ThReadAloudProsodyPreset>(
+      [params.readAloud.settings.prosody.presets.order],
+      params.readAloud.settings.prosody.presets.keys as Record<string, ThReadAloudProsodyPreset>,
+      "readAloud.settings.prosody.presets",
       ["default", "custom"]
     );
   }
@@ -671,9 +671,9 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
     }
   });
 
-  Object.entries(params.readAlong?.settings?.keys ?? {}).forEach(([key, pref]) => {
+  Object.entries(params.readAloud?.settings?.keys ?? {}).forEach(([key, pref]) => {
     if (pref && typeof pref === "object" && "variant" in pref && "range" in pref) {
-      validateRangePresets(pref as ThSettingsRangePrefRequired, `readAlong.settings.keys.${ key }`);
+      validateRangePresets(pref as ThSettingsRangePrefRequired, `readAloud.settings.keys.${ key }`);
     }
   });
 

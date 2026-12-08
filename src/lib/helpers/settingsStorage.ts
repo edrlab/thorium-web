@@ -1,15 +1,15 @@
-import { ThAudioKeys, ThReadAlongKeys, ThSettingsKeys } from "@/preferences/models";
+import { ThAudioKeys, ThReadAloudKeys, ThSettingsKeys } from "@/preferences/models";
 import { ThSettingsStorageStrategies, ThSettingsStorageStrategy } from "../settingsStorageStrategies";
 import { ThemeStateObject } from "../themeReducer";
 import { RootState } from "../store";
 
-export type SettingsSlice = "settings" | "webPubSettings" | "divinaSettings" | "audioSettings" | "readAlongSettings";
+export type SettingsSlice = "settings" | "webPubSettings" | "divinaSettings" | "audioSettings" | "readAloudSettings";
 
 export type SettingsScope = keyof ThSettingsStorageStrategies;
 
 export type ThemeKey = keyof ThemeStateObject;
 
-export const SETTINGS_SLICES: SettingsSlice[] = ["settings", "webPubSettings", "divinaSettings", "audioSettings", "readAlongSettings"];
+export const SETTINGS_SLICES: SettingsSlice[] = ["settings", "webPubSettings", "divinaSettings", "audioSettings", "readAloudSettings"];
 
 // The scopes each slice is used in, reflowable and fixed-layout EPUB sharing one
 const SLICE_SCOPES: Record<SettingsSlice, SettingsScope[]> = {
@@ -17,7 +17,7 @@ const SLICE_SCOPES: Record<SettingsSlice, SettingsScope[]> = {
   webPubSettings: ["webPub"],
   divinaSettings: ["divina"],
   audioSettings: ["audio"],
-  readAlongSettings: ["readAlong"]
+  readAloudSettings: ["readAloud"]
 };
 
 const SHARED_READER_FIELDS = {
@@ -63,24 +63,24 @@ const FIELD_SETTINGS: { [S in SettingsSlice]: Partial<Record<keyof RootState[S],
     skipInterval: ThAudioKeys.skipInterval,
     volume: ThAudioKeys.volume
   },
-  readAlongSettings: {
-    autoPause: ThReadAlongKeys.autoPause,
-    format: ThReadAlongKeys.format,
-    highlight: ThReadAlongKeys.highlightPresets,
-    interruptions: ThReadAlongKeys.verbosity,
-    keepCentered: ThReadAlongKeys.keepCentered,
-    language: ThReadAlongKeys.language,
-    languageOverride: ThReadAlongKeys.languageOverride,
-    pauseDuration: ThReadAlongKeys.pauseDuration,
-    pitch: ThReadAlongKeys.pitch,
-    prosody: ThReadAlongKeys.prosodyPresets,
-    rate: ThReadAlongKeys.rate,
-    segmentation: ThReadAlongKeys.segmentation,
-    utteranceStyle: ThReadAlongKeys.utteranceStyle,
-    verbosity: ThReadAlongKeys.verbosity,
-    voice: ThReadAlongKeys.voice,
-    volume: ThReadAlongKeys.volume,
-    wordStyle: ThReadAlongKeys.wordStyle
+  readAloudSettings: {
+    autoPause: ThReadAloudKeys.autoPause,
+    format: ThReadAloudKeys.format,
+    highlight: ThReadAloudKeys.highlightPresets,
+    interruptions: ThReadAloudKeys.verbosity,
+    keepCentered: ThReadAloudKeys.keepCentered,
+    language: ThReadAloudKeys.language,
+    languageOverride: ThReadAloudKeys.languageOverride,
+    pauseDuration: ThReadAloudKeys.pauseDuration,
+    pitch: ThReadAloudKeys.pitch,
+    prosody: ThReadAloudKeys.prosodyPresets,
+    rate: ThReadAloudKeys.rate,
+    segmentation: ThReadAloudKeys.segmentation,
+    utteranceStyle: ThReadAloudKeys.utteranceStyle,
+    verbosity: ThReadAloudKeys.verbosity,
+    voice: ThReadAloudKeys.voice,
+    volume: ThReadAloudKeys.volume,
+    wordStyle: ThReadAloudKeys.wordStyle
   }
 };
 

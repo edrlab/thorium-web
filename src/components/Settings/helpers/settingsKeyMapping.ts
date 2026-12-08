@@ -1,4 +1,4 @@
-import { ThAudioKeys, ThReadAlongKeys, ThSettingsKeys } from "@/preferences/models";
+import { ThAudioKeys, ThReadAloudKeys, ThSettingsKeys } from "@/preferences/models";
 
 // Names shared by the EPUB and WebPub navigators
 const SHARED_READER_PREFERENCES = {
@@ -47,32 +47,32 @@ const SETTINGS_KEY_TO_PREFERENCE = {
     [ThAudioKeys.skipForwardInterval]: "skipForwardInterval",
     [ThAudioKeys.volume]: "volume",
   },
-  readAlong: {
-    [ThReadAlongKeys.abbreviations]: "interruptions",
-    [ThReadAlongKeys.additionalVoices]: "voice",
-    [ThReadAlongKeys.autoPause]: "autoPause",
-    [ThReadAlongKeys.bibliography]: "interruptions",
-    [ThReadAlongKeys.glossary]: "interruptions",
-    [ThReadAlongKeys.keepCentered]: "keepCentered",
-    [ThReadAlongKeys.language]: "language",
-    [ThReadAlongKeys.languageOverride]: "primaryLanguageOverride",
-    [ThReadAlongKeys.notes]: "interruptions",
-    [ThReadAlongKeys.pageBreaks]: "interruptions",
-    [ThReadAlongKeys.pauseDuration]: "pauseDuration",
-    [ThReadAlongKeys.pitch]: "pitch",
-    [ThReadAlongKeys.rate]: "rate",
-    [ThReadAlongKeys.utteranceStyle]: "utteranceStyle",
-    [ThReadAlongKeys.verbosity]: "verbosity",
-    [ThReadAlongKeys.voice]: "voice",
-    [ThReadAlongKeys.volume]: "volume",
-    [ThReadAlongKeys.wordStyle]: "wordStyle",
+  readAloud: {
+    [ThReadAloudKeys.abbreviations]: "interruptions",
+    [ThReadAloudKeys.additionalVoices]: "voice",
+    [ThReadAloudKeys.autoPause]: "autoPause",
+    [ThReadAloudKeys.bibliography]: "interruptions",
+    [ThReadAloudKeys.glossary]: "interruptions",
+    [ThReadAloudKeys.keepCentered]: "keepCentered",
+    [ThReadAloudKeys.language]: "language",
+    [ThReadAloudKeys.languageOverride]: "primaryLanguageOverride",
+    [ThReadAloudKeys.notes]: "interruptions",
+    [ThReadAloudKeys.pageBreaks]: "interruptions",
+    [ThReadAloudKeys.pauseDuration]: "pauseDuration",
+    [ThReadAloudKeys.pitch]: "pitch",
+    [ThReadAloudKeys.rate]: "rate",
+    [ThReadAloudKeys.utteranceStyle]: "utteranceStyle",
+    [ThReadAloudKeys.verbosity]: "verbosity",
+    [ThReadAloudKeys.voice]: "voice",
+    [ThReadAloudKeys.volume]: "volume",
+    [ThReadAloudKeys.wordStyle]: "wordStyle",
   },
 } as const satisfies {
   epub: Partial<Record<ThSettingsKeys, string>>;
   webPub: Partial<Record<ThSettingsKeys, string>>;
   divina: Partial<Record<ThSettingsKeys, string>>;
   audio: Partial<Record<ThAudioKeys, string>>;
-  readAlong: Partial<Record<ThReadAlongKeys, string>>;
+  readAloud: Partial<Record<ThReadAloudKeys, string>>;
 };
 
 type PreferenceScope = keyof typeof SETTINGS_KEY_TO_PREFERENCE;

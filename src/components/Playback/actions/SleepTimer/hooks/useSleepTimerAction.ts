@@ -2,7 +2,7 @@
 
 import { useCallback, useContext } from "react";
 
-import { ThAudioActionKeys, ThAudioKeys, ThReadAlongActionKeys, ThReadAlongKeys, defaultReadAlongSleepTimer } from "@/preferences/models";
+import { ThAudioActionKeys, ThAudioKeys, ThReadAloudActionKeys, ThReadAloudKeys, defaultReadAloudSleepTimer } from "@/preferences/models";
 import { ThAudioPreferencesContext } from "@/preferences/ThAudioPreferencesContext";
 import { ThPreferencesContext } from "@/preferences/ThPreferencesContext";
 
@@ -11,9 +11,9 @@ import { usePlaybackStatus } from "../../../hooks/usePlaybackStatus";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setSleepTimerOnFragmentEnd, setSleepTimerOnTrackEnd, setSleepTimerRemainingSeconds } from "@/lib/playerReducer";
-import { setReadAlongSleepTimer } from "@/lib/readAlongPlayerReducer";
+import { setReadAloudSleepTimer } from "@/lib/readAloudPlayerReducer";
 
-// Read along has no audio preferences provider, the reader's one holds its preferences instead.
+// Read aloud has no audio preferences provider, the reader's one holds its preferences instead.
 // Its sleep timer has no end of track or fragment, so those stay false.
 export const useSleepTimerAction = () => {
   const audioContext = useContext(ThAudioPreferencesContext);
@@ -26,16 +26,16 @@ export const useSleepTimerAction = () => {
   const { isPlaying, isLoading } = usePlaybackStatus();
   const remainingSeconds = useAppSelector(state => isAudio
     ? state.player.sleepTimer.remainingSeconds
-    : state.readAlongPlayer.sleepTimer.remainingSeconds
+    : state.readAloudPlayer.sleepTimer.remainingSeconds
   );
   const onTrackEnd = useAppSelector(state => isAudio && state.player.sleepTimer.onTrackEnd);
   const onFragmentEnd = useAppSelector(state => isAudio && state.player.sleepTimer.onFragmentEnd);
 
-  const actionKey = isAudio ? ThAudioActionKeys.sleepTimer : ThReadAlongActionKeys.sleepTimer;
+  const actionKey = isAudio ? ThAudioActionKeys.sleepTimer : ThReadAloudActionKeys.sleepTimer;
 
   const config = isAudio && audioContext
     ? audioContext.preferences.settings.keys[ThAudioKeys.sleepTimer]
-    : readerContext?.preferences.readAlong?.settings.keys[ThReadAlongKeys.sleepTimer] ?? defaultReadAlongSleepTimer;
+    : readerContext?.preferences.readAloud?.settings.keys[ThReadAloudKeys.sleepTimer] ?? defaultReadAloudSleepTimer;
 
   const isDisabled = isAudio ? isLoading : !isReadAloudLoaded || isLoading;
 
@@ -43,7 +43,7 @@ export const useSleepTimerAction = () => {
     if (isAudio) {
       dispatch(setSleepTimerRemainingSeconds(seconds));
     } else {
-      dispatch(setReadAlongSleepTimer({ remainingSeconds: seconds }));
+      dispatch(setReadAloudSleepTimer({ remainingSeconds: seconds }));
     }
   }, [isAudio, dispatch]);
 

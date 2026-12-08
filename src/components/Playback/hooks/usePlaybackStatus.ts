@@ -7,12 +7,12 @@ export const usePlaybackStatus = () => {
 
   const isPlaying = useAppSelector(state => isAudio
     ? state.player.status === "playing"
-    : state.readAlongPlayer.status === "playing"
+    : state.readAloudPlayer.status === "playing"
   );
 
   const isLoading = useAppSelector(state => isAudio
     ? !state.player.isTrackReady || state.player.isStalled
-    : state.readAlongPlayer.status === "loading" || state.readAlongPlayer.isWaiting
+    : state.readAloudPlayer.status === "loading" || state.readAloudPlayer.isWaiting
   );
 
   return { isPlaying, isLoading };

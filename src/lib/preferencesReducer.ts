@@ -43,7 +43,7 @@ export interface UIChangePayload {
   }
 }
 
-export interface ReadAlongChangePayload {
+export interface ReadAloudChangePayload {
   type: string;
   payload: {
     key: "generateFromMarkup" | "readFromPointer" | "detachable" | "startInViewport" | "keepAwake";
@@ -89,7 +89,7 @@ export interface PreferencesReducerState {
     hideOnForwardScroll?: boolean;
     showOnBackwardScroll?: boolean;
   };
-  readAlong?: {
+  readAloud?: {
     generateFromMarkup?: boolean;
     readFromPointer?: boolean;
     detachable?: boolean;
@@ -159,10 +159,10 @@ export const preferencesSlice = createSlice({
         }
       };
     },
-    setReadAlong: (state, action: ReadAlongChangePayload) => {
+    setReadAloud: (state, action: ReadAloudChangePayload) => {
       const { key, value } = action.payload;
-      state.readAlong = {
-        ...state.readAlong,
+      state.readAloud = {
+        ...state.readAloud,
         [key]: value
       };
     },
@@ -180,7 +180,7 @@ export const {
   setUI,
   setScrollAffordances,
   setPaginatedAffordance,
-  setReadAlong,
+  setReadAloud,
   updateFromPreferences
 } = preferencesSlice.actions;
 

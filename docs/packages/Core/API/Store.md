@@ -30,7 +30,7 @@ Settings are stored according to a strategy, from enum `ThSettingsStorageStrateg
 
 Publications are only told apart with a `publicationKey` or a `settingsStorage` on the reader, see [SettingsStorage Interface](../../Reader/ReadMe.md#settingsstorage-interface). Without them, every setting is global.
 
-`ThSettingsStorageStrategies` maps settings keys to strategies, per scope, like the settings orders (`reflowOrder`, `fxlOrder`, `webPubOrder`, `divinaOrder`): `reflow`, `fxl`, `webPub` and `divina` take `ThSettingsKeys`, `audio` takes `ThAudioKeys` and `readAlong` takes `ThReadAlongKeys`. A setting left out is global. `defaultSettingsStorageStrategies` follows Thorium Mobile: reflowable settings are glocal but the theme, which is always global; fixed-layout and Divina settings are glocal, theme included; audio settings are global; read along’s voice, volume and pitch are global, its language override is local, while switching voices for other languages, highlights, prosody and verbosity are glocal.
+`ThSettingsStorageStrategies` maps settings keys to strategies, per scope, like the settings orders (`reflowOrder`, `fxlOrder`, `webPubOrder`, `divinaOrder`): `reflow`, `fxl`, `webPub` and `divina` take `ThSettingsKeys`, `audio` takes `ThAudioKeys` and `readAloud` takes `ThReadAloudKeys`. A setting left out is global. `defaultSettingsStorageStrategies` follows Thorium Mobile: reflowable settings are glocal but the theme, which is always global; fixed-layout and Divina settings are glocal, theme included; audio settings are global; read aloud’s voice, volume and pitch are global, its language override is local, while switching voices for other languages, highlights, prosody and verbosity are glocal.
 
 Spread the defaults in your own file, and pass it to `ThStoreProvider`, or to `makeStore(storageKey, externalReducers, settingsStorageStrategies)` for a custom store:
 
@@ -111,9 +111,9 @@ interface PlayerReducerState {
 - `setTrackReady`: Set track-ready flag
 - `setSeekableRanges`: Update seekable time ranges
 
-### ReadAlongSettings Reducer
+### ReadAloudSettings Reducer
 
-Manages read-along preferences. Values map to the TS-Toolkit `ReadAloudNavigator` preferences, and `null` means the navigator’s default. The slice is persisted, and its values are submitted as preferences when read-along loads.
+Manages read-aloud preferences. Values map to the TS-Toolkit `ReadAloudNavigator` preferences, and `null` means the navigator’s default. The slice is persisted, and its values are submitted as preferences when read-aloud loads.
 
 **State Interface:**
 ```typescript
@@ -121,7 +121,7 @@ type HighlightStateKey = "utteranceStyle" | "wordStyle";
 
 // A style without tint takes the reading theme’s color
 interface HighlightStateObject {
-  preset: ThReadAlongHighlightPresetKeys;
+  preset: ThReadAloudHighlightPresetKeys;
   custom: Partial<Record<HighlightStateKey, ReadAloudDecorationStyle>>;
   baseline: Partial<Record<HighlightStateKey, ReadAloudDecorationStyle>>;
 }
@@ -130,12 +130,12 @@ type ProsodyStateKey = "rate" | "pauseDuration" | "autoPause";
 
 // A null value falls back to the navigator’s default
 interface ProsodyStateObject {
-  preset: ThReadAlongProsodyPresetKeys;
+  preset: ThReadAloudProsodyPresetKeys;
   custom: Partial<Record<ProsodyStateKey, number | ReadAloudSettings["autoPause"] | null>>;
   baseline: Partial<Record<ProsodyStateKey, number | ReadAloudSettings["autoPause"] | null>>;
 }
 
-interface ReadAlongSettingsReducerState {
+interface ReadAloudSettingsReducerState {
   voice: Record<string, string>;      // Voice ids by publication language, the navigator’s own voice for a language without one
   format: ReadAloudSettings["format"] | null;
   interruptions: ReadAloudSettings["interruptions"] | null; // How each role is read where it interrupts the text, set by the notes, page breaks, abbreviations, glossary and bibliography settings
@@ -157,24 +157,24 @@ interface ReadAlongSettingsReducerState {
 ```
 
 **Actions:**
-- `setReadAlongVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
-- `setReadAlongFormat`, `setReadAlongInterruptions`, `setReadAlongKeepCentered`, `setReadAlongLanguage`, `setReadAlongLanguageOverride`, `setReadAlongSegmentation`, `setReadAlongPitch`, `setReadAlongVolume`: Set the matching preference
-- `setReadAlongVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
-- `setReadAlongRate`, `setReadAlongPauseDuration`, `setReadAlongAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
-- `setReadAlongUtteranceStyle`, `setReadAlongWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles
-- `setReadAlongHighlightPreset`: Apply a highlight preset, with payload `{ preset, values, effective }`
-- `setReadAlongHighlightEffective`: Update the resolved styles only, e.g. when the reading theme changes
-- `setReadAlongProsodyPreset`: Apply a prosody preset, with payload `{ preset, values, effective }`
-- `setReadAlongProsodyEffective`: Update the resolved values only, e.g. when the auto pause is resolved against the layout
-- `hydrateReadAlongSettings`: Merge a publication’s stored settings into the state, with payload `{ values, reset }`: `reset` lists the local settings it has no value for, which go back to their initial value
+- `setReadAloudVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
+- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`: Set the matching preference
+- `setReadAloudVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
+- `setReadAloudRate`, `setReadAloudPauseDuration`, `setReadAloudAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
+- `setReadAloudUtteranceStyle`, `setReadAloudWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles
+- `setReadAloudHighlightPreset`: Apply a highlight preset, with payload `{ preset, values, effective }`
+- `setReadAloudHighlightEffective`: Update the resolved styles only, e.g. when the reading theme changes
+- `setReadAloudProsodyPreset`: Apply a prosody preset, with payload `{ preset, values, effective }`
+- `setReadAloudProsodyEffective`: Update the resolved values only, e.g. when the auto pause is resolved against the layout
+- `hydrateReadAloudSettings`: Merge a publication’s stored settings into the state, with payload `{ values, reset }`: `reset` lists the local settings it has no value for, which go back to their initial value
 
-### ReadAlongPlayer Reducer
+### ReadAloudPlayer Reducer
 
-Manages the read-along player. `isActive` and `layout` are user state, stored per publication only, through `useSettingsStorage`: they aren’t persisted with the rest of the store, so read along doesn’t start in another publication. The other fields are session state, reset each time read-along loads.
+Manages the read-aloud player. `isActive` and `layout` are user state, stored per publication only, through `useSettingsStorage`: they aren’t persisted with the rest of the store, so read aloud doesn’t start in another publication. The other fields are session state, reset each time read-aloud loads.
 
 **State Interface:**
 ```typescript
-interface ReadAlongMetadata {
+interface ReadAloudMetadata {
   title: string;
   subtitle?: string;
   authors?: string[];
@@ -182,39 +182,39 @@ interface ReadAlongMetadata {
   language?: string;
 }
 
-interface ReadAlongVoiceControls {
+interface ReadAloudVoiceControls {
   boundary: boolean; // The voice reports word boundaries, needed for word highlighting
   speed: boolean;    // The voice supports changing the rate
   pitch: boolean;    // The voice supports changing the pitch
 }
 
-type ReadAlongLayout = "mini" | "expanded";
+type ReadAloudLayout = "mini" | "expanded";
 
-interface ReadAlongPlayerReducerState {
+interface ReadAloudPlayerReducerState {
   isActive: boolean;
-  layout: ReadAlongLayout;     // Restored when read-along is activated again
-  metadata: ReadAlongMetadata | null;
+  layout: ReadAloudLayout;     // Restored when read-aloud is activated again
+  metadata: ReadAloudMetadata | null;
   status: ReadAloudState;
-  voiceControls: ReadAlongVoiceControls;
+  voiceControls: ReadAloudVoiceControls;
   navigatorVoice: ReadAloudSettings["voice"]; // The navigator's voice for each language, picked when none is stored
   anyVoiceHasBoundaries: boolean | null; // Any voice for the publication's language reports word boundaries, null until known
   sleepTimer: { remainingSeconds: number | null };
-  settingsContainer: ThReadAlongSettingsContainerKeys;
+  settingsContainer: ThReadAloudSettingsContainerKeys;
 }
 ```
 
 **Actions:**
-- `setReadAlongActive`: Show or hide the player
-- `setReadAlongLayout`: Set the layout restored on activation
-- `setReadAlongStatus`: Set the navigator state
-- `setReadAlongVoiceControls`: Set what the current voice supports
-- `setReadAlongNavigatorVoice`: Set the navigator's voice for each language, from its `voicesChanged` listener
-- `setReadAlongAnyVoiceHasBoundaries`: Set whether any voice for the publication's language reports word boundaries
-- `setReadAlongSleepTimer`: Update the sleep timer
-- `setReadAlongMetadata`: Set the publication metadata shown by the player
-- `setReadAlongSettingsContainer`: Switch the settings menu between its main view and the voice, highlight, prosody or verbosity submenu
-- `hydrateReadAlongPlayer`: Restore a publication’s stored `isActive` and `layout`, or their initial values when missing
-- `resetReadAlongPlayer`: Reset the session fields, keeping `isActive`, `layout` and `metadata`
+- `setReadAloudActive`: Show or hide the player
+- `setReadAloudLayout`: Set the layout restored on activation
+- `setReadAloudStatus`: Set the navigator state
+- `setReadAloudVoiceControls`: Set what the current voice supports
+- `setReadAloudNavigatorVoice`: Set the navigator's voice for each language, from its `voicesChanged` listener
+- `setReadAloudAnyVoiceHasBoundaries`: Set whether any voice for the publication's language reports word boundaries
+- `setReadAloudSleepTimer`: Update the sleep timer
+- `setReadAloudMetadata`: Set the publication metadata shown by the player
+- `setReadAloudSettingsContainer`: Switch the settings menu between its main view and the voice, highlight, prosody or verbosity submenu
+- `hydrateReadAloudPlayer`: Restore a publication’s stored `isActive` and `layout`, or their initial values when missing
+- `resetReadAloudPlayer`: Reset the session fields, keeping `isActive`, `layout` and `metadata`
 
 ### Actions Reducer
 
@@ -446,7 +446,7 @@ interface PreferencesReducerState {
     hideOnForwardScroll?: boolean;
     showOnBackwardScroll?: boolean;
   };
-  readAlong?: {
+  readAloud?: {
     generateFromMarkup?: boolean;
     readFromPointer?: boolean;
     detachable?: boolean;
@@ -462,7 +462,7 @@ interface PreferencesReducerState {
 - `setUI`: Update UI settings
 - `setScrollAffordances`: Configure scroll behavior
 - `setPaginatedAffordance`: Update paginated affordance settings
-- `setReadAlong`: Update read-along runtime preferences (generateFromMarkup, readFromPointer, detachable, startInViewport, keepAwake)
+- `setReadAloud`: Update read-aloud runtime preferences (generateFromMarkup, readFromPointer, detachable, startInViewport, keepAwake)
 - `updateFromPreferences`: Bulk update from a preferences object
 
 > [!NOTE]

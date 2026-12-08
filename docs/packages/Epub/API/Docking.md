@@ -83,7 +83,7 @@ const useDocking = <T extends string>(key: T, { canReserve = true }: { canReserv
 
 **Parameters:**
 - `key`: A unique identifier for the dockable component
-- `canReserve`: whether a [reserved](../../../customization/Docking.md#reserved-actions) action holds its dock slot right now. The read-along player only reserves its slot while read-along is active
+- `canReserve`: whether a [reserved](../../../customization/Docking.md#reserved-actions) action holds its dock slot right now. The read-aloud player only reserves its slot while read-aloud is active
 
 **Returns:**
 - `getDocker`: Function that returns an array of available docking positions based on:

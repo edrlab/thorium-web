@@ -1,4 +1,4 @@
-import { ThAudioKeys, ThReadAlongKeys, ThSettingsKeys } from "@/preferences/models";
+import { ThAudioKeys, ThReadAloudKeys, ThSettingsKeys } from "@/preferences/models";
 
 export enum ThSettingsStorageStrategy {
   // Shared by all publications
@@ -16,7 +16,7 @@ export interface ThSettingsStorageStrategies {
   webPub: Partial<Record<ThSettingsKeys, ThSettingsStorageStrategy>>;
   divina: Partial<Record<ThSettingsKeys, ThSettingsStorageStrategy>>;
   audio: Partial<Record<ThAudioKeys, ThSettingsStorageStrategy>>;
-  readAlong: Partial<Record<ThReadAlongKeys, ThSettingsStorageStrategy>>;
+  readAloud: Partial<Record<ThReadAloudKeys, ThSettingsStorageStrategy>>;
 }
 
 // Reflowable settings, but the theme which is always shared
@@ -61,18 +61,18 @@ export const defaultSettingsStorageStrategies: ThSettingsStorageStrategies = {
   },
   audio: {},
   // Voice, volume and pitch are global
-  readAlong: {
-    [ThReadAlongKeys.language]: ThSettingsStorageStrategy.glocal,
+  readAloud: {
+    [ThReadAloudKeys.language]: ThSettingsStorageStrategy.glocal,
     // Corrects one publication's metadata, so never carried over to another
-    [ThReadAlongKeys.languageOverride]: ThSettingsStorageStrategy.local,
-    [ThReadAlongKeys.highlightPresets]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.utteranceStyle]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.wordStyle]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.keepCentered]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.prosodyPresets]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.rate]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.pauseDuration]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.autoPause]: ThSettingsStorageStrategy.glocal,
-    [ThReadAlongKeys.verbosity]: ThSettingsStorageStrategy.glocal
+    [ThReadAloudKeys.languageOverride]: ThSettingsStorageStrategy.local,
+    [ThReadAloudKeys.highlightPresets]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.utteranceStyle]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.wordStyle]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.keepCentered]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.prosodyPresets]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.rate]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.pauseDuration]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.autoPause]: ThSettingsStorageStrategy.glocal,
+    [ThReadAloudKeys.verbosity]: ThSettingsStorageStrategy.glocal
   }
 };

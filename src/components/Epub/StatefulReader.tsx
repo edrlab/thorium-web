@@ -9,7 +9,7 @@ import {
 
 import readerStyles from "../assets/styles/thorium-web.reader.app.module.css";
 import arrowStyles from "../assets/styles/thorium-web.reader.paginatedArrow.module.css";
-import readAlongStyles from "../ReadAlong/assets/styles/thorium-web.readAlong.module.css";
+import readAloudStyles from "../ReadAloud/assets/styles/thorium-web.readAloud.module.css";
 
 import {
   ThLayoutDirection,
@@ -19,7 +19,7 @@ import {
   ThSettingsKeys,
   ThDockingKeys,
   ThActionsKeys,
-  ThReadAlongActionKeys
+  ThReadAloudActionKeys
 } from "../../preferences/models";
 
 import { ThPluginRegistry } from "../Plugins/PluginRegistry";
@@ -39,7 +39,7 @@ import {
   Layout,
   TimelineItem
 } from "@readium/shared";
-import { PositionStorage, ReadAlongConfig, StatefulReaderProps } from "../Reader/StatefulReaderWrapper";
+import { PositionStorage, ReadAloudConfig, StatefulReaderProps } from "../Reader/StatefulReaderWrapper";
 
 import { StatefulDockingWrapper } from "../Docking/StatefulDockingWrapper";
 import { StatefulReaderHeader } from "../StatefulReaderHeader";
@@ -53,7 +53,7 @@ import { useEpubStatelessCache } from "./Hooks/useEpubStatelessCache";
 import { useEpubReaderInit } from "./Hooks/useReaderInit";
 import { useEpubNavigator } from "@/core/Hooks/Epub/useEpubNavigator";
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud";
-import { useReadAlongInit, useReadAlongMetadata, useReadAlongState } from "@/components/ReadAlong/Hooks";
+import { useReadAloudInit, useReadAloudMetadata, useReadAloudState } from "@/components/ReadAloud/Hooks";
 import { useFullscreen } from "@/core/Hooks/useFullscreen";
 import { usePrevious } from "@/core/Hooks/usePrevious";
 import { useI18n } from "@/i18n/useI18n";
@@ -113,7 +113,7 @@ export const StatefulReader = ({
   positionStorage,
   publicationKey,
   settingsStorage,
-  readAlong,
+  readAloud,
   containerRefSetter
 }: StatefulReaderProps) => {
   const [pluginsRegistered, setPluginsRegistered] = useState(false);
@@ -136,13 +136,13 @@ export const StatefulReader = ({
   return (
     <>
       <ThPluginProvider>
-        <StatefulReaderInner publication={ publication } localDataKey={ localDataKey } positionStorage={ positionStorage } readAlong={ readAlong } containerRefSetter={ containerRefSetter } />
+        <StatefulReaderInner publication={ publication } localDataKey={ localDataKey } positionStorage={ positionStorage } readAloud={ readAloud } containerRefSetter={ containerRefSetter } />
       </ThPluginProvider>
     </>
   );
 };
 
-const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readAlong, containerRefSetter }: { publication: Publication; localDataKey: string | null; positionStorage?: PositionStorage; readAlong?: ReadAlongConfig; containerRefSetter?: (el: Element | null) => void }) => {
+const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readAloud, containerRefSetter }: { publication: Publication; localDataKey: string | null; positionStorage?: PositionStorage; readAloud?: ReadAloudConfig; containerRefSetter?: (el: Element | null) => void }) => {
   const { fxlActionKeys, fxlThemeKeys, reflowActionKeys, reflowThemeKeys } = useFilteredPreferenceKeys();
   const { preferences, getFontMetadata, getFontInjectables } = usePreferences();
   const { direction: uiDirection } = useLocale();
@@ -194,10 +194,10 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   
   const isImmersive = useAppSelector(state => state.reader.isImmersive);
   const isHovering = useAppSelector(state => state.reader.isHovering);
-  const isReadAlongActive = useAppSelector(state => state.readAlongPlayer.isActive);
-  const isNavigationLocked = useAppSelector(state => state.readAlongPlayer.isNavigationLocked);
-  const isReadAlongPlaying = useAppSelector(state => state.readAlongPlayer.status === "playing");
-  const isReadAlongDetached = useAppSelector(state => state.readAlongPlayer.isDetached);
+  const isReadAloudActive = useAppSelector(state => state.readAloudPlayer.isActive);
+  const isNavigationLocked = useAppSelector(state => state.readAloudPlayer.isNavigationLocked);
+  const isReadAloudPlaying = useAppSelector(state => state.readAloudPlayer.status === "playing");
+  const isReadAloudDetached = useAppSelector(state => state.readAloudPlayer.isDetached);
 
   const layoutUI = isFXL 
     ? preferences.theming.layout.ui?.fxl || ThLayoutUI.layered 
@@ -231,10 +231,10 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     isImmersive,
     isHovering,
     arrowsOccupySpace,
-    isReadAlongActive,
+    isReadAloudActive,
     isNavigationLocked,
-    isReadAlongPlaying,
-    isReadAlongDetached
+    isReadAloudPlaying,
+    isReadAloudDetached
   );
 
   const atPublicationStart = useAppSelector(state => state.publication.atPublicationStart);
@@ -253,25 +253,25 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   }, [dispatch]);
   
   const { handleFullscreen } = useFullscreen(onFsChange);
-  const { toggleActive: toggleReadAlong, isExpanded: isReadAlongExpanded } = useReadAlongState();
-  const hasPinnedBottomBarOffset = isFXL && layoutUI === ThLayoutUI.layered && isReadAlongActive && !isReadAlongExpanded;
+  const { toggleActive: toggleReadAloud, isExpanded: isReadAloudExpanded } = useReadAloudState();
+  const hasPinnedBottomBarOffset = isFXL && layoutUI === ThLayoutUI.layered && isReadAloudActive && !isReadAloudExpanded;
 
   const epubNavigator = useEpubNavigator();
   const readAloudNavigator = useReadAloudNavigator();
-  const { readFromPointer, play: playReadAlong, pause: pauseReadAlong, reattach } = readAloudNavigator;
+  const { readFromPointer, play: playReadAloud, pause: pauseReadAloud, reattach } = readAloudNavigator;
 
-  const toggleReadAlongPlayback = useCallback(() => {
-    if (cache.current.isReadAlongPlaying) {
-      pauseReadAlong();
+  const toggleReadAloudPlayback = useCallback(() => {
+    if (cache.current.isReadAloudPlaying) {
+      pauseReadAloud();
     } else {
-      playReadAlong();
+      playReadAloud();
       dispatch(setImmersive(true));
       dispatch(setUserNavigated(true));
     }
-  }, [cache, playReadAlong, pauseReadAlong, dispatch]);
+  }, [cache, playReadAloud, pauseReadAloud, dispatch]);
 
-  const reattachReadAlong = useCallback(() => {
-    if (cache.current.isReadAlongDetached) reattach();
+  const reattachReadAloud = useCallback(() => {
+    if (cache.current.isReadAloudDetached) reattach();
   }, [cache, reattach]);
 
   const {
@@ -364,9 +364,9 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
       }
   }, [cache, preferences.affordances.scroll, toggleIsImmersive]);
 
-  // While read along is active, a press on content reads from there, other presses are handled as usual.
+  // While read aloud is active, a press on content reads from there, other presses are handled as usual.
   const handlePointer = useCallback((event: FrameClickEvent, fallback: (event: FrameClickEvent) => void) => {
-    if (!cache.current.isReadAlongActive) return fallback(event);
+    if (!cache.current.isReadAloudActive) return fallback(event);
     readFromPointer(event).then((handled) => {
       if (!handled) return fallback(event);
       dispatch(setUserNavigated(true));
@@ -514,7 +514,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
         case NavPeripheralType.moveEnd:          moveTo("end");        break;
         case NavPeripheralType.zoomIn:           zoomIn();             break;
         case NavPeripheralType.zoomOut:          zoomOut();            break;
-        case PlaybackPeripheralType.playPause:   toggleReadAlongPlayback(); break;
+        case PlaybackPeripheralType.playPause:   toggleReadAloudPlayback(); break;
         default: {
           const actionKey = fromActionPeripheralType(data.type);
 
@@ -523,15 +523,15 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
             return;
           }
 
-          // Starts or stops read along like its trigger, rather than expanding the player
-          if (actionKey === ThActionsKeys.readAlong) {
-            toggleReadAlong();
+          // Starts or stops read aloud like its trigger, rather than expanding the player
+          if (actionKey === ThActionsKeys.readAloud) {
+            toggleReadAloud();
             return;
           }
 
-          // Has no container to open, unlike the other read along actions
-          if (actionKey === ThReadAlongActionKeys.reattach) {
-            reattachReadAlong();
+          // Has no container to open, unlike the other read aloud actions
+          if (actionKey === ThReadAloudActionKeys.reattach) {
+            reattachReadAloud();
             return;
           }
 
@@ -551,7 +551,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
         }
       }
     },
-  }), [navLayout, setLocalData, dispatch, handlePointer, handleTap, handleClick, cache, preferences.affordances.scroll, isScrollStart, isScrollEnd, updatePublicationNavigationState, moveTo, goProgression, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAlong, toggleReadAlongPlayback, reattachReadAlong, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
+  }), [navLayout, setLocalData, dispatch, handlePointer, handleTap, handleClick, cache, preferences.affordances.scroll, isScrollStart, isScrollEnd, updatePublicationNavigationState, moveTo, goProgression, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
   
   // getLocalData() returns a plain JSON.parse()'d object on cold load (not yet a real
   // Locator instance) — EpubNavigator calls Timeline.locate() on this at startup, which
@@ -591,8 +591,8 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
-  useReadAlongInit({ navigatorReady, config: readAlong, getVisualNavigator: epubNavigator.getInstance });
-  useReadAlongMetadata(publication);
+  useReadAloudInit({ navigatorReady, config: readAloud, getVisualNavigator: epubNavigator.getInstance });
+  useReadAloudMetadata(publication);
 
   const applyConstraint = useCallback(async (value: number) => {
     await submitPreferences({
@@ -697,7 +697,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
             </nav> 
             : <></> }
 
-            <article className={ classNames(readerStyles.wrapper, hasPinnedBottomBarOffset && readAlongStyles.pinnedBottomBarOffset) } aria-label={ t("reader.app.publicationWrapper") }>
+            <article className={ classNames(readerStyles.wrapper, hasPinnedBottomBarOffset && readAloudStyles.pinnedBottomBarOffset) } aria-label={ t("reader.app.publicationWrapper") }>
               <div id="thorium-web-container" className={ readerStyles.iframeContainer } ref={ container }></div>
             </article>
 
