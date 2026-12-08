@@ -10,7 +10,9 @@ import {
   Layout, 
   ReadingProgression,
   Feature,
-  Profile
+  Profile,
+  getMediaOverlay,
+  hasMediaOverlays
 } from "@readium/shared";
 import { useAppDispatch } from "@/lib/hooks";
 import {
@@ -20,6 +22,8 @@ import {
   setScriptMode,
   setPositionsList,
   setHasDisplayTransformability,
+  setHasMediaOverlays,
+  setHasMediaOverlayActiveClass,
 } from "@/lib/publicationReducer";
 import { getScriptMode } from "@readium/navigator";
 import { setReaderProfile, ReaderProfile } from "@/lib/readerReducer";
@@ -228,6 +232,10 @@ export const usePublication = ({
     ) || false;
     setHasDisplayTransformabilityState(displayTransformability);
     dispatch(setHasDisplayTransformability(displayTransformability));
+
+    const mediaOverlays = hasMediaOverlays(publication);
+    dispatch(setHasMediaOverlays(mediaOverlays));
+    dispatch(setHasMediaOverlayActiveClass(mediaOverlays && !!getMediaOverlay(publication.metadata)?.activeClass));
 
     // Positions list (only for epub)
     if (profile === "epub" && publication) {

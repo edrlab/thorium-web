@@ -340,6 +340,7 @@ interface ReadAloudSettingsObject {
   wordStyle: ReadAloudSettings["wordStyle"] | null;
   voice: ReadAloudSettings["voice"] | null;
   primaryLanguageOverride: string | null;
+  mediaOverlay: boolean | null;
 }
 
 function useReadAloudSettingsCache(
@@ -357,7 +358,8 @@ function useReadAloudSettingsCache(
   utteranceStyle: ReadAloudSettings["utteranceStyle"] | null,
   wordStyle: ReadAloudSettings["wordStyle"] | null,
   voice: ReadAloudSettings["voice"] | null,
-  languageOverride: string | null
+  languageOverride: string | null,
+  mediaOverlay: boolean | null
 ): React.MutableRefObject<{ settings: ReadAloudSettingsObject }>
 ```
 

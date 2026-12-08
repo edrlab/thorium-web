@@ -143,6 +143,7 @@ interface ReadAlongSettingsReducerState {
   verbosity: Partial<Record<"reflow" | "fxl" | "divina", ReadAloudSettings["verbosity"]>>; // Per format, like the reading theme
   language: ReadAloudSettings["language"] | null;
   languageOverride: string | null;    // Local to the publication
+  mediaOverlay: boolean | null;       // Local to the publication, whether its media overlays are read in place of speech
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
@@ -158,7 +159,7 @@ interface ReadAlongSettingsReducerState {
 
 **Actions:**
 - `setReadAlongVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
-- `setReadAlongFormat`, `setReadAlongInterruptions`, `setReadAlongKeepCentered`, `setReadAlongLanguage`, `setReadAlongLanguageOverride`, `setReadAlongSegmentation`, `setReadAlongPitch`, `setReadAlongVolume`: Set the matching preference
+- `setReadAlongFormat`, `setReadAlongInterruptions`, `setReadAlongKeepCentered`, `setReadAlongLanguage`, `setReadAlongLanguageOverride`, `setReadAlongMediaOverlay`, `setReadAlongSegmentation`, `setReadAlongPitch`, `setReadAlongVolume`: Set the matching preference
 - `setReadAlongVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
 - `setReadAlongRate`, `setReadAlongPauseDuration`, `setReadAlongAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
 - `setReadAlongUtteranceStyle`, `setReadAlongWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles
@@ -278,6 +279,8 @@ interface PublicationReducerState {
   isRTL: boolean;
   scriptMode: ScriptMode; // "ltr" | "rtl" | "cjk-horizontal" | "cjk-vertical"
   hasDisplayTransformability: boolean;
+  hasMediaOverlays: boolean;
+  hasMediaOverlayActiveClass: boolean; // The media overlays declare an activeClass
   positionsList: SerializedLocator[];
   atPublicationStart: boolean;
   atPublicationEnd: boolean;
@@ -297,6 +300,8 @@ interface PublicationReducerState {
 - `setRTL`: Set publication as right-to-left
 - `setScriptMode`: Set the publication's script mode (`ScriptMode` from `@readium/navigator`)
 - `setHasDisplayTransformability`: Set display transformability flag
+- `setHasMediaOverlays`: Set whether the reading order has media overlays
+- `setHasMediaOverlayActiveClass`: Set whether the media overlays declare an `activeClass`
 - `setPositionsList`: Update positions list
 - `setPublicationStart`: Set at publication start state
 - `setPublicationEnd`: Set at publication end state

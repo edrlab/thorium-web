@@ -56,6 +56,7 @@ const SETTINGS_KEY_TO_PREFERENCE = {
     [ThReadAlongKeys.keepCentered]: "keepCentered",
     [ThReadAlongKeys.language]: "language",
     [ThReadAlongKeys.languageOverride]: "primaryLanguageOverride",
+    [ThReadAlongKeys.mediaOverlay]: "mediaOverlay",
     [ThReadAlongKeys.notes]: "interruptions",
     [ThReadAlongKeys.pageBreaks]: "interruptions",
     [ThReadAlongKeys.pauseDuration]: "pauseDuration",

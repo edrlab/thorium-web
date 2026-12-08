@@ -136,6 +136,7 @@ export interface ReadAlongSettingsReducerState {
   verbosity: ReadAlongVerbosityStateObject;
   language: ReadAloudSettings["language"] | null;
   languageOverride: string | null;
+  mediaOverlay: boolean | null;
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
@@ -156,6 +157,7 @@ const initialState: ReadAlongSettingsReducerState = {
   verbosity: {},
   language: null,
   languageOverride: null,
+  mediaOverlay: null,
   segmentation: null,
   pauseDuration: null,
   autoPause: null,
@@ -200,6 +202,9 @@ export const readAlongSettingsSlice = createSlice({
     },
     setReadAlongLanguageOverride: (state, action) => {
       state.languageOverride = action.payload
+    },
+    setReadAlongMediaOverlay: (state, action) => {
+      state.mediaOverlay = action.payload
     },
     setReadAlongSegmentation: (state, action) => {
       state.segmentation = action.payload
@@ -296,6 +301,7 @@ export const {
   setReadAlongVerbosity,
   setReadAlongLanguage,
   setReadAlongLanguageOverride,
+  setReadAlongMediaOverlay,
   setReadAlongSegmentation,
   setReadAlongPauseDuration,
   setReadAlongAutoPause,

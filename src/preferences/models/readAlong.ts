@@ -29,6 +29,7 @@ export enum ThReadAlongKeys {
   verbosity = "verbosity",
   language = "language",
   languageOverride = "languageOverride",
+  mediaOverlay = "mediaOverlay",
   format = "format",
   notes = "notes",
   pageBreaks = "pageBreaks",

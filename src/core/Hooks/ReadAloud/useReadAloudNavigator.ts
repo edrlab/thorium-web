@@ -9,6 +9,7 @@ import {
   GuidedNavigationProvider,
   IReadAloudDefaults,
   IReadAloudPreferences,
+  MediaOverlays,
   ReadAloudListeners,
   ReadAloudNavigator,
   ReadAloudPreferences,
@@ -56,6 +57,7 @@ export interface ReadAloudNavigatorLoadProps {
   defaults?: IReadAloudDefaults;
   engine?: ReadiumSpeechPlaybackEngine;
   provider?: GuidedNavigationProvider;
+  mediaOverlays?: MediaOverlays;
   keepAwake?: boolean;
   readFromPointerRules?: ReadFromPointerRule[];
   contextualizationOverrides?: ContextualizationOverrides;
@@ -91,6 +93,7 @@ export const useReadAloudNavigator = () => {
         {
           engine: config.engine,
           provider: config.provider,
+          mediaOverlays: config.mediaOverlays,
           preferences: config.preferences || {},
           defaults: config.defaults || {},
           keepAwake: config.keepAwake,
