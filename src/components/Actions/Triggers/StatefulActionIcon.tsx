@@ -104,6 +104,7 @@ export const StatefulActionIcon = ({
         )
       } : undefined }
       { ...Object.fromEntries(Object.entries(props).filter(([key]) => key !== "className")) }
+      aria-label={ props["aria-label"] ?? (props["aria-labelledby"] ? undefined : tooltipLabel) }
     >
       { children }
     </ThActionButton>
