@@ -4,17 +4,17 @@ import { useCallback, useEffect, useRef } from "react";
 
 import readerStyles from "./assets/styles/thorium-web.reader.app.module.css";
 import readerPaginationStyles from "./assets/styles/thorium-web.reader.pagination.module.css";
-import readAlongStyles from "./ReadAlong/assets/styles/thorium-web.readAlong.module.css";
+import readAloudStyles from "./ReadAloud/assets/styles/thorium-web.readAloud.module.css";
 
-import { ThActionsKeys, ThBreakpoints, ThLayoutUI, ThFormatPref, ThProgressionFormat, ThNavigationAffordance, defaultReadAlongAction } from "@/preferences/models";
+import { ThActionsKeys, ThBreakpoints, ThLayoutUI, ThFormatPref, ThProgressionFormat, ThNavigationAffordance, defaultReadAloudAction } from "@/preferences/models";
 
 import { ThFooter } from "@/core/Components/Reader/ThFooter";
 import { StatefulReaderProgression } from "./StatefulReaderProgression";
 import { ThInteractiveOverlay } from "../core/Components/Reader/ThInteractiveOverlay";
 import { StatefulReaderPagination } from "./StatefulReaderPagination";
 import { ThPaginationLinkProps } from "@/core/Components/Reader/ThPagination";
-import { StatefulReadAlongMiniPlayer } from "./ReadAlong/StatefulReadAlongMiniPlayer";
-import { StatefulReadAlongMiniPlayerProgression } from "./ReadAlong/StatefulReadAlongMiniPlayerProgression";
+import { StatefulReadAloudMiniPlayer } from "./ReadAloud/StatefulReadAloudMiniPlayer";
+import { StatefulReadAloudMiniPlayerProgression } from "./ReadAloud/StatefulReadAloudMiniPlayerProgression";
 
 import { Link, Publication } from "@readium/shared";
 
@@ -27,7 +27,7 @@ import { setHovering } from "@/lib/readerReducer";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { useIsScroll, useIsPageBased } from "@/hooks";
 import { useAdjacentReadingOrderItems } from "./hooks/useAdjacentReadingOrderItems";
-import { useReadAlongState } from "./ReadAlong/Hooks/useReadAlongState";
+import { useReadAloudState } from "./ReadAloud/Hooks/useReadAloudState";
 
 import classNames from "classnames";
 
@@ -57,15 +57,15 @@ export const StatefulReaderFooter = ({
   const breakpoint = useAppSelector(state => state.theming.containerBreakpoint);
   const reducedMotion = useAppSelector(state => state.theming.prefersReducedMotion);
   const adjacentTimelineItems = useAppSelector(state => state.publication.adjacentTimelineItems);
-  // Read-along state is global, so it is ignored in profiles that don't implement read along
-  const isReadAlongProfile = useAppSelector(state => state.reader.profile !== "divina");
-  const isNavigationLocked = useAppSelector(state => state.readAlongPlayer.isNavigationLocked) && isReadAlongProfile;
+  // Read-aloud state is global, so it is ignored in profiles that don't implement read aloud
+  const isReadAloudProfile = useAppSelector(state => state.reader.profile !== "divina");
+  const isNavigationLocked = useAppSelector(state => state.readAloudPlayer.isNavigationLocked) && isReadAloudProfile;
   const { previous: previousReadingOrderItem, next: nextReadingOrderItem } = useAdjacentReadingOrderItems(publication.readingOrder);
   const { preferences } = usePreferences();
   const affordance = preferences.affordances.scroll.affordance;
-  const { isActive: isReadAlongActive, isExpanded: isReadAlongExpanded } = useReadAlongState();
-  const showReadAlong = isReadAlongProfile && isReadAlongActive && !isReadAlongExpanded;
-  const showMiniPlayerProgression = (preferences.actions.keys[ThActionsKeys.readAlong]?.miniPlayer ?? defaultReadAlongAction.miniPlayer).progression;
+  const { isActive: isReadAloudActive, isExpanded: isReadAloudExpanded } = useReadAloudState();
+  const showReadAloud = isReadAloudProfile && isReadAloudActive && !isReadAloudExpanded;
+  const showMiniPlayerProgression = (preferences.actions.keys[ThActionsKeys.readAloud]?.miniPlayer ?? defaultReadAloudAction.miniPlayer).progression;
 
   const dispatch = useAppDispatch();
 
@@ -152,38 +152,38 @@ export const StatefulReaderFooter = ({
   useEffect(() => {
     // Blur any focused element when entering immersive mode
     // The mini player stays visible in immersive mode, so it keeps focus
-    if (isImmersive && !showReadAlong) {
+    if (isImmersive && !showReadAloud) {
       const focusElement = document.activeElement;
       if (focusElement && footerRef.current?.contains(focusElement)) {
         (focusElement as HTMLElement).blur();
       }
     }
-  }, [isImmersive, showReadAlong]);
+  }, [isImmersive, showReadAloud]);
 
   return(
     <>
     <ThInteractiveOverlay
       className={ classNames(readerStyles.barOverlay, readerStyles.footerOverlay) }
-      isActive={ layout === ThLayoutUI.layered && isImmersive && !isHovering && !showReadAlong }
+      isActive={ layout === ThLayoutUI.layered && isImmersive && !isHovering && !showReadAloud }
       onMouseEnter={ setHover }
       onMouseLeave={ removeHover }
     />
 
     <ThFooter
       ref={ footerRef }
-      className={ classNames(readerStyles.bottomBar, showReadAlong && readAlongStyles.pinnedBottomBar) }
+      className={ classNames(readerStyles.bottomBar, showReadAloud && readAloudStyles.pinnedBottomBar) }
       aria-label={ t("reader.app.footer.label") }
       onMouseEnter={ setHover }
       onMouseLeave={ removeHover }
       { ...focusWithinProps }
     >
-      { showReadAlong
-        ? <div ref={ miniPlayerContainerRef } className={ readAlongStyles.miniPlayerContainer }>
+      { showReadAloud
+        ? <div ref={ miniPlayerContainerRef } className={ readAloudStyles.miniPlayerContainer }>
             <FocusScope restoreFocus={ true }>
-              <StatefulReadAlongMiniPlayer ref={ miniPlayerRef } playerActionsRef={ miniPlayerActionsRef } />
+              <StatefulReadAloudMiniPlayer ref={ miniPlayerRef } playerActionsRef={ miniPlayerActionsRef } />
             </FocusScope>
             { showMiniPlayerProgression && (
-              <StatefulReadAlongMiniPlayerProgression
+              <StatefulReadAloudMiniPlayerProgression
                 containerRef={ miniPlayerContainerRef }
                 miniPlayerRef={ miniPlayerRef }
                 playerActionsRef={ miniPlayerActionsRef }

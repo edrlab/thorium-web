@@ -14,7 +14,7 @@ interface StatefulAudioMediaActionsProps {}
 
 ### PlaybackActionPair
 
-Renders a plugin action as a button `Trigger` and its `Target`, sharing the trigger’s ref so the target opens from it. Used by the audio and read-along players’ actions bars, and also exported from the `divina`, `epub`, `webpub` and `reader` packages.
+Renders a plugin action as a button `Trigger` and its `Target`, sharing the trigger’s ref so the target opens from it. Used by the audio and read-aloud players’ actions bars, and also exported from the `divina`, `epub`, `webpub` and `reader` packages.
 
 ```typescript
 interface PlaybackActionPairProps {
@@ -48,7 +48,7 @@ interface StatefulAudioProgressBarProps {}
 
 Play/pause toggle. Icon and aria-label update based on current playback status.
 
-Shared with the read-along players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioPlayPauseButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioPlayPauseButton`.
 
 ```typescript
 interface StatefulPlayPauseButtonProps {
@@ -81,9 +81,9 @@ interface StatefulNextTrackButtonProps {
 
 ### StatefulSkipBackwardButton
 
-In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read along, goes to the previous sentence.
+In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence.
 
-Shared with the read-along players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton`.
 
 ```typescript
 interface StatefulSkipBackwardButtonProps {
@@ -94,9 +94,9 @@ interface StatefulSkipBackwardButtonProps {
 
 ### StatefulSkipForwardButton
 
-In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read along, goes to the next sentence.
+In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence.
 
-Shared with the read-along players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton`.
 
 ```typescript
 interface StatefulSkipForwardButtonProps {
@@ -113,7 +113,7 @@ They render the shared `StatefulVolumeTrigger` and `StatefulVolumeContainer` wit
 
 ### StatefulVolumeTrigger, StatefulVolumeContainer
 
-Shared by the audio and read-along players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. They render no class of their own, and use `useVolumeAction`, which reads and sets the volume of the current profile. They render on iOS too: hiding them there is up to the audio actions, as it only applies to media element volume.
+Shared by the audio and read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. They render no class of their own, and use `useVolumeAction`, which reads and sets the volume of the current profile. They render on iOS too: hiding them there is up to the audio actions, as it only applies to media element volume.
 
 ```typescript
 interface StatefulVolumeTriggerProps extends StatefulActionTriggerProps {
@@ -138,7 +138,7 @@ They render the shared `StatefulPlaybackRateTrigger` and `StatefulPlaybackRateCo
 
 ### StatefulPlaybackRateTrigger, StatefulPlaybackRateContainer
 
-Shared by the audio and read-along players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. They render no class of their own, and use `usePlaybackRateAction`, which reads and sets the rate of the current profile. In read along, they are disabled when the voice can’t change its rate.
+Shared by the audio and read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. They render no class of their own, and use `usePlaybackRateAction`, which reads and sets the rate of the current profile. In read aloud, they are disabled when the voice can’t change its rate.
 
 ```typescript
 interface StatefulPlaybackRateTriggerProps extends StatefulActionTriggerProps {
@@ -172,7 +172,7 @@ They render the shared `StatefulSleepTimerTrigger` and `StatefulSleepTimerContai
 
 ### StatefulSleepTimerTrigger, StatefulSleepTimerContainer
 
-Shared by the audio and read-along players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. They render no class of their own, and use `useSleepTimerAction`, which reads and sets the timer of the current profile. `useSleepTimerCountdown` runs the countdown and pauses playback; call it where the player is always mounted.
+Shared by the audio and read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. They render no class of their own, and use `useSleepTimerAction`, which reads and sets the timer of the current profile. `useSleepTimerCountdown` runs the countdown and pauses playback; call it where the player is always mounted.
 
 ```typescript
 interface StatefulSleepTimerTriggerProps extends StatefulActionTriggerProps {
@@ -210,13 +210,13 @@ interface StatefulAudioTocActionProps {
 }
 ```
 
-## Shared with Read Along
+## Shared with Read Aloud
 
-The volume, playback rate and sleep timer actions also make up the read-along player’s actions, and the playback buttons its controls, styled with read-along classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
+The volume, playback rate and sleep timer actions also make up the read-aloud player’s actions, and the playback buttons its controls, styled with read-aloud classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
 
 - **In the audio player** (`ThAudioPreferencesProvider`): audio preferences, the audio navigator and the `audioSettings` / `player` state, as described above.
-- **In a reader** (`ThPreferencesProvider`): `preferences.readAlong`, the read-aloud navigator and the `readAlongSettings` / `readAlongPlayer` state. They are disabled until read-along has loaded, and the playback rate also when the current voice can’t change its rate.
+- **In a reader** (`ThPreferencesProvider`): `preferences.readAloud`, the read-aloud navigator and the `readAloudSettings` / `readAloudPlayer` state. They are disabled until read-aloud has loaded, and the playback rate also when the current voice can’t change its rate.
 
-In read-along, the sleep timer only supports durations: the end of resource and end of fragment presets have no effect there, and its default presets don’t include them.
+In read-aloud, the sleep timer only supports durations: the end of resource and end of fragment presets have no effect there, and its default presets don’t include them.
 
-See [Read Along](../../../customization/ReadAlong.md) for configuring them.
+See [Read Aloud](../../../customization/ReadAloud.md) for configuring them.

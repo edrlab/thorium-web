@@ -241,7 +241,7 @@ Available `ThProgressionFormat` variants:
 - `progressionOfResource`: "x% of y" (e.g. "75% of Chapter 1")
 - `none`: Hides the progression display
 
-Where space is limited, e.g. next to the read-along mini player, a compact form of the format is shown, using the same strings:
+Where space is limited, e.g. next to the read-aloud mini player, a compact form of the format is shown, using the same strings:
 - `positionsPercentOfTotal`: "x-y of z"
 - `positionsOfTotal`: "x-y"
 - `positionsLeft`: "x left"
@@ -401,4 +401,4 @@ The `keys` object contains the themes (key of `ThThemeKeys` enum as a property) 
 
 Tokens become `--th-theme-*` custom properties on `:root`, and are passed to the publication as its reading colors, so a CSS-wide keyword such as `inherit` isn’t a valid token value and is ignored.
 
-The colors of the read-along highlight aren’t theme tokens: highlight themes declare them for each reading theme. If you add a reading theme, add it to every highlight theme too, see [Highlight Themes](./ReadAlong.md#highlight-themes).
+The colors of the read-aloud highlight aren’t theme tokens: highlight themes declare them for each reading theme. If you add a reading theme, add it to every highlight theme too, see [Highlight Themes](./ReadAloud.md#highlight-themes).

@@ -14,8 +14,8 @@ import { useAppSelector } from "@/lib/hooks";
 import { NavPeripheralType, PlaybackPeripheralType, toActionPeripheralType, toDockingPeripheralType, ZOOM_IN_KEY_COMBOS, ZOOM_OUT_KEY_COMBOS } from "@/helpers/peripherals";
 
 export const useWebPubKeyboardPeripherals = (): IKeyboardPeripheralsConfig => {
-  const isReadAlongActive = useAppSelector(state => state.readAlongPlayer.isActive);
-  const readAlongActive = useObservableCondition(isReadAlongActive);
+  const isReadAloudActive = useAppSelector(state => state.readAloudPlayer.isActive);
+  const readAloudActive = useObservableCondition(isReadAloudActive);
   const { actionsKeys, docking } = useActionsPreferences();
   const { isSupported: isFullscreenSupported } = useFullscreen();
   const { webPubActionKeys } = useFilteredPreferenceKeys();
@@ -34,7 +34,7 @@ export const useWebPubKeyboardPeripherals = (): IKeyboardPeripheralsConfig => {
     };
 
     const config: IKeyboardPeripheralsConfig = [
-      { type: PlaybackPeripheralType.playPause, keyCombos: [{ keyCode: 32, suppressOnInteractiveElement: true, condition: readAlongActive }] },
+      { type: PlaybackPeripheralType.playPause, keyCombos: [{ keyCode: 32, suppressOnInteractiveElement: true, condition: readAloudActive }] },
       { type: NavPeripheralType.zoomIn,  keyCombos: [...ZOOM_IN_KEY_COMBOS]  },
       { type: NavPeripheralType.zoomOut, keyCombos: [...ZOOM_OUT_KEY_COMBOS] },
     ];
@@ -50,5 +50,5 @@ export const useWebPubKeyboardPeripherals = (): IKeyboardPeripheralsConfig => {
     }
 
     return config;
-  }, [readAlongActive, actionsKeys, docking.keys, isFullscreenAvailable, isTocAvailable, isSettingsAvailable, isJumpToPositionAvailable]);
+  }, [readAloudActive, actionsKeys, docking.keys, isFullscreenAvailable, isTocAvailable, isSettingsAvailable, isJumpToPositionAvailable]);
 };

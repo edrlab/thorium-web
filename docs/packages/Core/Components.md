@@ -52,7 +52,7 @@ The Core package provides various UI components organized into categories:
 - `Containers`: Components that are used for modals, popovers, etc.
 - `Forms`: Components that are used for collecting user input.
 - `Menu`: Components for creating menus and menus items.
-- `Playback`: Components shared by the audio and read-along players.
+- `Playback`: Components shared by the audio and read-aloud players.
 - `Reader`: Components for the general interface of the reader.
 - `Settings`: Components for settings (switche, slider, numberfield, etc.).
 - `Tooltips`: Components for tooltips.
@@ -72,7 +72,7 @@ Please refer to the [Audio Components API documentation](./API/Components/Audio.
 
 ## Playback Components
 
-Core primitives shared by the audio and read-along players.
+Core primitives shared by the audio and read-aloud players.
 
 ```tsx
 import {

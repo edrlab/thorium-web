@@ -56,7 +56,7 @@ The Reader expects the following props:
 - `publicationKey`: `string | null` (optional) — the publication’s key for its settings in IndexedDB, e.g. `usePublication`’s `selfLink`
 - `positionStorage`: `PositionStorage` (optional) — an interface for persisting reading positions
 - `settingsStorage`: `SettingsStorage` (optional) — an interface for persisting each publication’s settings, instead of IndexedDB (see [SettingsStorage Interface](#settingsstorage-interface))
-- `readAlong`: `ReadAlongConfig` (optional) — factories for read along’s Guided Navigation provider and speech engine, and the read-aloud navigator’s configuration, for `"epub"` and `"webPub"` (see [Read Along](../../customization/ReadAlong.md#provider-and-engine))
+- `readAloud`: `ReadAloudConfig` (optional) — factories for read aloud’s Guided Navigation provider and speech engine, and the read-aloud navigator’s configuration, for `"epub"` and `"webPub"` (see [Read Aloud](../../customization/ReadAloud.md#provider-and-engine))
 - `plugins`: `ReaderPlugins` (optional) — per-profile plugin factories (see [Plugins](#plugins))
 - `i18n`: `Partial<InitOptions>` (optional) — i18next initialization options forwarded to `ThI18nProvider`. Use this to add extra namespaces, change the backend load path, or pass any other i18next config (see [i18n configuration](#i18n-configuration))
 - `resolveCoverUrl`: `(url: string) => string` (optional) — rewrites absolute http(s) cover URLs before they are fetched, e.g. to route them through a CORS proxy. Currently only the audio player fetches covers (see [Cover URLs](#cover-urls))
@@ -183,7 +183,7 @@ const epubPlugins = async (): Promise<ThPlugin[]> => {
 />
 ```
 
-Besides `actions` and `settings`, `components` accepts `primaryAudioActions` for the audio player’s media bar, and `readAlongActions` for the read-along players. Read-along actions are Trigger/Target pairs like reader actions, keyed by the `readAlongAction` custom key (see [Read Along](../../customization/ReadAlong.md#extending-read-along)).
+Besides `actions` and `settings`, `components` accepts `primaryAudioActions` for the audio player’s media bar, and `readAloudActions` for the read-aloud players. Read-aloud actions are Trigger/Target pairs like reader actions, keyed by the `readAloudAction` custom key (see [Read Aloud](../../customization/ReadAloud.md#extending-read-aloud)).
 
 The wrapper will not mount the reader until the factory has resolved, ensuring the plugin registry is initialised with the correct plugins from the start. Only the factory matching the active profile is called — unused factories are never loaded.
 
@@ -224,13 +224,13 @@ interface StoredSettings {
   webPubSettings?: Partial<WebPubSettingsReducerState>; // WebPub
   divinaSettings?: Partial<DivinaSettingsReducerState>; // Divina
   audioSettings?: Partial<AudioSettingsState>;          // Audio
-  readAlongSettings?: Partial<ReadAlongSettingsReducerState>; // EPUB and WebPub
-  readAlongPlayer?: Pick<ReadAlongPlayerReducerState, "isActive" | "layout">; // EPUB and WebPub, this publication only
+  readAloudSettings?: Partial<ReadAloudSettingsReducerState>; // EPUB and WebPub
+  readAloudPlayer?: Pick<ReadAloudPlayerReducerState, "isActive" | "layout">; // EPUB and WebPub, this publication only
   theme?: ThemeStateObject;                    // EPUB, Divina and Audio, as WebPub has no theme
 }
 ```
 
-Only the reader’s profile settings that aren’t global are stored. The reading theme and verbosity are stored for the publication’s format only, e.g. `theme.fxl` for a fixed-layout EPUB. `readAlongPlayer` is never stored globally: a publication without its own starts with read along off. `get` is read once, when the reader mounts, which waits for it. `set` is called once on the first opening, and after each change, with all the publication’s glocal and local settings.
+Only the reader’s profile settings that aren’t global are stored. The reading theme and verbosity are stored for the publication’s format only, e.g. `theme.fxl` for a fixed-layout EPUB. `readAloudPlayer` is never stored globally: a publication without its own starts with read aloud off. `get` is read once, when the reader mounts, which waits for it. `set` is called once on the first opening, and after each change, with all the publication’s glocal and local settings.
 
 ### Supported Profiles
 

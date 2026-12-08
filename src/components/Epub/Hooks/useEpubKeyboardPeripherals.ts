@@ -17,10 +17,10 @@ import { NavPeripheralType, PlaybackPeripheralType, toActionPeripheralType, toDo
 export const useEpubKeyboardPeripherals = (): IKeyboardPeripheralsConfig => {
   const isScroll = useIsScroll();
   const isFXL = useAppSelector(state => state.publication.isFXL);
-  const isReadAlongActive = useAppSelector(state => state.readAlongPlayer.isActive);
+  const isReadAloudActive = useAppSelector(state => state.readAloudPlayer.isActive);
   const noScroll = useObservableCondition(!isScroll);
-  const spaceTurnsPages = useObservableCondition(!isScroll && !isReadAlongActive);
-  const readAlongActive = useObservableCondition(isReadAlongActive);
+  const spaceTurnsPages = useObservableCondition(!isScroll && !isReadAloudActive);
+  const readAloudActive = useObservableCondition(isReadAloudActive);
   const zoomActive = useObservableCondition(!isFXL);
   const { actionsKeys, docking } = useActionsPreferences();
   const { isSupported: isFullscreenSupported } = useFullscreen();
@@ -42,7 +42,7 @@ export const useEpubKeyboardPeripherals = (): IKeyboardPeripheralsConfig => {
     };
 
     const config: IKeyboardPeripheralsConfig = [
-      { type: PlaybackPeripheralType.playPause,   keyCombos: [{ keyCode: 32,              suppressOnInteractiveElement: true, condition: readAlongActive }] },
+      { type: PlaybackPeripheralType.playPause,   keyCombos: [{ keyCode: 32,              suppressOnInteractiveElement: true, condition: readAloudActive }] },
       { type: NavPeripheralType.progressForward,  keyCombos: [{ keyCode: 32,              suppressOnInteractiveElement: true, condition: spaceTurnsPages }] },
       { type: NavPeripheralType.progressBackward, keyCombos: [{ keyCode: 32, shift: true, suppressOnInteractiveElement: true, condition: spaceTurnsPages }] },
       { type: NavPeripheralType.moveRight,        keyCombos: [{ keyCode: 39,              suppressOnInteractiveElement: true, condition: noScroll }] },
@@ -68,5 +68,5 @@ export const useEpubKeyboardPeripherals = (): IKeyboardPeripheralsConfig => {
     }
 
     return config;
-  }, [noScroll, spaceTurnsPages, readAlongActive, zoomActive, actionsKeys, docking.keys, isFullscreenAvailable, isTocAvailable, isSettingsAvailable, isJumpToPositionAvailable]);
+  }, [noScroll, spaceTurnsPages, readAloudActive, zoomActive, actionsKeys, docking.keys, isFullscreenAvailable, isTocAvailable, isSettingsAvailable, isJumpToPositionAvailable]);
 };

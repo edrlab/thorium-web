@@ -221,16 +221,16 @@ function usePreferences<K extends CustomizableKeys = DefaultKeys>(): {
 - Font service integration for font management
 - Preferences update functionality
 
-### useReadAlongPreferences
+### useReadAloudPreferences
 
-Hook for accessing the read-along preferences (`preferences.readAlong`).
+Hook for accessing the read-aloud preferences (`preferences.readAloud`).
 
 ```typescript
-function useReadAlongPreferences<K extends CustomizableKeys = DefaultKeys>(): ThReadAlongPref<K>
+function useReadAloudPreferences<K extends CustomizableKeys = DefaultKeys>(): ThReadAloudPref<K>
 ```
 
 **Features:**
-- Falls back to `defaultReadAlongPreferences` when `readAlong` isn’t set, or outside a `ThPreferencesProvider`
+- Falls back to `defaultReadAloudPreferences` when `readAloud` isn’t set, or outside a `ThPreferencesProvider`
 - Never throws
 
 ### usePreferenceKeys

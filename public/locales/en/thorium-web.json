@@ -124,7 +124,7 @@
         "max": "Max"
       }
     },
-    "readAlong": {
+    "readAloud": {
       "player": {
         "actions": "Player actions",
         "mediaActions": "Read aloud actions"

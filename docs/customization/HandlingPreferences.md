@@ -187,27 +187,27 @@ const prefs = createPreferences<MyKeys>({
 });
 ```
 
-Read-along has its own customizable keys, declared the same way:
+Read-aloud has its own customizable keys, declared the same way:
 
-- `readAlongAction`: actions of the read-along player, added to `readAlong.actions` and rendered through the plugin `readAlongActions` map;
-- `readAlong`: read-along settings, added to `readAlong.settings`. Their `keys` entries are typed as range settings;
-- `readAlongVoice`: components of the voice group, added to `readAlong.settings.voice`, like `text` and `spacing`;
-- `readAlongHighlight`: components of the highlight group, added to `readAlong.settings.highlight`, like `text` and `spacing`;
-- `readAlongProsody`: components of the prosody group, added to `readAlong.settings.prosody`, like `text` and `spacing`;
-- `readAlongVerbosity`: components of the verbosity group, added to `readAlong.settings.verbosity`, like `text` and `spacing`.
+- `readAloudAction`: actions of the read-aloud player, added to `readAloud.actions` and rendered through the plugin `readAloudActions` map;
+- `readAloud`: read-aloud settings, added to `readAloud.settings`. Their `keys` entries are typed as range settings;
+- `readAloudVoice`: components of the voice group, added to `readAloud.settings.voice`, like `text` and `spacing`;
+- `readAloudHighlight`: components of the highlight group, added to `readAloud.settings.highlight`, like `text` and `spacing`;
+- `readAloudProsody`: components of the prosody group, added to `readAloud.settings.prosody`, like `text` and `spacing`;
+- `readAloudVerbosity`: components of the verbosity group, added to `readAloud.settings.verbosity`, like `text` and `spacing`.
 
 ```typescript
 type MyKeys = {
-  readAlongAction: ThReadAlongActionKeys | "myReadAlongAction";
-  readAlong: ThReadAlongKeys | "myReadAlongSetting";
-  readAlongVoice: ThReadAlongVoiceKeys | "myVoiceSetting";
-  readAlongHighlight: ThReadAlongHighlightKeys | "myHighlightSetting";
-  readAlongProsody: ThReadAlongProsodyKeys | "myProsodySetting";
-  readAlongVerbosity: ThReadAlongVerbosityKeys | "myVerbositySetting";
+  readAloudAction: ThReadAloudActionKeys | "myReadAloudAction";
+  readAloud: ThReadAloudKeys | "myReadAloudSetting";
+  readAloudVoice: ThReadAloudVoiceKeys | "myVoiceSetting";
+  readAloudHighlight: ThReadAloudHighlightKeys | "myHighlightSetting";
+  readAloudProsody: ThReadAloudProsodyKeys | "myProsodySetting";
+  readAloudVerbosity: ThReadAloudVerbosityKeys | "myVerbositySetting";
 } & CustomizableKeys;
 ```
 
-See the [Read Along doc](./ReadAlong.md) for more details.
+See the [Read Aloud doc](./ReadAloud.md) for more details.
 
 ### Using the Provider
 

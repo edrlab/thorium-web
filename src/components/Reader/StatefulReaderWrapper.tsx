@@ -26,8 +26,8 @@ import { SettingsReducerState } from "@/lib/settingsReducer";
 import { WebPubSettingsReducerState } from "@/lib/webPubSettingsReducer";
 import { DivinaSettingsReducerState } from "@/lib/divinaSettingsReducer";
 import { AudioSettingsState } from "@/lib/audioSettingsReducer";
-import { ReadAlongSettingsReducerState } from "@/lib/readAlongSettingsReducer";
-import { ReadAlongPlayerReducerState } from "@/lib/readAlongPlayerReducer";
+import { ReadAloudSettingsReducerState } from "@/lib/readAloudSettingsReducer";
+import { ReadAloudPlayerReducerState } from "@/lib/readAloudPlayerReducer";
 import { ThemeStateObject } from "@/lib/themeReducer";
 import { propsToCSSVars } from "@/core/Helpers/propsToCSSVars";
 import { prefixString } from "@/core/Helpers/prefixString";
@@ -57,8 +57,8 @@ export interface StoredSettings {
   webPubSettings?: Partial<WebPubSettingsReducerState>;
   divinaSettings?: Partial<DivinaSettingsReducerState>;
   audioSettings?: Partial<AudioSettingsState>;
-  readAlongSettings?: Partial<ReadAlongSettingsReducerState>;
-  readAlongPlayer?: Pick<ReadAlongPlayerReducerState, "isActive" | "layout">;
+  readAloudSettings?: Partial<ReadAloudSettingsReducerState>;
+  readAloudPlayer?: Pick<ReadAloudPlayerReducerState, "isActive" | "layout">;
   theme?: ThemeStateObject;
 }
 
@@ -67,7 +67,7 @@ export interface SettingsStorage {
   set: (settings: StoredSettings) => void | Promise<void>;
 }
 
-export interface ReadAlongConfig {
+export interface ReadAloudConfig {
   provider?: (publication: Publication) => GuidedNavigationProvider;
   // Called on each start, as the read-aloud navigator destroys its engine when it stops
   engine?: (publication: Publication) => ReadiumSpeechPlaybackEngine | Promise<ReadiumSpeechPlaybackEngine>;
@@ -84,7 +84,7 @@ export interface StatefulReaderProps {
   positionStorage?: PositionStorage;
   publicationKey?: string | null;
   settingsStorage?: SettingsStorage;
-  readAlong?: ReadAlongConfig;
+  readAloud?: ReadAloudConfig;
   containerRefSetter?: (el: Element | null) => void;
 }
 
@@ -108,7 +108,7 @@ export interface ReaderComponentProps<
   positionStorage?: PositionStorage;
   publicationKey?: string | null;
   settingsStorage?: SettingsStorage;
-  readAlong?: ReadAlongConfig;
+  readAloud?: ReadAloudConfig;
   plugins?: ReaderPlugins;
   i18n?: Partial<InitOptions>;
   /**
@@ -265,7 +265,7 @@ interface ReaderContentProps {
   positionStorage?: PositionStorage;
   publicationKey?: string | null;
   settingsStorage?: SettingsStorage;
-  readAlong?: ReadAlongConfig;
+  readAloud?: ReadAloudConfig;
   plugins?: ThPlugin[];
   coverUrl?: string;
 }

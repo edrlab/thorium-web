@@ -8,7 +8,7 @@ This document provides detailed API documentation for all components in the EPUB
 - [Docking](#docking)
 - [Settings](#settings)
 - [Sheets](#sheets)
-- [Read Along](#read-along)
+- [Read Aloud](#read-aloud)
 - [Reader UI](#reader-ui)
 - [Plugins](#plugins)
 
@@ -25,7 +25,7 @@ The Actions components provide functionality for user interactions and controls:
 - **Jump to Position**: Navigate to specific positions (`StatefulJumpToPositionTrigger`)
 - **Settings**: Configure reader settings (`StatefulVisualSettingsContainer`, `StatefulSettingsTrigger`)
 - **Table of Contents**: Navigate book structure (`StatefulTocContainer`, `StatefulTocTrigger`)
-- **Read Along**: Read the publication aloud (`StatefulReadAlongContainer`, `StatefulReadAlongTrigger`), see [Read Along](#read-along)
+- **Read Aloud**: Read the publication aloud (`StatefulReadAloudContainer`, `StatefulReadAloudTrigger`), see [Read Aloud](#read-aloud)
 
 ### Action Triggers
 - `StatefulActionIcon`: Base component for action icons
@@ -93,15 +93,15 @@ Sheet components provide different types of overlays and panels:
 - `StatefulSheetWrapper`: Base wrapper for sheets
 - `useBottomSheetSnap`: Snapping and drag indicator behavior of the bottom sheet, for sheets built on `ThBottomSheet`
 
-## Read Along
+## Read Aloud
 
-Read-along components read the publication aloud, highlight what is read, and provide a mini player and an expanded player:
+Read-aloud components read the publication with text-to-speech, highlight what is read, and provide a mini player and an expanded player:
 
-- `StatefulReadAlongMiniPlayer`, `StatefulReadAlongPlayer`: the players
-- `StatefulReadAlongMediaActions` and `StatefulReadAlongSettingsTrigger` / `StatefulReadAlongSettingsContainer`: the player’s actions
-- `StatefulReadAlongVoice`, `StatefulReadAlongRate`, `StatefulReadAlongHighlightGroup`, etc.: its settings
+- `StatefulReadAloudMiniPlayer`, `StatefulReadAloudPlayer`: the players
+- `StatefulReadAloudMediaActions` and `StatefulReadAloudSettingsTrigger` / `StatefulReadAloudSettingsContainer`: the player’s actions
+- `StatefulReadAloudVoice`, `StatefulReadAloudRate`, `StatefulReadAloudHighlightGroup`, etc.: its settings
 
-See the [Read Along API Reference](./ReadAlong.md) for more details.
+See the [Read Aloud API Reference](./ReadAloud.md) for more details.
 
 ## Reader UI
 
@@ -131,9 +131,9 @@ Plugin system components:
 A plugin’s `components` can provide:
 
 - `actions`: reader actions, as Trigger/Target pairs;
-- `settings`: settings components. Their `type` adds them to a group: `"text"`, `"spacing"`, or `"readAlongHighlight"` for the read-along highlight submenu;
+- `settings`: settings components. Their `type` adds them to a group: `"text"`, `"spacing"`, or `"readAloudHighlight"` for the read-aloud highlight submenu;
 - `primaryAudioActions`: actions of the audio player’s media bar;
-- `readAlongActions`: actions of the read-along players, as Trigger/Target pairs.
+- `readAloudActions`: actions of the read-aloud players, as Trigger/Target pairs.
 
 ## Common Features
 

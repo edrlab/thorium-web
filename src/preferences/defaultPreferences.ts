@@ -28,8 +28,8 @@ import {
   defaultFullscreenAction,
   defaultTocAction,
   defaultJumpToPositionAction,
-  defaultReadAlongAction,
-  defaultReadAlongPreferences,
+  defaultReadAloudAction,
+  defaultReadAloudPreferences,
   defaultContentProtectionConfig,
   defaultFontCollection,
   defaultLetterSpacing,
@@ -332,21 +332,21 @@ export const defaultPreferences: ThPreferences<DefaultKeys> = createPreferences<
     reflowOrder: [
       ThActionsKeys.settings,
       ThActionsKeys.toc,
-      ThActionsKeys.readAlong,
+      ThActionsKeys.readAloud,
       ThActionsKeys.fullscreen,
       ThActionsKeys.jumpToPosition
     ],
     fxlOrder: [
       ThActionsKeys.settings,
       ThActionsKeys.toc,
-      ThActionsKeys.readAlong,
+      ThActionsKeys.readAloud,
       ThActionsKeys.fullscreen,
       ThActionsKeys.jumpToPosition
     ],
     webPubOrder: [
       ThActionsKeys.settings,
       ThActionsKeys.toc,
-      ThActionsKeys.readAlong,
+      ThActionsKeys.readAloud,
       ThActionsKeys.fullscreen
     ],
     divinaOrder: [
@@ -361,10 +361,10 @@ export const defaultPreferences: ThPreferences<DefaultKeys> = createPreferences<
       [ThActionsKeys.fullscreen]: defaultFullscreenAction,
       [ThActionsKeys.toc]: defaultTocAction,
       [ThActionsKeys.jumpToPosition]: defaultJumpToPositionAction,
-      [ThActionsKeys.readAlong]: defaultReadAlongAction,
+      [ThActionsKeys.readAloud]: defaultReadAloudAction,
     }
   },
-  readAlong: defaultReadAlongPreferences,
+  readAloud: defaultReadAloudPreferences,
   docking: {
     displayOrder: [
       ThDockingKeys.transient,

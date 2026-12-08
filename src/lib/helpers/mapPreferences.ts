@@ -92,12 +92,12 @@ export const mapPreferencesToState = <T extends CustomizableKeys>(prefs: ThPrefe
       fxl: mapPaginatedAffordance(prefs.affordances?.paginated?.fxl),
       divina: mapPaginatedAffordance(prefs.affordances?.paginated?.divina)
     },
-    readAlong: {
-      generateFromMarkup: prefs.readAlong?.generateFromMarkup,
-      readFromPointer: prefs.readAlong?.readFromPointer,
-      detachable: prefs.readAlong?.detachable,
-      startInViewport: prefs.readAlong?.startInViewport,
-      keepAwake: prefs.readAlong?.keepAwake
+    readAloud: {
+      generateFromMarkup: prefs.readAloud?.generateFromMarkup,
+      readFromPointer: prefs.readAloud?.readFromPointer,
+      detachable: prefs.readAloud?.detachable,
+      startInViewport: prefs.readAloud?.startInViewport,
+      keepAwake: prefs.readAloud?.keepAwake
     }
   };
 }
@@ -248,10 +248,10 @@ export const mapStateToPreferences = <T extends CustomizableKeys = CustomizableK
         }
       })
     },
-    ...(state.readAlong && {
-      readAlong: {
-        ...currentPrefs.readAlong,
-        ...state.readAlong
+    ...(state.readAloud && {
+      readAloud: {
+        ...currentPrefs.readAloud,
+        ...state.readAloud
       }
     })
   };

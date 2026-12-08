@@ -13,7 +13,7 @@ import {
   ThSettingsKeys,
   ThDockingKeys,
   ThActionsKeys,
-  ThReadAlongActionKeys
+  ThReadAloudActionKeys
 } from "@/preferences/models";
 
 import { ThPluginRegistry } from "../Plugins/PluginRegistry";
@@ -37,13 +37,13 @@ import {
 import { StatefulDockingWrapper } from "../Docking/StatefulDockingWrapper";
 import { StatefulReaderHeader } from "../StatefulReaderHeader";
 import { StatefulReaderFooter } from "../StatefulReaderFooter";
-import { PositionStorage, ReadAlongConfig } from "../Reader/StatefulReaderWrapper";
+import { PositionStorage, ReadAloudConfig } from "../Reader/StatefulReaderWrapper";
 
 import { usePreferences } from "@/preferences/hooks/usePreferences";
 import { useSettingsComponentStatus } from "@/components/Settings/hooks/useSettingsComponentStatus";
 import { useWebPubNavigator } from "@/core/Hooks/WebPub";
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud";
-import { useReadAlongInit, useReadAlongMetadata, useReadAlongState } from "@/components/ReadAlong/Hooks";
+import { useReadAloudInit, useReadAloudMetadata, useReadAloudState } from "@/components/ReadAloud/Hooks";
 import { useWebPubReaderInit } from "./Hooks/useReaderInit";
 import { useWebPubStatelessCache } from "./Hooks/useWebPubStatelessCache";
 import { useWebPubKeyboardPeripherals } from "./Hooks/useWebPubKeyboardPeripherals";
@@ -90,7 +90,7 @@ export const ExperimentalWebPubStatefulReader = ({
   positionStorage,
   publicationKey,
   settingsStorage,
-  readAlong,
+  readAloud,
   containerRefSetter
 }: StatefulReaderProps) => {
   const [pluginsRegistered, setPluginsRegistered] = useState(false);
@@ -114,13 +114,13 @@ export const ExperimentalWebPubStatefulReader = ({
   return (
     <>
       <ThPluginProvider>
-        <StatefulReaderInner publication={ publication } localDataKey={ localDataKey } positionStorage={ positionStorage } readAlong={ readAlong } containerRefSetter={ containerRefSetter } />
+        <StatefulReaderInner publication={ publication } localDataKey={ localDataKey } positionStorage={ positionStorage } readAloud={ readAloud } containerRefSetter={ containerRefSetter } />
       </ThPluginProvider>
     </>
   );
 };
 
-const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readAlong, containerRefSetter }: { publication: Publication; localDataKey: string | null; positionStorage?: PositionStorage; readAlong?: ReadAlongConfig; containerRefSetter?: (el: Element | null) => void }) => {
+const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readAloud, containerRefSetter }: { publication: Publication; localDataKey: string | null; positionStorage?: PositionStorage; readAloud?: ReadAloudConfig; containerRefSetter?: (el: Element | null) => void }) => {
   const { preferences, getFontMetadata, getFontInjectables } = usePreferences();
   const { t } = useI18n();
   const { getEffectiveSpacingValue } = useSpacingPresets();
@@ -152,9 +152,9 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   const hasDisplayTransformability = useAppSelector(state => state.publication.hasDisplayTransformability);
   const isImmersive = useAppSelector(state => state.reader.isImmersive);
   const isHovering = useAppSelector(state => state.reader.isHovering);
-  const isReadAlongActive = useAppSelector(state => state.readAlongPlayer.isActive);
-  const isReadAlongPlaying = useAppSelector(state => state.readAlongPlayer.status === "playing");
-  const isReadAlongDetached = useAppSelector(state => state.readAlongPlayer.isDetached);
+  const isReadAloudActive = useAppSelector(state => state.readAloudPlayer.isActive);
+  const isReadAloudPlaying = useAppSelector(state => state.readAloudPlayer.status === "playing");
+  const isReadAloudDetached = useAppSelector(state => state.readAloudPlayer.isDetached);
   const breakpoint = useAppSelector(state => state.theming.breakpoint);
   const containerBreakpoint = useAppSelector(state => state.theming.containerBreakpoint);
 
@@ -173,9 +173,9 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     textNormalization,
     wordSpacing,
     zoom,
-    isReadAlongActive,
-    isReadAlongPlaying,
-    isReadAlongDetached
+    isReadAloudActive,
+    isReadAloudPlaying,
+    isReadAloudDetached
   );
 
   const layoutUI = preferences.theming.layout.ui?.webPub || ThLayoutUI.stacked;
@@ -190,23 +190,23 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   }, [dispatch]);
   
   const { handleFullscreen } = useFullscreen(onFsChange);
-  const { toggleActive: toggleReadAlong } = useReadAlongState();
+  const { toggleActive: toggleReadAloud } = useReadAloudState();
 
   const webPubNavigator = useWebPubNavigator();
   const readAloudNavigator = useReadAloudNavigator();
-  const { readFromPointer, play: playReadAlong, pause: pauseReadAlong, reattach } = readAloudNavigator;
+  const { readFromPointer, play: playReadAloud, pause: pauseReadAloud, reattach } = readAloudNavigator;
 
-  const toggleReadAlongPlayback = useCallback(() => {
-    if (cache.current.isReadAlongPlaying) {
-      pauseReadAlong();
+  const toggleReadAloudPlayback = useCallback(() => {
+    if (cache.current.isReadAloudPlaying) {
+      pauseReadAloud();
     } else {
-      playReadAlong();
+      playReadAloud();
       dispatch(setImmersive(true));
     }
-  }, [cache, playReadAlong, pauseReadAlong, dispatch]);
+  }, [cache, playReadAloud, pauseReadAloud, dispatch]);
 
-  const reattachReadAlong = useCallback(() => {
-    if (cache.current.isReadAlongDetached) reattach();
+  const reattachReadAloud = useCallback(() => {
+    if (cache.current.isReadAloudDetached) reattach();
   }, [cache, reattach]);
 
   const {
@@ -247,9 +247,9 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
 
   const { zoomIn, zoomOut } = useZoomCallbacks(webPubNavigator);
 
-  // While read along is active, a press on content reads from there, other presses are handled as usual.
+  // While read aloud is active, a press on content reads from there, other presses are handled as usual.
   const handlePointer = useCallback((event: FrameClickEvent, fallback: (event: FrameClickEvent) => void) => {
-    if (!cache.current.isReadAlongActive) return fallback(event);
+    if (!cache.current.isReadAloudActive) return fallback(event);
     readFromPointer(event).then((handled) => {
       if (!handled) return fallback(event);
       dispatch(setImmersive(true));
@@ -319,7 +319,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
       switch (data.type) {
         case NavPeripheralType.zoomIn:  zoomIn();  break;
         case NavPeripheralType.zoomOut: zoomOut(); break;
-        case PlaybackPeripheralType.playPause: toggleReadAlongPlayback(); break;
+        case PlaybackPeripheralType.playPause: toggleReadAloudPlayback(); break;
         default: {
           const actionKey = fromActionPeripheralType(data.type);
 
@@ -328,15 +328,15 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
             return;
           }
 
-          // Starts or stops read along like its trigger, rather than expanding the player
-          if (actionKey === ThActionsKeys.readAlong) {
-            toggleReadAlong();
+          // Starts or stops read aloud like its trigger, rather than expanding the player
+          if (actionKey === ThActionsKeys.readAloud) {
+            toggleReadAloud();
             return;
           }
 
-          // Has no container to open, unlike the other read along actions
-          if (actionKey === ThReadAlongActionKeys.reattach) {
-            reattachReadAlong();
+          // Has no container to open, unlike the other read aloud actions
+          if (actionKey === ThReadAloudActionKeys.reattach) {
+            reattachReadAloud();
             return;
           }
 
@@ -356,7 +356,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
         }
       }
     },
-  }), [setLocalData, canGoBackward, canGoForward, dispatch, handlePointer, toggleIsImmersive, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAlong, toggleReadAlongPlayback, reattachReadAlong, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
+  }), [setLocalData, canGoBackward, canGoForward, dispatch, handlePointer, toggleIsImmersive, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
 
   // getLocalData() returns a plain JSON.parse()'d object on cold load (not yet a real
   // Locator instance) — the navigator calls Timeline.locate() on this at startup, which
@@ -389,8 +389,8 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
-  useReadAlongInit({ navigatorReady, config: readAlong, getVisualNavigator: webPubNavigator.getInstance });
-  useReadAlongMetadata(publication);
+  useReadAloudInit({ navigatorReady, config: readAloud, getVisualNavigator: webPubNavigator.getInstance });
+  useReadAloudMetadata(publication);
 
   return (
     <>

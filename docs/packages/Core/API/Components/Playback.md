@@ -1,6 +1,6 @@
 # Playback Components API Documentation
 
-Components shared by the audio and read-along players. They render no class of their own: pass yours with `className` and `compounds`.
+Components shared by the audio and read-aloud players. They render no class of their own: pass yours with `className` and `compounds`.
 
 ## ThCover
 

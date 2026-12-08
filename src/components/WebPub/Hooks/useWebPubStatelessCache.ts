@@ -6,9 +6,9 @@ import { FontFamilyStateObject } from "@/lib/settingsReducer";
 import { useWebPubSettingsCache, WebPubStatelessCache } from "@/core/Hooks/WebPub/useWebPubSettingsCache";
 
 export interface WebPubReaderStatelessCache extends WebPubStatelessCache {
-  isReadAlongActive: boolean;
-  isReadAlongPlaying: boolean;
-  isReadAlongDetached: boolean;
+  isReadAloudActive: boolean;
+  isReadAloudPlaying: boolean;
+  isReadAloudDetached: boolean;
 }
 
 export const useWebPubStatelessCache = (
@@ -26,9 +26,9 @@ export const useWebPubStatelessCache = (
   textNormalization: boolean,
   wordSpacing: number | null,
   zoom: number,
-  isReadAlongActive: boolean,
-  isReadAlongPlaying: boolean,
-  isReadAlongDetached: boolean
+  isReadAloudActive: boolean,
+  isReadAloudPlaying: boolean,
+  isReadAloudDetached: boolean
 ) => {
   const settingsCache = useWebPubSettingsCache(
     fontFamily,
@@ -49,16 +49,16 @@ export const useWebPubStatelessCache = (
 
   const cache = useRef<WebPubReaderStatelessCache>({
     settings: settingsCache.current.settings,
-    isReadAlongActive,
-    isReadAlongPlaying,
-    isReadAlongDetached
+    isReadAloudActive,
+    isReadAloudPlaying,
+    isReadAloudDetached
   });
 
   // Update cache synchronously on every render to ensure fresh values
   cache.current.settings = settingsCache.current.settings;
-  cache.current.isReadAlongActive = isReadAlongActive;
-  cache.current.isReadAlongPlaying = isReadAlongPlaying;
-  cache.current.isReadAlongDetached = isReadAlongDetached;
+  cache.current.isReadAloudActive = isReadAloudActive;
+  cache.current.isReadAloudPlaying = isReadAloudPlaying;
+  cache.current.isReadAloudDetached = isReadAloudDetached;
 
   return cache;
 };
