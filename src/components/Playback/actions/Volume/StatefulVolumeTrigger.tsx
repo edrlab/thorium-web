@@ -64,6 +64,7 @@ export const StatefulVolumeTrigger = ({ ref, variant, className }: StatefulVolum
     <StatefulActionIcon
       ref={ ref }
       className={ className }
+      aria-label={ t("reader.playback.preferences.audio.volume") }
       tooltipLabel={ t("reader.playback.preferences.audio.volume") }
       shortcut={ shortcut }
       placement="top"

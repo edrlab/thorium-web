@@ -29,6 +29,8 @@ export const StatefulPlaybackRateTrigger = ({ ref, variant, className, compounds
 
   const shortcut = actionsKeys[actionKey]?.shortcut;
 
+  const rateLabel = t("reader.playback.preferences.playbackRate.value", { rate: playbackRate });
+
   const dispatch = useAppDispatch();
 
   const toggleOpen = () => {
@@ -53,6 +55,7 @@ export const StatefulPlaybackRateTrigger = ({ ref, variant, className, compounds
   return (
     <StatefulActionIcon
       ref={ ref }
+      aria-label={ t("_pendingThoriumLocales.reader.playback.preferences.playbackRateAt.descriptive", { rate: rateLabel }) }
       tooltipLabel={ t("reader.playback.preferences.playbackRate.descriptive") }
       shortcut={ shortcut }
       placement="top"
@@ -61,7 +64,7 @@ export const StatefulPlaybackRateTrigger = ({ ref, variant, className, compounds
       className={ className }
     >
       <SpeedIcon aria-hidden="true" focusable="false" />
-      <span className={ compounds.label.className } aria-hidden="true">{ playbackRate }×</span>
+      <span className={ compounds.label.className } aria-hidden="true">{ rateLabel }</span>
     </StatefulActionIcon>
   );
 };

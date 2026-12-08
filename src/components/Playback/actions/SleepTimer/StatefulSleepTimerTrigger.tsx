@@ -66,6 +66,10 @@ export const StatefulSleepTimerTrigger = ({ ref, variant, className, compounds }
   return (
     <StatefulActionIcon
       ref={ ref }
+      aria-label={ isActive
+        ? t("_pendingThoriumLocales.reader.playback.preferences.sleepTimerAt.descriptive", { time: sleepTimerLabel })
+        : t("reader.playback.preferences.sleepTimer.descriptive")
+      }
       tooltipLabel={ t("reader.playback.preferences.sleepTimer.descriptive") }
       shortcut={ shortcut }
       placement="top"
