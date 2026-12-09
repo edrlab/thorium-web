@@ -27,6 +27,10 @@ export const PUBLICATION_MANIFESTS = {
   "moby-dick-webpub": "https://readium.org/webpub-manifest/examples/MobyDick/manifest.json",
   "molly-hopper": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9tb2xseS1ob3BwZXItdjEuMS53ZWJwdWI/manifest.json",
   "pepper-carrot-fresh-start": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9DYXJyb3QtUGVwcGVyLUZyZXNoLXN0YXJ0LmRpdmluYQ/manifest.json",
+  // Media Overlays
+  "peter-and-wendy": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9QZXRlci1hbmQtV2VuZHkuZXB1Yg/manifest.json",
+  "pride-and-prejudice": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9QcmlkZS1hbmQtUHJlanVkaWNlLmVwdWI/manifest.json",
+  "the-island-of-doctor-moreau": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9UaGUtSXNsYW5kLW9mLURvY3Rvci1Nb3JlYXUuZXB1Yg/manifest.json",
   // Audiobooks
   "flatland": "https://readium.org/webpub-manifest/examples/Flatland/manifest.json",
   "art-of-letters": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9hcnRfbGV0dGVycy56YWI%2Fmanifest.json",
