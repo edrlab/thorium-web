@@ -244,6 +244,14 @@ Stores the title, subtitle, authors, cover URL and main language of the publicat
 function useReadAloudMetadata(publication: Publication): void
 ```
 
+### useReadAloudLanguage
+
+Returns the language read aloud uses for the publication: the language override, or the publication’s main language.
+
+```typescript
+function useReadAloudLanguage(): string | undefined
+```
+
 ### useReadAloudState
 
 ```typescript
@@ -261,6 +269,14 @@ Activating restores the layout read aloud was in when it was stopped (mini or ex
 ### useReadAloudMiniPlayerType
 
 Returns what the mini player shows at the current breakpoint, from enum `ThMiniPlayerTypes` (`withMetadata` or `controlsOnly`).
+
+### usePlayPauseFocus
+
+Focuses the play/pause button once it is enabled, once per mount. When the page had no user input yet, the player was restored on load rather than started, and focus stays where it is.
+
+```typescript
+function usePlayPauseFocus(isDisabled: boolean): React.RefObject<HTMLButtonElement | null>
+```
 
 ### useHighlightPresets
 

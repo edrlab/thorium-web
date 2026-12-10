@@ -504,6 +504,21 @@ Converts React boolean state to ObservableCondition objects required by Readium 
 function useObservableCondition(value: boolean): ObservableCondition
 ```
 
+### useCoverUrlResolver
+
+Returns a function applying the cover URL resolver provided with `ThCoverUrlResolverContext`, e.g. by `StatefulReaderWrapper`’s `resolveCoverUrl`.
+
+```typescript
+type ThCoverUrlResolver = (url: string) => string;
+
+function useCoverUrlResolver(): (url: string | undefined) => string | undefined
+```
+
+**Features:**
+- Only absolute http(s) URLs are passed to the resolver; relative, `blob:` and other URLs are returned unchanged
+- Without a resolver, URLs are returned unchanged
+- The returned function keeps its identity when the resolver changes, so an inline resolver doesn’t refetch the cover
+
 ### useDocumentTitle
 
 Manages document title.
