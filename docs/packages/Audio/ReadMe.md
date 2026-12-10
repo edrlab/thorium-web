@@ -138,8 +138,6 @@ const MyProgressBar = () => {
 };
 ```
 
-`currentTime()` and `duration()` read the navigator when the component renders. Inside the player, it re-renders on each position change.
-
 > [!IMPORTANT]
 > When building stateful components, import from `@edrlab/thorium-web/audio` so they share the same store, preferences, and hooks as the other components.
 
