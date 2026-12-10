@@ -71,8 +71,7 @@ The Reader expects the following props:
   - For `"epub"` / `"webPub"` / `"divina"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter }`
 
 ```tsx
-import { createAudioPreferences } from "@edrlab/thorium-web/audio";
-import { createPreferences } from "@edrlab/thorium-web/reader";
+import { createAudioPreferences, createPreferences } from "@edrlab/thorium-web/core/preferences";
 
 // Audio
 <StatefulReaderWrapper

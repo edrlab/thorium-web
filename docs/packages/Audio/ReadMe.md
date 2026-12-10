@@ -121,33 +121,24 @@ For example, building a custom progress bar using `ThAudioProgress` from `@edrla
 
 ```tsx
 import { ThAudioProgress } from "@edrlab/thorium-web/core/components";
-import {
-  useAudioNavigator,
-  useAppSelector,
-  useAppDispatch,
-  setCurrentTime
-} from "@edrlab/thorium-web/audio";
+import { useAudioNavigator, useAppSelector } from "@edrlab/thorium-web/audio";
 
 const MyProgressBar = () => {
-  const currentTime = useAppSelector(state => state.player.currentTime);
-  const duration = useAppSelector(state => state.player.duration);
-  const currentChapter = useAppSelector(state => state.player.currentChapter);
-  const dispatch = useAppDispatch();
-  const { seek } = useAudioNavigator();
+  const currentChapter = useAppSelector(state => state.publication.toc?.currentEntry?.title);
+  const { currentTime, duration, seek } = useAudioNavigator();
 
   return (
     <ThAudioProgress
-      currentTime={ currentTime }
-      duration={ duration }
+      currentTime={ currentTime() }
+      duration={ duration() }
       currentChapter={ currentChapter }
-      onSeek={ (time) => {
-        seek(time);
-        dispatch(setCurrentTime(time));
-      }}
+      onSeek={ seek }
     />
   );
 };
 ```
+
+`currentTime()` and `duration()` read the navigator when the component renders. Inside the player, it re-renders on each position change.
 
 > [!IMPORTANT]
 > When building stateful components, import from `@edrlab/thorium-web/audio` so they share the same store, preferences, and hooks as the other components.
@@ -163,10 +154,10 @@ For audio, actions are split into two zones:
 
 ### Customizing Preferences
 
-Use `createAudioPreferences` from `@edrlab/thorium-web/audio` to create type-safe preferences:
+Use `createAudioPreferences` from `@edrlab/thorium-web/core/preferences` to create type-safe preferences:
 
 ```tsx
-import { createAudioPreferences } from "@edrlab/thorium-web/audio";
+import { createAudioPreferences } from "@edrlab/thorium-web/core/preferences";
 
 const myPreferences = createAudioPreferences({
   // ... your audio preferences
