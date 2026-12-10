@@ -12,14 +12,14 @@ It is configured in three places:
 
 ## What Is Read
 
-By default, read aloud reads each resource from the publication’s [Guided Navigation](https://github.com/readium/guided-navigation) document when it has one, and from the resource’s markup otherwise.
+By default, read aloud reads each resource from its markup, ignoring the publication’s [Guided Navigation](https://github.com/readium/guided-navigation) document.
 
-Set `readAloud.generateFromMarkup` to `true` to always read from the markup, ignoring the Guided Navigation document.
+Set `readAloud.generateFromMarkup` to `false` to read from the Guided Navigation document when the publication has one and its text can be found in the resource, and from the markup otherwise.
 
 ```typescript
 readAloud: {
   ...defaultReadAloudPreferences,
-  generateFromMarkup: true
+  generateFromMarkup: false
 }
 ```
 
