@@ -24,6 +24,7 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_button_closeButton` - Close button
 - `.thorium_web_button_backButton` - Back button with arrow icon
 - `.thorium_web_button_tooltip` - Tooltip container for buttons
+- `.thorium_web_button_tooltipShortcut` - Keyboard shortcut shown in an action’s tooltip
 
 ### Button Modifiers
 
@@ -62,6 +63,7 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_sheets_modal` - Centered modal sheet
 - `.thorium_web_sheets_modalDialog` - Inner dialog container of the modal sheet
 - `.thorium_web_sheets_popover` - Popover-style sheet
+- `.thorium_web_sheets_compactPopover` - Compact popover sheet, without header
 - `.thorium_web_sheets_draggable` - Draggable bottom sheet
 - `.thorium_web_sheets_docked` - Docked sidesheet
 
@@ -141,8 +143,8 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_reader_pagination_wrapper` - Pagination container
 - `.thorium_web_reader_pagination_label` - Pagination label
 - `.thorium_web_reader_pagination_listItem` - Pagination list item
-- `.thorium_web_reader_pagination_previousButton` - Previous button
-- `.thorium_web_reader_pagination_nextButton` - Next button
+- `.thorium_web_reader_pagination_leftButton` - Left button
+- `.thorium_web_reader_pagination_rightButton` - Right button
 - `.thorium_web_reader_pagination_progression` - Progress indicator
 - `.thorium_web_reader_progression_wrapper` - Progress wrapper
 
@@ -192,8 +194,7 @@ This document outlines the available styling classes and custom properties for t
 
 ### Backlink
 
-- `.thorium_web_reader_backlink` - Backlink container
-- `.thorium_web_reader_backlink_link` - Backlink anchor
+- `.thorium_web_backlink_link` - Backlink anchor, in `.thorium_web_reader_header_backlinkWrapper`
 
 ## Table of Contents
 
@@ -248,8 +249,8 @@ This document outlines the available styling classes and custom properties for t
 
 - `.thorium_web_audioPlayback_audioControls` - Playback controls bar container
 - `.thorium_web_audioPlayback_audioPlayPauseButton` - Play/pause button
-- `.thorium_web_audioPlayback_audioPreviousTrackButton` - Previous track button
-- `.thorium_web_audioPlayback_audioNextTrackButton` - Next track button
+- `.thorium_web_audioPlayback_audioPreviousButton` - Previous button
+- `.thorium_web_audioPlayback_audioNextButton` - Next button
 - `.thorium_web_audioPlayback_audioSkipBackwardButton` - Skip backward button
 - `.thorium_web_audioPlayback_audioSkipForwardButton` - Skip forward button
 
@@ -303,6 +304,8 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_audioProgressBar_track` - Progress slider track
 - `.thorium_web_audioProgressBar_thumb` - Progress slider thumb
 - `.thorium_web_audioProgressBar_seekableRange` - Seekable range overlay
+- `.thorium_web_audioProgressBar_tick` - Tick marking a fragment boundary on the track
+- `.thorium_web_audioProgressBar_tooltip` - Tooltip shown when hovering the slider
 - `.thorium_web_audioProgressBar_elapsed` - Elapsed time display
 - `.thorium_web_audioProgressBar_remaining` - Remaining time display
 
@@ -422,3 +425,9 @@ In both the mini and expanded players.
 
 - `.thorium_web_loader_wrapper` - Wrapper for the loading indicator
 - `.thorium_web_loader_loader` - Animated loading indicator with ellipsis animation
+
+### Error
+
+- `.thorium_web_error_wrapper` - Container of the error display
+- `.thorium_web_error_title` - Error title
+- `.thorium_web_error_message` - Error message
