@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import SpeedIcon from "./assets/icons/speed.svg";
 
 import { StatefulActionIcon } from "../../../Actions/Triggers/StatefulActionIcon";
@@ -31,6 +33,9 @@ export const StatefulPlaybackRateTrigger = ({ ref, variant, className, compounds
 
   const rateLabel = t("reader.playback.preferences.playbackRate.value", { rate: playbackRate });
 
+  const triggerId = useId();
+  const valueId = useId();
+
   const dispatch = useAppDispatch();
 
   const toggleOpen = () => {
@@ -55,7 +60,9 @@ export const StatefulPlaybackRateTrigger = ({ ref, variant, className, compounds
   return (
     <StatefulActionIcon
       ref={ ref }
-      aria-label={ t("_pendingThoriumLocales.reader.playback.preferences.playbackRateAt.descriptive", { rate: rateLabel }) }
+      id={ triggerId }
+      aria-label={ t("reader.playback.preferences.playbackRate.descriptive") }
+      aria-labelledby={ `${ triggerId } ${ valueId }` }
       tooltipLabel={ t("reader.playback.preferences.playbackRate.descriptive") }
       shortcut={ shortcut }
       placement="top"
@@ -64,7 +71,7 @@ export const StatefulPlaybackRateTrigger = ({ ref, variant, className, compounds
       className={ className }
     >
       <SpeedIcon aria-hidden="true" focusable="false" />
-      <span className={ compounds.label.className } aria-hidden="true">{ rateLabel }</span>
+      <span id={ valueId } className={ compounds.label.className } aria-hidden="true">{ rateLabel }</span>
     </StatefulActionIcon>
   );
 };

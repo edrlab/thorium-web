@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import SnoozeIcon from "./assets/icons/snooze.svg";
 
 import { StatefulActionIcon } from "../../../Actions/Triggers/StatefulActionIcon";
@@ -32,6 +34,9 @@ export const StatefulSleepTimerTrigger = ({ ref, variant, className, compounds }
   const dispatch = useAppDispatch();
 
   const isActive = remainingSeconds !== null || onTrackEnd || onFragmentEnd;
+
+  const triggerId = useId();
+  const valueId = useId();
 
   const formatBadge = (seconds: number): string => {
     if (seconds < 60) return `${ seconds }${ t("audio.settings.sleepTimer.seconds") }`;
@@ -66,10 +71,9 @@ export const StatefulSleepTimerTrigger = ({ ref, variant, className, compounds }
   return (
     <StatefulActionIcon
       ref={ ref }
-      aria-label={ isActive
-        ? t("_pendingThoriumLocales.reader.playback.preferences.sleepTimerAt.descriptive", { time: sleepTimerLabel })
-        : t("reader.playback.preferences.sleepTimer.descriptive")
-      }
+      id={ triggerId }
+      aria-label={ t("reader.playback.preferences.sleepTimer.descriptive") }
+      aria-labelledby={ isActive ? `${ triggerId } ${ valueId }` : undefined }
       tooltipLabel={ t("reader.playback.preferences.sleepTimer.descriptive") }
       shortcut={ shortcut }
       placement="top"
@@ -79,7 +83,7 @@ export const StatefulSleepTimerTrigger = ({ ref, variant, className, compounds }
     >
       <SnoozeIcon aria-hidden="true" focusable="false" />
       { isActive && (
-        <span className={ compounds.label.className } aria-hidden="true">
+        <span id={ valueId } className={ compounds.label.className } aria-hidden="true">
           { sleepTimerLabel }
         </span>
       ) }
