@@ -20,7 +20,7 @@ You can use it like this:
 ```tsx
 import { StatefulReaderWrapper, ThStoreProvider, usePublication } from "@edrlab/thorium-web/reader";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, profile, selfLink, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -30,20 +30,24 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <StatefulReaderWrapper
-        profile={ profile }
-        publication={ publication }
-        localDataKey={ localDataKey }
-        publicationKey={ selfLink }
-        positionStorage={{
-          get: () => getStoredPosition(localDataKey),
-          set: (locator) => storePosition(localDataKey, locator)
-        }}
-      />
-    </ThStoreProvider>
+    <StatefulReaderWrapper
+      profile={ profile }
+      publication={ publication }
+      localDataKey={ localDataKey }
+      publicationKey={ selfLink }
+      positionStorage={{
+        get: () => getStoredPosition(localDataKey),
+        set: (locator) => storePosition(localDataKey, locator)
+      }}
+    />
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 `StatefulReaderWrapper` manages `ThPreferencesProvider` (or `ThAudioPreferencesProvider` for audio) and `ThI18nProvider` internally. Do not add them as outer wrappers — only `ThStoreProvider` needs to wrap the component.

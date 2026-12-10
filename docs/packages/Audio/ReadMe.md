@@ -24,7 +24,7 @@ import {
   usePublication
 } from "@edrlab/thorium-web/audio";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, selfLink, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -34,23 +34,27 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <ThAudioPreferencesProvider>
-        <ThI18nProvider>
-          <StatefulPlayer
-            publication={ publication }
-            localDataKey={ localDataKey }
-            publicationKey={ selfLink }
-            positionStorage={{
-              get: () => getStoredPosition(localDataKey),
-              set: (locator) => storePosition(localDataKey, locator)
-            }}
-          />
-        </ThI18nProvider>
-      </ThAudioPreferencesProvider>
-    </ThStoreProvider>
+    <ThAudioPreferencesProvider>
+      <ThI18nProvider>
+        <StatefulPlayer
+          publication={ publication }
+          localDataKey={ localDataKey }
+          publicationKey={ selfLink }
+          positionStorage={{
+            get: () => getStoredPosition(localDataKey),
+            set: (locator) => storePosition(localDataKey, locator)
+          }}
+        />
+      </ThI18nProvider>
+    </ThAudioPreferencesProvider>
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 The `StatefulPlayer` accepts the following props:
