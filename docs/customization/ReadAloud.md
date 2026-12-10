@@ -542,7 +542,7 @@ The presets are only applied when `prosodyGroup` is in `order` and `prosodyPrese
 
 `readAloud.settings.verbosity` configures the verbosity group, like the voice group. Use enum `ThReadAloudVerbosityKeys` to reference its components:
 
-- `verbosity`: how much is announced besides the text, such as images, figures or tables. Its values are the TS-Toolkit’s verbosity presets, and aren’t configurable. It is kept separately for reflowable and fixed-layout publications, like the reading theme. It defaults to `none`, and the TS-Toolkit’s `custom` isn’t offered;
+- `verbosity`: what is read, e.g. whether asides, figures, images or tables are, and how content is announced from its role, such as figures, chapters or headings. Its values are the TS-Toolkit’s verbosity presets, and aren’t configurable. It is kept separately for reflowable and fixed-layout publications, like the reading theme. It defaults to `none`, and the TS-Toolkit’s `custom` isn’t offered;
 - `notes`: whether notes are read never, where they are referenced, or after the sentence referencing them, after by default;
 - `pageBreaks`: whether page breaks are read never, where they appear, or after the sentence they appear in, never by default;
 - `abbreviations`: whether abbreviations are read as written, replaced with their expansion, or followed by it, followed by default;
