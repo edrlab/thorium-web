@@ -223,6 +223,7 @@ Manages the read-aloud navigator for a reader. The EPUB and WebPub readers call 
 ```typescript
 function useReadAloudInit(props: {
   navigatorReady: boolean;
+  config?: ReadAloudConfig; // The reader’s readAloud prop
   getVisualNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null; // e.g. useEpubNavigator().getInstance
 }): void
 ```
