@@ -12,7 +12,8 @@ This document outlines the available styling classes and custom properties for t
 6. [Reader Components](#reader-components)
 7. [Table of Contents](#table-of-contents)
 8. [Audio Components](#audio-components)
-9. [Misc Components](#misc-components)
+9. [Read Aloud Components](#read-aloud-components)
+10. [Misc Components](#misc-components)
 
 ## Button Component
 
@@ -23,6 +24,7 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_button_closeButton` - Close button
 - `.thorium_web_button_backButton` - Back button with arrow icon
 - `.thorium_web_button_tooltip` - Tooltip container for buttons
+- `.thorium_web_button_tooltipShortcut` - Keyboard shortcut shown in an action’s tooltip
 
 ### Button Modifiers
 
@@ -61,6 +63,7 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_sheets_modal` - Centered modal sheet
 - `.thorium_web_sheets_modalDialog` - Inner dialog container of the modal sheet
 - `.thorium_web_sheets_popover` - Popover-style sheet
+- `.thorium_web_sheets_compactPopover` - Compact popover sheet, without visible header
 - `.thorium_web_sheets_draggable` - Draggable bottom sheet
 - `.thorium_web_sheets_docked` - Docked sidesheet
 
@@ -76,6 +79,7 @@ This document outlines the available styling classes and custom properties for t
 #### Draggable Sheet
 
 - `.thorium_web_sheets_draggableHeader` - Header for draggable sheets
+- `.thorium_web_sheets_draggableHeaderActions` - Wrapper of the header actions and close button, when there are header actions
 - `.thorium_web_sheets_dragIndicator` - Visual indicator for draggable sheets
 - `.thorium_web_sheets_draggableScrim` - Scrim behind draggable sheet
 - `.thorium_web_sheets_draggableContainer` - Container for draggable content
@@ -115,7 +119,7 @@ This document outlines the available styling classes and custom properties for t
 
 ### Header & Footer
 
-> These classes apply to Epub/WebPub readers only. For audio, see [Audio App Structure](#audio-app-structure).
+> These classes apply to Epub/WebPub readers only. For audio, see [Audio Components](#audio-components).
 
 - `.thorium_web_reader_app_topBar` - Top navigation bar
 - `.thorium_web_reader_app_bottomBar` - Bottom navigation bar
@@ -139,8 +143,8 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_reader_pagination_wrapper` - Pagination container
 - `.thorium_web_reader_pagination_label` - Pagination label
 - `.thorium_web_reader_pagination_listItem` - Pagination list item
-- `.thorium_web_reader_pagination_previousButton` - Previous button
-- `.thorium_web_reader_pagination_nextButton` - Next button
+- `.thorium_web_reader_pagination_leftButton` - Left button
+- `.thorium_web_reader_pagination_rightButton` - Right button
 - `.thorium_web_reader_pagination_progression` - Progress indicator
 - `.thorium_web_reader_progression_wrapper` - Progress wrapper
 
@@ -169,9 +173,16 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_reader_settings_sliderWithPresetsRadio` - Individual radio button preset for slider
 - `.thorium_web_reader_settings_numberField` - Number input
 - `.thorium_web_reader_settings_numberFieldWrapper` - Number input wrapper
+- `.thorium_web_reader_settings_disclosure` - Collapsible section
+- `.thorium_web_reader_settings_disclosureHeading` - Collapsible section heading
+- `.thorium_web_reader_settings_disclosureButton` - Collapsible section trigger
+- `.thorium_web_reader_settings_disclosurePanel` - Collapsible section content
 - `.thorium_web_reader_settings_dropdown` - Dropdown menu
 - `.thorium_web_reader_settings_dropdownButton` - Dropdown button
 - `.thorium_web_reader_settings_dropdownListbox` - Dropdown list
+- `.thorium_web_reader_settings_dropdownListboxSection` - Dropdown group of items
+- `.thorium_web_reader_settings_dropdownListboxHeader` - Dropdown group header
+- `.thorium_web_reader_settings_dropdownListboxHeaderFlag` - Dropdown group header flag
 - `.thorium_web_reader_settings_dropdownListboxItem` - Dropdown item
 - `.thorium_web_reader_settings_dropdownPopover` - Dropdown popover
 - `.thorium_web_reader_settings_switch` - Toggle switch
@@ -183,8 +194,7 @@ This document outlines the available styling classes and custom properties for t
 
 ### Backlink
 
-- `.thorium_web_reader_backlink` - Backlink container
-- `.thorium_web_reader_backlink_link` - Backlink anchor
+- `.thorium_web_backlink_link` - Backlink anchor, in `.thorium_web_reader_header_backlinkWrapper`
 
 ## Table of Contents
 
@@ -239,8 +249,8 @@ This document outlines the available styling classes and custom properties for t
 
 - `.thorium_web_audioPlayback_audioControls` - Playback controls bar container
 - `.thorium_web_audioPlayback_audioPlayPauseButton` - Play/pause button
-- `.thorium_web_audioPlayback_audioPreviousTrackButton` - Previous track button
-- `.thorium_web_audioPlayback_audioNextTrackButton` - Next track button
+- `.thorium_web_audioPlayback_audioPreviousButton` - Previous button
+- `.thorium_web_audioPlayback_audioNextButton` - Next button
 - `.thorium_web_audioPlayback_audioSkipBackwardButton` - Skip backward button
 - `.thorium_web_audioPlayback_audioSkipForwardButton` - Skip forward button
 
@@ -294,8 +304,109 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_audioProgressBar_track` - Progress slider track
 - `.thorium_web_audioProgressBar_thumb` - Progress slider thumb
 - `.thorium_web_audioProgressBar_seekableRange` - Seekable range overlay
+- `.thorium_web_audioProgressBar_tick` - Tick marking the start of a timeline segment, in the segmented variant
+- `.thorium_web_audioProgressBar_tooltip` - Tooltip shown when hovering the slider
 - `.thorium_web_audioProgressBar_elapsed` - Elapsed time display
 - `.thorium_web_audioProgressBar_remaining` - Remaining time display
+
+## Read Aloud Components
+
+### Mini Player
+
+- `.thorium_web_readAloud_miniPlayer` - Mini player root; an inline-size container whose zones are centered as a single unit
+- `.thorium_web_readAloud_miniPlayerControlsOnly` - Mini player of type `controlsOnly`, without metadata, its playback controls centered between the actions and player actions
+- `.thorium_web_readAloud_miniPlayerPlayerActions` - Wrapper of the player actions (expand and close)
+- `.thorium_web_readAloud_miniPlayerPlayerActionsBar` - Player actions toolbar
+- `.thorium_web_readAloud_miniPlayerMetadata` - Metadata area, cover and text; also applied to the expand button in the bottom bar
+- `.thorium_web_readAloud_miniPlayerExpandButton` - Metadata area when it is a button expanding the player
+- `.thorium_web_readAloud_miniPlayerCover` - Cover image, or placeholder when no cover is available
+- `.thorium_web_readAloud_miniPlayerCoverPlaceholder` - Placeholder shown when no cover is available
+- `.thorium_web_readAloud_miniPlayerText` - Wrapper of the heading and subheading; visually hidden when the mini player is narrower than 480px
+- `.thorium_web_readAloud_miniPlayerHeading` - Publication title
+- `.thorium_web_readAloud_miniPlayerSubheading` - Current chapter
+- `.thorium_web_readAloud_miniPlayerControls` - Wrapper of the playback controls
+- `.thorium_web_readAloud_miniPlayerPlaybackControls` - Playback controls toolbar
+- `.thorium_web_readAloud_miniPlayerActions` - Wrapper of the mini player’s actions
+- `.thorium_web_readAloud_miniPlayerActionsBar` - Mini player’s actions toolbar, collapsing into an overflow menu
+- `.thorium_web_readAloud_miniPlayerContainer` - Wrapper of the mini player and its progression in the bottom bar
+- `.thorium_web_readAloud_miniPlayerProgression` - Progression shown in the space after the player actions, in its normal or compact form when it fits
+- `.thorium_web_readAloud_miniPlayerProgressionGhost` - Hidden copy of the progression’s normal and compact forms, used to measure them
+
+#### Custom Properties
+
+- `--readAloud-miniPlayer-zone-gap` - Gap between zones (player actions, metadata, playback controls, actions)
+- `--readAloud-miniPlayer-gap` - Gap within a zone
+
+### Expanded Player
+
+- `.thorium_web_readAloud_player` - Expanded player root
+- `.thorium_web_readAloud_playerCover` - Cover wrapper, giving the cover a definite height
+- `.thorium_web_readAloud_playerCoverFigure` - Cover figure
+- `.thorium_web_readAloud_playerCoverImage` - Cover image
+- `.thorium_web_readAloud_playerCoverPlaceholder` - Placeholder shown when no cover is available
+- `.thorium_web_readAloud_playerCoverLoadingOverlay` - Overlay shown on top of the cover image while read aloud is loading
+- `.thorium_web_readAloud_playerCoverLoadingIcon` - Spinning icon shown inside the overlay (or replacing the placeholder icon) while read aloud is loading
+- `.thorium_web_readAloud_playerMetadata` - Metadata container
+- `.thorium_web_readAloud_playerMetadataTitleGroup` - Group of the title and subtitle
+- `.thorium_web_readAloud_playerMetadataTitle` - Publication title
+- `.thorium_web_readAloud_playerMetadataSubtitle` - Publication subtitle
+- `.thorium_web_readAloud_playerMetadataAuthors` - Authors list
+- `.thorium_web_readAloud_playerChapter` - Current chapter
+- `.thorium_web_readAloud_playerPlaybackControls` - Playback controls toolbar
+- `.thorium_web_readAloud_readAloudExpandedActions` - Expanded player’s actions toolbar
+
+### Playback Buttons
+
+In both the mini and expanded players.
+
+- `.thorium_web_readAloud_skipBackwardButton` - Previous sentence button
+- `.thorium_web_readAloud_playPauseButton` - Play/pause button
+- `.thorium_web_readAloud_playPauseButtonLoading` - Added to the mini player’s play/pause button while read aloud is loading or waiting for speech, drawing a ring around it
+- `.thorium_web_readAloud_skipForwardButton` - Next sentence button
+
+#### Custom Properties
+
+- `--readAloud-icon-base` - Base icon size the playback buttons scale from, set on the playback controls toolbars; `18px` in the mini player
+
+### Sheets
+
+- `.thorium_web_readAloud_readAloudSheet` - Sheet hosting the expanded player
+- `.thorium_web_readAloud_readAloudDialogSheet` - That sheet’s dialog, in modal and fullscreen sheets
+- `.thorium_web_readAloud_pinnedBottomBar` - Reader’s bottom bar while it holds the mini player
+- `.thorium_web_readAloud_pinnedBottomBarOffset` - Fixed-layout publication wrapper while the mini player is pinned in the layered UI
+
+### Volume Action
+
+- `.thorium_web_readAloudVolume_button` - Volume button
+- `.thorium_web_readAloudVolume_wrapper` - Volume wrapper
+- `.thorium_web_readAloudVolume_slider` - Volume slider
+- `.thorium_web_readAloudVolume_sliderTrack` - Volume slider track
+- `.thorium_web_readAloudVolume_sliderThumb` - Volume slider thumb
+
+### Rate Action
+
+- `.thorium_web_readAloudRate_button` - Rate button
+- `.thorium_web_readAloudRate_label` - Rate label (e.g. `1×`)
+- `.thorium_web_readAloudRate_wrapper` - Rate wrapper
+- `.thorium_web_readAloudRate_slider` - Rate slider, in the slider and slider-with-presets variants
+- `.thorium_web_readAloudRate_numberField` - Rate number field (number field variant)
+
+### Sleep Timer Action
+
+- `.thorium_web_readAloudSleepTimer_button` - Sleep timer button
+- `.thorium_web_readAloudSleepTimer_label` - Sleep timer label
+- `.thorium_web_readAloudSleepTimer_wrapper` - Sleep timer wrapper
+- `.thorium_web_readAloudSleepTimer_listbox` - Sleep timer preset listbox
+- `.thorium_web_readAloudSleepTimer_listboxItem` - Sleep timer preset item
+- `.thorium_web_readAloudSleepTimer_durationField` - Sleep timer duration input group
+- `.thorium_web_readAloudSleepTimer_instruction` - Sleep timer instruction text
+- `.thorium_web_readAloudSleepTimer_inputs` - Sleep timer inputs container
+- `.thorium_web_readAloudSleepTimer_fieldGroup` - Sleep timer field group
+- `.thorium_web_readAloudSleepTimer_fieldInput` - Sleep timer field input
+- `.thorium_web_readAloudSleepTimer_unitLabel` - Sleep timer unit label
+- `.thorium_web_readAloudSleepTimer_remaining` - Remaining sleep time display
+- `.thorium_web_readAloudSleepTimer_cancelButton` - Sleep timer cancel button
+- `.thorium_web_readAloudSleepTimer_startButton` - Sleep timer action button
 
 ## Misc Components
 
@@ -314,3 +425,9 @@ This document outlines the available styling classes and custom properties for t
 
 - `.thorium_web_loader_wrapper` - Wrapper for the loading indicator
 - `.thorium_web_loader_loader` - Animated loading indicator with ellipsis animation
+
+### Error
+
+- `.thorium_web_error_wrapper` - Container of the error display
+- `.thorium_web_error_title` - Error title
+- `.thorium_web_error_message` - Error message

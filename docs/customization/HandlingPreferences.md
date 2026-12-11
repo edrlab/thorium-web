@@ -187,6 +187,28 @@ const prefs = createPreferences<MyKeys>({
 });
 ```
 
+Read-aloud has its own customizable keys, declared the same way:
+
+- `readAloudAction`: actions of the read-aloud player, added to `readAloud.actions` and rendered through the plugin `readAloudActions` map;
+- `readAloud`: read-aloud settings, added to `readAloud.settings`. Their `keys` entries are typed as range settings;
+- `readAloudVoice`: components of the voice group, added to `readAloud.settings.voice`, like `text` and `spacing`;
+- `readAloudHighlight`: components of the highlight group, added to `readAloud.settings.highlight`, like `text` and `spacing`;
+- `readAloudProsody`: components of the prosody group, added to `readAloud.settings.prosody`, like `text` and `spacing`;
+- `readAloudVerbosity`: components of the verbosity group, added to `readAloud.settings.verbosity`, like `text` and `spacing`.
+
+```typescript
+type MyKeys = {
+  readAloudAction: ThReadAloudActionKeys | "myReadAloudAction";
+  readAloud: ThReadAloudKeys | "myReadAloudSetting";
+  readAloudVoice: ThReadAloudVoiceKeys | "myVoiceSetting";
+  readAloudHighlight: ThReadAloudHighlightKeys | "myHighlightSetting";
+  readAloudProsody: ThReadAloudProsodyKeys | "myProsodySetting";
+  readAloudVerbosity: ThReadAloudVerbosityKeys | "myVerbositySetting";
+} & CustomizableKeys;
+```
+
+See the [Read Aloud doc](./ReadAloud.md) for more details.
+
 ### Using the Provider
 
 The `ThPreferencesProvider` component provides a React context for accessing Thorium Web preferences throughout your application. It serves as the central point for managing and distributing preference settings to all components.

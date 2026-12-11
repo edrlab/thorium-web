@@ -7,7 +7,7 @@ Audio settings are configured through `ThAudioPreferences`. Use enum `ThAudioKey
 The `settings.order` array controls which settings are shown in the audio settings panel and in what order:
 
 ```typescript
-import { ThAudioKeys } from "@edrlab/thorium-web/audio";
+import { ThAudioKeys } from "@edrlab/thorium-web/core/preferences";
 
 settings: {
   order: [

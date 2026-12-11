@@ -85,6 +85,7 @@ export interface ThDockingPref<T extends string> {
 export enum ThActionsKeys {
   fullscreen = "fullscreen",
   jumpToPosition = "jumpToPosition",
+  readAloud = "readAloud",
   settings = "settings",
   toc = "toc"
 }

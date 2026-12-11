@@ -67,7 +67,7 @@ Each action with a sheet/container can have an optional `docked` configuration w
 For instance, if you want the Table of Contents to be dockable in both panels, with a drag handle, and make it resizable, you would configure:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   docked: {
     dockable: ThDockingTypes.both,
@@ -92,7 +92,7 @@ You can set the action’s container as docked using `ThSheetTypes.dockedStart` 
 For instance, if you want to have the Table of Contents docked by default on larger screens but as a popover otherwise:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   sheet: {
     defaultSheet: ThSheetTypes.popover,
@@ -106,7 +106,7 @@ For instance, if you want to have the Table of Contents docked by default on lar
 Or, if you want it docked by default at every breakpoint where a dock slot is available:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   sheet: {
     defaultSheet: ThSheetTypes.dockedStart,
@@ -130,7 +130,7 @@ Note the user’s customization will override this preference.
 
 When `defaultSheet` (or a breakpoint’s resolved sheet) is `dockedStart`/`dockedEnd` but no dock slot is actually available — no breakpoint match in `docking.dock`, `docked.dockable` doesn’t allow the slot, or the slot is currently held by a [reserved](#reserved-actions) action — the container falls back to `fallbackSheet` instead. This only happens when the user opens the action; it’s never used to auto-pop a sheet open on its own.
 
-`fallbackSheet` accepts any `ThSheetTypes` value except `dockedStart`/`dockedEnd`. Primary-zone audio actions (`actions.primary.keys`) additionally exclude `popover` (they use `compactPopover` instead); every other action — reader actions and secondary-zone audio actions (`actions.secondary.keys`) alike — additionally excludes `compactPopover`. It defaults to `ThSheetTypes.modal` if not set.
+`fallbackSheet` accepts any `ThSheetTypes` value except `dockedStart`/`dockedEnd`. Primary-zone audio actions (`actions.primary.keys`) additionally exclude `popover` (they use `compactPopover` instead); every other action — reader actions and secondary-zone audio actions (`actions.secondary.keys`) alike — additionally excludes `compactPopover`. Read-aloud actions (`readAloud.actions.keys`) accept either set, per action. It defaults to `ThSheetTypes.modal` if not set.
 
 ## Reserved actions
 
@@ -139,12 +139,12 @@ When `defaultSheet` (or a breakpoint’s resolved sheet) is `dockedStart`/`docke
 With that satisfied, setting `docked.reserved` to `true` reserves the action’s dock slot(s) so that:
 
 - the user can’t pop it out to a popover/fullscreen/modal — no undock control is shown in its docker;
-- it can still be moved by the user between its own allowed slots (start/end) if `dockable` is `ThDockingTypes.both`;
+- it can still be moved by the user between its own allowed slots (start/end) if `dockable` is `ThDockingTypes.both`. With a single allowed slot (`start` or `end`), there is nothing left to choose, so no docker is shown at all;
 - no other, non-reserved action can evict it from a slot it currently occupies. That other action’s own docker button for that slot is disabled while the reserved action holds it, and becomes usable again once the reserved action releases it by moving to its other slot — closing it does not release the slot, it stays reserved and occupied.
 - it still falls back to breakpoints, then `fallbackSheet` (or modal if undefined) when the user opens it and no dock slot is available at all.
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   docked: {
     dockable: ThDockingTypes.both,
@@ -171,7 +171,7 @@ Once the user opens or closes the action themselves, that choice is what persist
 If you want a GitBook-style Table of Contents that's open the first time it's docked:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   docked: {
     dockable: ThDockingTypes.both,

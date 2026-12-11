@@ -9,6 +9,7 @@ export interface SeekableRange {
 
 export interface SleepTimerState {
   remainingSeconds: number | null;
+  duration: number | null;
   onTrackEnd: boolean;
   onFragmentEnd: boolean;
 }
@@ -30,7 +31,7 @@ const initialState: PlayerReducerState = {
   isSeeking: false,
   isStalled: false,
   isTrackReady: false,
-  sleepTimer: { remainingSeconds: null, onTrackEnd: false, onFragmentEnd: false },
+  sleepTimer: { remainingSeconds: null, duration: null, onTrackEnd: false, onFragmentEnd: false },
   remotePlaybackState: null,
   seekableRanges: [],
 };
@@ -54,6 +55,9 @@ export const playerSlice = createSlice({
     setSleepTimerRemainingSeconds: (state, action: { payload: number | null }) => {
       state.sleepTimer.remainingSeconds = action.payload;
     },
+    setSleepTimerDuration: (state, action: { payload: number | null }) => {
+      state.sleepTimer.duration = action.payload;
+    },
     setSleepTimerOnTrackEnd: (state, action: { payload: boolean }) => {
       state.sleepTimer.onTrackEnd = action.payload;
     },
@@ -75,6 +79,7 @@ export const {
   setStalled,
   setTrackReady,
   setSleepTimerRemainingSeconds,
+  setSleepTimerDuration,
   setSleepTimerOnTrackEnd,
   setSleepTimerOnFragmentEnd,
   setRemotePlaybackState,

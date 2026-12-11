@@ -4,19 +4,22 @@ import { useCallback, useEffect, useRef } from "react";
 
 import readerStyles from "./assets/styles/thorium-web.reader.app.module.css";
 import readerPaginationStyles from "./assets/styles/thorium-web.reader.pagination.module.css";
+import readAloudStyles from "./ReadAloud/assets/styles/thorium-web.readAloud.module.css";
 
-import { ThBreakpoints, ThLayoutUI, ThFormatPref, ThProgressionFormat, ThNavigationAffordance } from "@/preferences/models";
+import { ThActionsKeys, ThBreakpoints, ThLayoutUI, ThFormatPref, ThProgressionFormat, ThNavigationAffordance, defaultReadAloudAction } from "@/preferences/models";
 
 import { ThFooter } from "@/core/Components/Reader/ThFooter";
 import { StatefulReaderProgression } from "./StatefulReaderProgression";
 import { ThInteractiveOverlay } from "../core/Components/Reader/ThInteractiveOverlay";
 import { StatefulReaderPagination } from "./StatefulReaderPagination";
 import { ThPaginationLinkProps } from "@/core/Components/Reader/ThPagination";
+import { StatefulReadAloudMiniPlayer } from "./ReadAloud/StatefulReadAloudMiniPlayer";
+import { StatefulReadAloudMiniPlayerProgression } from "./ReadAloud/StatefulReadAloudMiniPlayerProgression";
 
 import { Link, Publication } from "@readium/shared";
 
 import { useNavigator } from "@/core/Navigator";
-import { useFocusWithin, useLocale } from "react-aria";
+import { FocusScope, useFocusWithin, useLocale } from "react-aria";
 import { useI18n } from "@/i18n/useI18n";
 import { usePreferences } from "@/preferences/hooks/usePreferences";
 
@@ -24,6 +27,7 @@ import { setHovering } from "@/lib/readerReducer";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { useIsScroll, useIsPageBased } from "@/hooks";
 import { useAdjacentReadingOrderItems } from "./hooks/useAdjacentReadingOrderItems";
+import { useReadAloudState } from "./ReadAloud/Hooks/useReadAloudState";
 
 import classNames from "classnames";
 
@@ -41,6 +45,9 @@ export const StatefulReaderFooter = ({
   const { t } = useI18n();
   const { direction } = useLocale();
   const footerRef = useRef<HTMLDivElement>(null);
+  const miniPlayerContainerRef = useRef<HTMLDivElement>(null);
+  const miniPlayerRef = useRef<HTMLElement>(null);
+  const miniPlayerActionsRef = useRef<HTMLDivElement>(null);
   const isImmersive = useAppSelector(state => state.reader.isImmersive);
   const isHovering = useAppSelector(state => state.reader.isHovering);
   const hasScrollAffordance = useAppSelector(state => state.reader.hasScrollAffordance);
@@ -50,9 +57,15 @@ export const StatefulReaderFooter = ({
   const breakpoint = useAppSelector(state => state.theming.containerBreakpoint);
   const reducedMotion = useAppSelector(state => state.theming.prefersReducedMotion);
   const adjacentTimelineItems = useAppSelector(state => state.publication.adjacentTimelineItems);
+  // Read-aloud state is global, so it is ignored in profiles that don't implement read aloud
+  const isReadAloudProfile = useAppSelector(state => state.reader.profile !== "divina");
+  const isNavigationLocked = useAppSelector(state => state.readAloudPlayer.isNavigationLocked) && isReadAloudProfile;
   const { previous: previousReadingOrderItem, next: nextReadingOrderItem } = useAdjacentReadingOrderItems(publication.readingOrder);
   const { preferences } = usePreferences();
   const affordance = preferences.affordances.scroll.affordance;
+  const { isActive: isReadAloudActive, isExpanded: isReadAloudExpanded } = useReadAloudState();
+  const showReadAloud = isReadAloudProfile && isReadAloudActive && !isReadAloudExpanded;
+  const showMiniPlayerProgression = (preferences.actions.keys[ThActionsKeys.readAloud]?.miniPlayer ?? defaultReadAloudAction.miniPlayer).progression;
 
   const dispatch = useAppDispatch();
 
@@ -138,32 +151,48 @@ export const StatefulReaderFooter = ({
 
   useEffect(() => {
     // Blur any focused element when entering immersive mode
-    if (isImmersive) {
+    // The mini player stays visible in immersive mode, so it keeps focus
+    if (isImmersive && !showReadAloud) {
       const focusElement = document.activeElement;
       if (focusElement && footerRef.current?.contains(focusElement)) {
         (focusElement as HTMLElement).blur();
       }
     }
-  }, [isImmersive]);
+  }, [isImmersive, showReadAloud]);
 
   return(
     <>
     <ThInteractiveOverlay
       className={ classNames(readerStyles.barOverlay, readerStyles.footerOverlay) }
-      isActive={ layout === ThLayoutUI.layered && isImmersive && !isHovering }
+      isActive={ layout === ThLayoutUI.layered && isImmersive && !isHovering && !showReadAloud }
       onMouseEnter={ setHover }
       onMouseLeave={ removeHover }
     />
 
     <ThFooter
       ref={ footerRef }
-      className={ readerStyles.bottomBar }
+      className={ classNames(readerStyles.bottomBar, showReadAloud && readAloudStyles.pinnedBottomBar) }
       aria-label={ t("reader.app.footer.label") }
       onMouseEnter={ setHover }
       onMouseLeave={ removeHover }
       { ...focusWithinProps }
     >
-      { (isScroll)
+      { showReadAloud
+        ? <div ref={ miniPlayerContainerRef } className={ readAloudStyles.miniPlayerContainer }>
+            <FocusScope restoreFocus={ true }>
+              <StatefulReadAloudMiniPlayer ref={ miniPlayerRef } playerActionsRef={ miniPlayerActionsRef } />
+            </FocusScope>
+            { showMiniPlayerProgression && (
+              <StatefulReadAloudMiniPlayerProgression
+                containerRef={ miniPlayerContainerRef }
+                miniPlayerRef={ miniPlayerRef }
+                playerActionsRef={ miniPlayerActionsRef }
+                formatPref={ progressionFormatPref }
+                fallbackVariant={ progressionFormatFallback }
+              />
+            ) }
+          </div>
+        : (isScroll)
         ? <StatefulReaderPagination
             aria-label={ t("reader.navigation.scroll.wrapper") }
             links={ updateLinks() }
@@ -174,11 +203,13 @@ export const StatefulReaderFooter = ({
               },
               leftButton: {
                 className: readerPaginationStyles.leftButton,
-                preventFocusOnPress: true
+                preventFocusOnPress: true,
+                isDisabled: isNavigationLocked
               },
               rightButton: {
                 className: readerPaginationStyles.rightButton,
-                preventFocusOnPress: true
+                preventFocusOnPress: true,
+                isDisabled: isNavigationLocked
               }
             } }
           >

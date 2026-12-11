@@ -16,6 +16,10 @@ export interface EPubStatelessCache {
   positionsList: SerializedLocator[];
   colorScheme?: ThColorScheme;
   reducedMotion?: boolean;
+  isReadAloudActive: boolean;
+  isNavigationLocked: boolean;
+  isReadAloudPlaying: boolean;
+  isReadAloudDetached: boolean;
 }
 
 export const useEpubStatelessCache = (
@@ -43,7 +47,11 @@ export const useEpubStatelessCache = (
   layoutUI: ThLayoutUI,
   isImmersive: boolean,
   isHovering: boolean,
-  arrowsOccupySpace: boolean
+  arrowsOccupySpace: boolean,
+  isReadAloudActive: boolean,
+  isNavigationLocked: boolean,
+  isReadAloudPlaying: boolean,
+  isReadAloudDetached: boolean
 ) => {
   const settingsCache = useEpubSettingsCache(
     textAlign,
@@ -75,6 +83,10 @@ export const useEpubStatelessCache = (
     positionsList: positionsList,
     colorScheme,
     reducedMotion,
+    isReadAloudActive,
+    isNavigationLocked,
+    isReadAloudPlaying,
+    isReadAloudDetached
   });
 
   // Update cache synchronously on every render to ensure fresh values
@@ -86,6 +98,10 @@ export const useEpubStatelessCache = (
   cache.current.positionsList = positionsList;
   cache.current.colorScheme = colorScheme;
   cache.current.reducedMotion = reducedMotion;
+  cache.current.isReadAloudActive = isReadAloudActive;
+  cache.current.isNavigationLocked = isNavigationLocked;
+  cache.current.isReadAloudPlaying = isReadAloudPlaying;
+  cache.current.isReadAloudDetached = isReadAloudDetached;
 
   return cache;
 };
