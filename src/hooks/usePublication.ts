@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@readium/shared";
 import {   
   Manifest, 
@@ -23,7 +23,7 @@ import {
 } from "@/lib/publicationReducer";
 import { getScriptMode } from "@readium/navigator";
 import { setReaderProfile, ReaderProfile } from "@/lib/readerReducer";
-import { serializePositions } from "@/helpers/serializePositions";
+import { serializePositions, SerializedLocator } from "@/helpers/serializePositions";
 import { ErrorHandler, ProcessedError } from "@/helpers/errorHandler";
 import { ensureProfileActions } from "@/lib";
 
@@ -91,7 +91,7 @@ const detectProfile = (manifest: Manifest): ReaderProfile => {
 
 export const usePublication = ({
   url,
-  onError = () => {},
+  onError,
   fetcher: customFetcher
 }: UsePublicationOptions): UsePublicationReturn => {
   const dispatch = useAppDispatch();
@@ -112,14 +112,16 @@ export const usePublication = ({
   const [isFXL, setIsFXL] = useState(false);
   const [hasDisplayTransformability, setHasDisplayTransformabilityState] = useState(false);
 
-  const handleManifestError = (error: unknown, context: string) => {
-    console.error(`${ context }:`, error);
-    const processedError = ErrorHandler.process(error, context);
-    setError(processedError);
-    setIsLoading(false);
-  };
+  // Callers may recreate these on each render, so they are read when used
+  const onErrorRef = useRef(onError);
+  const fetcherRef = useRef(customFetcher);
+  useEffect(() => {
+    onErrorRef.current = onError;
+    fetcherRef.current = customFetcher;
+  }, [onError, customFetcher]);
 
-  // Basic URL validation and loading
+  // URL validation and loading. Profile, metadata and positions are set
+  // before the publication, since readers read them on mount
   useEffect(() => {
     if (!url) {
       const validationError = ErrorHandler.process(new Error('Manifest URL is required'), 'Validation');
@@ -130,152 +132,133 @@ export const usePublication = ({
 
     setIsLoading(true);
     setError(null);
-    
-    // Decode URL if needed
-    const decodedUrl = decodeURIComponent(url);
-    
-    const manifestLink = new Link({ href: decodedUrl });
-    const fetcher = customFetcher || new HttpFetcher(undefined);
 
-    try {
-      const fetched = fetcher.get(manifestLink);
-      
-      // Get self-link first
-      fetched.link().then(async (link) => {
-        try {
-          const selfHref = link.toURL(decodedUrl);
-          setSelfLink(selfHref || null);
-          if (selfHref) {
-            setLocalDataKey(`${ selfHref }-current-location`);
-            
-            // Create fetcher with selfHref for proper URL resolution
-            const manifestFetcher = customFetcher || new HttpFetcher(undefined, selfHref);
-            
-            // Fetch manifest with proper fetcher
-            const manifestFetched = manifestFetcher.get(manifestLink);
-            const manifestData = await manifestFetched.readAsJSON();
-            
-            setManifest(manifestData as object);
-            
-            // Create publication
-            const manifestObj = Manifest.deserialize(manifestData)!;
-            manifestObj.setSelfLink(selfHref);
+    // A newer url supersedes this load
+    let cancelled = false;
 
-            // Detect profile from parsed manifest
-            const detectedProfile = detectProfile(manifestObj);
-            setProfile(detectedProfile);
-            dispatch(setReaderProfile(detectedProfile));
-            if (detectedProfile) {
-              // Heal persisted action state that predates this profile
-              dispatch(ensureProfileActions({ profile: detectedProfile }));
-            }
+    const load = async () => {
+      try {
+        const decodedUrl = decodeURIComponent(url);
+        const manifestLink = new Link({ href: decodedUrl });
+        const providedFetcher = fetcherRef.current;
+        const fetcher = providedFetcher || new HttpFetcher(undefined);
 
-            const pub = new Publication({
-              manifest: manifestObj,
-              fetcher: manifestFetcher
-            });
-            
-            // For EPUB, fetch positions before mounting reader
-            if (detectedProfile === "epub") {
-              try {
-                const rawPositions = await pub.positionsFromManifest();
-                const positionsList = serializePositions(rawPositions);
-                dispatch(setPositionsList(positionsList ?? []));
-              } catch (error) {
-                console.error("Failed to fetch positions:", error);
-                dispatch(setPositionsList([]));
-              }
-            }
+        // Get self-link first
+        const link = await fetcher.get(manifestLink).link();
+        if (cancelled) return;
 
-            setPublication(pub);
-            setIsLoading(false);
+        const selfHref = link.toURL(decodedUrl);
+        if (!selfHref) throw new Error("Manifest URL could not be resolved");
+        setSelfLink(selfHref);
+        setLocalDataKey(`${ selfHref }-current-location`);
+
+        // Create fetcher with selfHref for proper URL resolution
+        const manifestFetcher = providedFetcher || new HttpFetcher(undefined, selfHref);
+
+        // Fetch manifest with proper fetcher
+        const manifestData = await manifestFetcher.get(manifestLink).readAsJSON();
+        if (cancelled) return;
+
+        setManifest(manifestData as object);
+
+        // Parse manifest
+        const manifestObj = Manifest.deserialize(manifestData);
+        if (!manifestObj) throw new Error("Invalid manifest");
+        manifestObj.setSelfLink(selfHref);
+
+        // Detect profile from parsed manifest
+        const detectedProfile = detectProfile(manifestObj);
+        setProfile(detectedProfile);
+        dispatch(setReaderProfile(detectedProfile));
+        if (detectedProfile) {
+          // Heal persisted action state that predates this profile
+          dispatch(ensureProfileActions({ profile: detectedProfile }));
+        }
+
+        // Create publication
+        const pub = new Publication({
+          manifest: manifestObj,
+          fetcher: manifestFetcher
+        });
+
+        // Script mode and RTL detection
+        dispatch(setScriptMode(getScriptMode(pub.metadata)));
+        const rtl = pub.metadata.effectiveReadingProgression === ReadingProgression.rtl;
+        setIsRTL(rtl);
+        dispatch(setRTL(rtl));
+
+        // Display transformability
+        const displayTransformability = pub.metadata.accessibility?.feature?.some(
+          feature => feature && feature.value === Feature.DISPLAY_TRANSFORMABILITY.value
+        ) || false;
+        setHasDisplayTransformabilityState(displayTransformability);
+        dispatch(setHasDisplayTransformability(displayTransformability));
+
+        // FXL detection and positions (epub)
+        if (detectedProfile === "epub") {
+          const fxl = pub.metadata.effectiveLayout === Layout.fixed;
+          setIsFXL(fxl);
+          dispatch(setFXL(fxl));
+
+          let positionsList: SerializedLocator[] = [];
+          try {
+            const rawPositions = await pub.positionsFromManifest();
+            positionsList = serializePositions(rawPositions) ?? [];
+          } catch (error) {
+            console.error("Failed to fetch positions:", error);
           }
-        } catch (error: unknown) {
-          handleManifestError(error, "Error loading manifest");
+          if (cancelled) return;
+          dispatch(setPositionsList(positionsList));
         }
-      });
-    } catch (error: unknown) {
-      handleManifestError(error, "Error loading manifest");
-    }
-  }, [url, customFetcher, dispatch]);
 
-  // Process publication metadata when publication is ready
-  useEffect(() => {
-    if (!publication) return;
+        if (detectedProfile === "divina") {
+          // Natively scrolled detection (webtoon divina is forced scrolled)
+          dispatch(setManifestScrolled(pub.metadata.effectiveLayout === Layout.scrolled));
 
-    // Script mode and RTL detection
-    const mode = getScriptMode(publication.metadata);
-    dispatch(setScriptMode(mode));
-    const rtl = publication.metadata.effectiveReadingProgression === ReadingProgression.rtl;
-    setIsRTL(rtl);
-    dispatch(setRTL(rtl));
-
-    // FXL detection (only relevant for epub)
-    if (profile === "epub") {
-      const fxl = publication.metadata.effectiveLayout === Layout.fixed;
-      setIsFXL(fxl);
-      dispatch(setFXL(fxl));
-    }
-
-    // Natively scrolled detection (webtoon divina is forced scrolled)
-    if (profile === "divina") {
-      dispatch(setManifestScrolled(publication.metadata.effectiveLayout === Layout.scrolled));
-    }
-
-    // Display transformability
-    const displayTransformability = publication.metadata.accessibility?.feature?.some(
-      feature => feature && feature.value === Feature.DISPLAY_TRANSFORMABILITY.value
-    ) || false;
-    setHasDisplayTransformabilityState(displayTransformability);
-    dispatch(setHasDisplayTransformability(displayTransformability));
-
-    // Positions list (only for epub)
-    if (profile === "epub" && publication) {
-      const fetchPositions = async () => {
-        try {
-          const positionsList = await publication.positionsFromManifest();
-          const deserializedPositionsList = serializePositions(positionsList);
-          dispatch(setPositionsList(deserializedPositionsList ?? []));
-        } catch (error) {
-          console.error("Failed to fetch positions:", error);
-          dispatch(setPositionsList([]));
-        }
-      };
-
-      fetchPositions();
-    }
-
-    // Positions for divina: one per readingOrder image, synthesized when the
-    // manifest has no position list (mirrors DivinaNavigator's own positions)
-    if (profile === "divina" && publication) {
-      const fetchPositions = async () => {
-        try {
-          let positionsList = await publication.positionsFromManifest();
-          if (!positionsList?.length) {
-            const n = publication.readingOrder.items.length;
-            positionsList = publication.readingOrder.items.map((link, i) => link.locator.copyWithLocations({
-              progression: 0,
-              position: i + 1,
-              totalProgression: n > 0 ? i / n : 0
-            }));
+          // Positions: one per readingOrder image, synthesized when the
+          // manifest has no position list (mirrors DivinaNavigator's own positions)
+          let positionsList: SerializedLocator[] = [];
+          try {
+            let rawPositions = await pub.positionsFromManifest();
+            if (!rawPositions?.length) {
+              const n = pub.readingOrder.items.length;
+              rawPositions = pub.readingOrder.items.map((link, i) => link.locator.copyWithLocations({
+                progression: 0,
+                position: i + 1,
+                totalProgression: n > 0 ? i / n : 0
+              }));
+            }
+            positionsList = serializePositions(rawPositions) ?? [];
+          } catch (error) {
+            console.error("Failed to fetch positions:", error);
           }
-          dispatch(setPositionsList(serializePositions(positionsList)));
-        } catch (error) {
-          console.error("Failed to fetch positions:", error);
-          dispatch(setPositionsList([]));
+          if (cancelled) return;
+          dispatch(setPositionsList(positionsList));
         }
-      };
 
-      fetchPositions();
-    }
-  }, [publication, profile, dispatch]);
+        setPublication(pub);
+        setIsLoading(false);
+      } catch (error: unknown) {
+        if (cancelled) return;
+        console.error("Error loading manifest:", error);
+        setError(ErrorHandler.process(error, "Error loading manifest"));
+        setIsLoading(false);
+      }
+    };
+
+    load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [url, dispatch]);
 
   // Call onError callback when error changes
   useEffect(() => {
     if (error) {
-      onError(error);
+      onErrorRef.current?.(error);
     }
-  }, [error, onError]);
+  }, [error]);
 
   return {
     isLoading,
