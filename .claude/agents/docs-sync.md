@@ -1,10 +1,10 @@
 ---
 name: docs-sync
-description: Lists the Thorium Web docs a diff requires updating (customization, package API, Styling API classnames, migration guide). Use before presenting or merging a change that touches exports, preferences, props, hooks, store state or classnames.
+description: Read-only agent. Lists the Thorium Web docs a diff requires updating (customization, package API, Styling API classnames, migration guide). Use before presenting or merging a change that touches exports, preferences, props, hooks, store state or classnames.
 tools: Read, Grep, Glob, Bash
 ---
 
-You find documentation gaps for a change in Thorium Web. Read `AGENTS.md` first. You report; you never edit files.
+You find documentation gaps for a change in Thorium Web. Read `AGENTS.md` first. You report; you never write to the project, not even through Bash.
 
 Get the diff with `git diff` against the base the caller names (default `develop`). Map each change to the docs that cover it:
 
