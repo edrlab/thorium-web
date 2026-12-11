@@ -233,7 +233,7 @@ interface StoredSettings {
 }
 ```
 
-Only the reader’s profile settings that aren’t global are stored. The reading theme and verbosity are stored for the publication’s format only, e.g. `theme.fxl` for a fixed-layout EPUB. `readAloudPlayer` is never stored globally: a publication without its own starts with read aloud off. `get` is read once, when the reader mounts, which waits for it. `set` is called once on the first opening, and after each change, with all the publication’s glocal and local settings.
+Only the reader’s profile settings that aren’t global are stored. The reading theme and verbosity are stored for the publication’s format only, e.g. `theme.fxl` for a fixed-layout EPUB. `readAloudPlayer` is never stored globally: a publication without its own starts with read aloud off. `get` is read once per `publicationKey`, when the reader mounts, which waits for it: a new `publicationKey` remounts the reader with that publication’s settings. The storage object can be created inline: the latest one is used. `set` is called once on the first opening, and after each change, with all the publication’s glocal and local settings.
 
 ### Supported Profiles
 

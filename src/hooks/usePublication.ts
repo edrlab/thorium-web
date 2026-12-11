@@ -149,8 +149,6 @@ export const usePublication = ({
 
         const selfHref = link.toURL(decodedUrl);
         if (!selfHref) throw new Error("Manifest URL could not be resolved");
-        setSelfLink(selfHref);
-        setLocalDataKey(`${ selfHref }-current-location`);
 
         // Create fetcher with selfHref for proper URL resolution
         const manifestFetcher = providedFetcher || new HttpFetcher(undefined, selfHref);
@@ -159,8 +157,6 @@ export const usePublication = ({
         const manifestData = await manifestFetcher.get(manifestLink).readAsJSON();
         if (cancelled) return;
 
-        setManifest(manifestData as object);
-
         // Parse manifest
         const manifestObj = Manifest.deserialize(manifestData);
         if (!manifestObj) throw new Error("Invalid manifest");
@@ -168,7 +164,6 @@ export const usePublication = ({
 
         // Detect profile from parsed manifest
         const detectedProfile = detectProfile(manifestObj);
-        setProfile(detectedProfile);
         dispatch(setReaderProfile(detectedProfile));
         if (detectedProfile) {
           // Heal persisted action state that predates this profile
@@ -184,20 +179,17 @@ export const usePublication = ({
         // Script mode and RTL detection
         dispatch(setScriptMode(getScriptMode(pub.metadata)));
         const rtl = pub.metadata.effectiveReadingProgression === ReadingProgression.rtl;
-        setIsRTL(rtl);
         dispatch(setRTL(rtl));
 
         // Display transformability
         const displayTransformability = pub.metadata.accessibility?.feature?.some(
           feature => feature && feature.value === Feature.DISPLAY_TRANSFORMABILITY.value
         ) || false;
-        setHasDisplayTransformabilityState(displayTransformability);
         dispatch(setHasDisplayTransformability(displayTransformability));
 
         // FXL detection and positions (epub)
+        const fxl = detectedProfile === "epub" && pub.metadata.effectiveLayout === Layout.fixed;
         if (detectedProfile === "epub") {
-          const fxl = pub.metadata.effectiveLayout === Layout.fixed;
-          setIsFXL(fxl);
           dispatch(setFXL(fxl));
 
           let positionsList: SerializedLocator[] = [];
@@ -236,6 +228,15 @@ export const usePublication = ({
           dispatch(setPositionsList(positionsList));
         }
 
+        // Rendered together, so the reader never gets a key, profile or metadata
+        // from another publication than the one it mounts with
+        setSelfLink(selfHref);
+        setLocalDataKey(`${ selfHref }-current-location`);
+        setManifest(manifestData as object);
+        setProfile(detectedProfile);
+        setIsRTL(rtl);
+        setIsFXL(fxl);
+        setHasDisplayTransformabilityState(displayTransformability);
         setPublication(pub);
         setIsLoading(false);
       } catch (error: unknown) {

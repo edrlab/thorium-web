@@ -59,7 +59,8 @@ export const useSettingsStorage = (key: string | null, profile: ReaderProfileKey
   const dispatch = useAppDispatch();
   // Stores not made with makeStore have no strategies of their own
   const strategies = useAppStore().settingsStorageStrategies ?? defaultSettingsStorageStrategies;
-  const [isHydrated, setIsHydrated] = useState(false);
+  const [hydratedKey, setHydratedKey] = useState<string | null | undefined>(undefined);
+  const isHydrated = hydratedKey === key;
 
   const settings = useAppSelector(state => state.settings);
   const webPubSettings = useAppSelector(state => state.webPubSettings);
@@ -83,19 +84,26 @@ export const useSettingsStorage = (key: string | null, profile: ReaderProfileKey
   // Seeded on first open, from the global settings
   const hasEntry = useRef(false);
 
-  // Integrators may pass a new storage object on each render, only the first one is read
-  const hydratedKey = useRef<string | null | undefined>(undefined);
+  // Integrators may pass a new storage object on each render, so it is read when used
+  const storageRef = useRef(customStorage);
+  useEffect(() => {
+    storageRef.current = customStorage;
+  }, [customStorage]);
+
+  // Loaded once per key: the reader remounts for a new one, as it returns null until hydrated
+  const loadingKey = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
-    if (hydratedKey.current === key) return;
-    hydratedKey.current = key;
+    if (loadingKey.current === key) return;
+    loadingKey.current = key;
 
     let cancelled = false;
     let done = false;
 
     const hydrate = async () => {
-      const stored: StoredSettings | undefined = customStorage
-        ? await customStorage.get()
+      const storage = storageRef.current;
+      const stored: StoredSettings | undefined = storage
+        ? await storage.get()
         : key ? await getFromIndexedDB<StoredSettings>("settings", key) : undefined;
       if (cancelled) return;
 
@@ -117,21 +125,21 @@ export const useSettingsStorage = (key: string | null, profile: ReaderProfileKey
 
       hasEntry.current = !!stored;
       done = true;
-      setIsHydrated(true);
+      setHydratedKey(key);
     };
 
     hydrate().catch((error) => {
       console.warn("Settings storage:", error);
       done = true;
-      if (!cancelled) setIsHydrated(true);
+      if (!cancelled) setHydratedKey(key);
     });
 
     return () => {
       cancelled = true;
       // Interrupted before loading, so the next run loads again
-      if (!done && hydratedKey.current === key) hydratedKey.current = undefined;
+      if (!done && loadingKey.current === key) loadingKey.current = undefined;
     };
-  }, [key, profile, customStorage, strategies, sliceScope, themeKey, themeStrategy, dispatch]);
+  }, [key, profile, strategies, sliceScope, themeKey, themeStrategy, dispatch]);
 
   const current = useMemo(() => {
     const slices: Record<SettingsSlice, object> = { settings, webPubSettings, divinaSettings, audioSettings, readAloudSettings };
@@ -154,9 +162,10 @@ export const useSettingsStorage = (key: string | null, profile: ReaderProfileKey
   }, [profile, strategies, sliceScope, settings, webPubSettings, divinaSettings, audioSettings, readAloudSettings, verbosityKey, themeStrategy, themeKey, theme, isReadAloudActive, readAloudLayout]);
 
   const save = useMemo(() => debounce((value: StoredSettings) => {
-    if (customStorage) void customStorage.set(value);
+    const storage = storageRef.current;
+    if (storage) void storage.set(value);
     else if (key) void setInIndexedDB("settings", key, value);
-  }, 250), [customStorage, key]);
+  }, 250), [key]);
 
   // So that the last change isn't lost when the reader closes
   useEffect(() => {
@@ -164,19 +173,19 @@ export const useSettingsStorage = (key: string | null, profile: ReaderProfileKey
   }, [save]);
 
   // Global changes then only affect new publications, as with Thorium Mobile
-  const isFirstRun = useRef(true);
+  const seededKey = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
     if (!isHydrated || !hasStorage) return;
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
+    if (seededKey.current !== key) {
+      seededKey.current = key;
       if (hasEntry.current) return;
       save(current);
       save.flush();
       return;
     }
     save(current);
-  }, [isHydrated, hasStorage, current, save]);
+  }, [isHydrated, hasStorage, key, current, save]);
 
   return isHydrated;
 };
