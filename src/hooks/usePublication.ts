@@ -20,6 +20,7 @@ import {
   setScriptMode,
   setPositionsList,
   setHasDisplayTransformability,
+  resetPublication,
 } from "@/lib/publicationReducer";
 import { getScriptMode } from "@readium/navigator";
 import { setReaderProfile, ReaderProfile } from "@/lib/readerReducer";
@@ -171,6 +172,9 @@ export const usePublication = ({
         const manifestObj = Manifest.deserialize(manifestData);
         if (!manifestObj) throw new Error("Invalid manifest");
         manifestObj.setSelfLink(selfHref);
+
+        // Fields are only set by the profiles that use them, the others keep the previous publication's
+        dispatch(resetPublication());
 
         // Detect profile from parsed manifest
         const detectedProfile = detectProfile(manifestObj);

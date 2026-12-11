@@ -305,6 +305,7 @@ interface PublicationReducerState {
 - `setTocEntry`: Set current TOC entry
 - `setAdjacentTimelineItems`: Set adjacent timeline items (previous/next), sourced from the real Timeline's `adjacentTo()`
 - `setCoverTheme`: Set the cover-extracted theme tokens (runtime only, not persisted)
+- `resetPublication`: Reset all fields to their initial values
 
 > [!IMPORTANT]
 > `isRTL` reflects the **publication content direction** (set from the manifest). For UI direction (driven by the user's locale preference), use `useLocale().direction` from `react-aria` instead.

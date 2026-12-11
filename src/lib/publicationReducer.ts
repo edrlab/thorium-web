@@ -95,7 +95,8 @@ export const publicationSlice = createSlice({
     },
     setTocEntry: (state: PublicationReducerState, action: { payload: TocItem | null }) => {
       state.toc.currentEntry = action.payload ? toEntryRef(action.payload) : null;
-    }
+    },
+    resetPublication: () => initialState
   }
 });
 
@@ -115,6 +116,7 @@ export const {
   setTocEntry,
   setAdjacentTimelineItems,
   setCoverTheme,
+  resetPublication,
 } = publicationSlice.actions;
 
 export default publicationSlice.reducer;
