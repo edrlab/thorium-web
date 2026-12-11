@@ -40,7 +40,7 @@ interface UsePublicationReturn {
 }
 ```
 
-A new `url` loads its publication and discards any load still in progress. `onError` and `fetcher` are read when used, so they can be created inline: a new `fetcher` alone does not reload the publication.
+A new `url` loads its publication and discards any load still in progress. Until it is loaded, `publication` and the values derived from it are `null` or `false`, so a reader rendered only with a `publication` unmounts. `onError` and `fetcher` are read when used, so they can be created inline: a new `fetcher` alone does not reload the publication.
 
 Profile is detected from `conformsTo` in the manifest metadata — `"audio"` for audiobooks, `"divina"` for Divina, `"epub"` for EPUB, `"webPub"` for everything else.
 

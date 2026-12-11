@@ -133,6 +133,16 @@ export const usePublication = ({
     setIsLoading(true);
     setError(null);
 
+    // Unmounts the previous publication's reader before this one's values are dispatched
+    setPublication(null);
+    setSelfLink(null);
+    setLocalDataKey(null);
+    setManifest(null);
+    setProfile(null);
+    setIsRTL(false);
+    setIsFXL(false);
+    setHasDisplayTransformabilityState(false);
+
     // A newer url supersedes this load
     let cancelled = false;
 
