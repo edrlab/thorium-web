@@ -84,12 +84,14 @@ Write about the API as a whole. A rule that holds for every option is stated onc
 
 ## Task guides
 
+`.claude/skills` is a symlink to `.agents/skills` so Claude Code finds the skills. On Windows, enable Developer Mode and run `git config --global core.symlinks true` before cloning, or the link checks out as a plain text file.
+
 Step-by-step checklists, to follow when the task matches:
 
-- `.claude/skills/add-feature/SKILL.md`: a new user-facing feature
-- `.claude/skills/add-setting/SKILL.md`: a new reader or player setting
-- `.claude/skills/new-component/SKILL.md`: a new or restructured UI component
-- `.claude/skills/new-reader-profile/SKILL.md`: a new profile, or a feature every profile must support
+- `.agents/skills/add-feature/SKILL.md`: a new user-facing feature
+- `.agents/skills/add-setting/SKILL.md`: a new reader or player setting
+- `.agents/skills/new-component/SKILL.md`: a new or restructured UI component
+- `.agents/skills/new-reader-profile/SKILL.md`: a new profile, or a feature every profile must support
 
 Review checklists, to run on a diff before presenting it:
 
