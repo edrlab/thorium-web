@@ -293,7 +293,7 @@ The `keys` object configures some of the settings.
 
 The range is limited to what the TS-Toolkit supports. `pauseDuration` is in milliseconds.
 
-`sleepTimer` configures the sleep timer action, like the [audio sleep timer](./audio/Settings.md#sleep-timer), with durations only.
+`sleepTimer` configures the sleep timer action, like the [audio sleep timer](./audio/Settings.md#sleep-timer), with durations only: `"endOfResource"` and `"endOfFragment"` presets are ignored.
 
 For instance:
 

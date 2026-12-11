@@ -43,9 +43,11 @@ export const StatefulSleepTimerContainer = ({ triggerRef, placement = "top", cla
     actionKey,
     config,
     remainingSeconds,
+    duration,
     onTrackEnd,
     onFragmentEnd,
     setRemainingSeconds,
+    setDuration,
     setOnTrackEnd,
     setOnFragmentEnd
   } = useSleepTimerAction();
@@ -75,40 +77,45 @@ export const StatefulSleepTimerContainer = ({ triggerRef, placement = "top", cla
 
   const handleCancel = useCallback(() => {
     setRemainingSeconds(null);
+    setDuration(null);
     setOnTrackEnd(false);
     setOnFragmentEnd(false);
     if (profile) {
       dispatch(setActionOpen({ key: actionKey, isOpen: false, profile }));
     }
-  }, [setRemainingSeconds, setOnTrackEnd, setOnFragmentEnd, dispatch, profile, actionKey]);
+  }, [setRemainingSeconds, setDuration, setOnTrackEnd, setOnFragmentEnd, dispatch, profile, actionKey]);
 
   const handleStart = useCallback(() => {
     const totalSeconds = hours * 3600 + minutes * 60;
     if (totalSeconds <= 0) return;
     setRemainingSeconds(totalSeconds);
+    setDuration(totalSeconds);
     if (profile) {
       dispatch(setActionOpen({ key: actionKey, isOpen: false, profile }));
     }
-  }, [hours, minutes, setRemainingSeconds, dispatch, profile, actionKey]);
+  }, [hours, minutes, setRemainingSeconds, setDuration, dispatch, profile, actionKey]);
 
   const handlePresetSelect = useCallback((value: string) => {
     if (value === "endOfResource") {
       setOnTrackEnd(true);
       setOnFragmentEnd(false);
       setRemainingSeconds(null);
+      setDuration(null);
     } else if (value === "endOfFragment") {
       setOnTrackEnd(false);
       setOnFragmentEnd(true);
       setRemainingSeconds(null);
+      setDuration(null);
     } else {
       setOnTrackEnd(false);
       setOnFragmentEnd(false);
       setRemainingSeconds(Number(value) * 60);
+      setDuration(Number(value) * 60);
     }
     if (profile) {
       dispatch(setActionOpen({ key: actionKey, isOpen: false, profile }));
     }
-  }, [setRemainingSeconds, setOnTrackEnd, setOnFragmentEnd, dispatch, profile, actionKey]);
+  }, [setRemainingSeconds, setDuration, setOnTrackEnd, setOnFragmentEnd, dispatch, profile, actionKey]);
 
   const docking = useDocking(actionKey);
 
@@ -149,7 +156,7 @@ export const StatefulSleepTimerContainer = ({ triggerRef, placement = "top", cla
         ? "endOfResource"
         : onFragmentEnd
         ? "endOfFragment"
-        : remainingSeconds !== null ? String(remainingSeconds / 60) : "";
+        : remainingSeconds !== null && duration !== null ? String(duration / 60) : "";
 
       return (
         <div className={ compounds.durationField.className }>
