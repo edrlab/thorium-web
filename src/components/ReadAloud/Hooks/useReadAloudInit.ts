@@ -173,6 +173,8 @@ export const useReadAloudInit = ({
         engine = await engineFactory?.(publication);
       } catch (error) {
         console.warn("Read aloud:", error);
+        // Otherwise the player stays active with nothing to play
+        if (!cancelled) setActive(false);
         return;
       }
       if (cancelled) {
@@ -180,14 +182,18 @@ export const useReadAloudInit = ({
         return;
       }
 
-      ReadAloudNavigatorLoad({ navigator: visualNavigator, listeners, preferences, defaults, provider, engine, keepAwake, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
+      // The callback only runs once the navigator is created
+      let isLoaded = false;
+      await ReadAloudNavigatorLoad({ navigator: visualNavigator, listeners, preferences, defaults, provider, engine, keepAwake, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
         // Same voices as the voice selector, an empty list leaves it unknown
         const { publicationLanguage } = cache.current;
+        isLoaded = true;
         voices = await getVoices({ languages: publicationLanguage ? [publicationLanguage] : undefined });
         if (cancelled) return;
         syncVoiceControls();
         dispatch(setReadAloudAnyVoiceHasBoundaries(voices.length > 0 ? voices.some((item) => getVoiceControls(item).boundary) : null));
       });
+      if (!isLoaded && !cancelled) setActive(false);
     };
 
     load();
@@ -197,7 +203,7 @@ export const useReadAloudInit = ({
       ReadAloudNavigatorDestroy();
       dispatch(resetReadAloudPlayer());
     };
-  }, [navigatorReady, isActive, getVisualNavigator, isFXL, generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, cache, dispatch, ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting]);
+  }, [navigatorReady, isActive, setActive, getVisualNavigator, isFXL, generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, cache, dispatch, ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting]);
 
   // So that the next publication doesn't start reading on its own
   useEffect(() => {
