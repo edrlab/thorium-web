@@ -119,14 +119,18 @@ export const StatefulReader = ({
   const [pluginsRegistered, setPluginsRegistered] = useState(false);
   const isSettingsHydrated = useSettingsStorage(publicationKey ?? null, "epub", settingsStorage);
   useLayoutEffect(() => {
-    if (plugins && plugins.length > 0) {
-      plugins.forEach(plugin => {
-        ThPluginRegistry.register(plugin);
-      });
-    } else {
-      ThPluginRegistry.register(createDefaultPlugin());
-    }
+    const registeredPlugins = plugins && plugins.length > 0 ? plugins : [createDefaultPlugin()];
+    registeredPlugins.forEach(plugin => {
+      ThPluginRegistry.register(plugin);
+    });
     setPluginsRegistered(true);
+
+    // The registry is shared, the next reader must not inherit this one's components
+    return () => {
+      registeredPlugins.forEach(plugin => {
+        ThPluginRegistry.unregister(plugin.id);
+      });
+    };
   }, [plugins]);
 
   if (!pluginsRegistered || !isSettingsHydrated) {

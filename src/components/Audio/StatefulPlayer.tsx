@@ -97,14 +97,18 @@ export const StatefulPlayer = ({
   const isSettingsHydrated = useSettingsStorage(publicationKey ?? null, "audio", settingsStorage);
 
   useLayoutEffect(() => {
-    if (plugins && plugins.length > 0) {
-      plugins.forEach(plugin => {
-        ThPluginRegistry.register(plugin);
-      });
-    } else {
-      ThPluginRegistry.register(createAudioDefaultPlugin());
-    }
+    const registeredPlugins = plugins && plugins.length > 0 ? plugins : [createAudioDefaultPlugin()];
+    registeredPlugins.forEach(plugin => {
+      ThPluginRegistry.register(plugin);
+    });
     setPluginsRegistered(true);
+
+    // The registry is shared, the next reader must not inherit this one's components
+    return () => {
+      registeredPlugins.forEach(plugin => {
+        ThPluginRegistry.unregister(plugin.id);
+      });
+    };
   }, [plugins]);
 
   if (!pluginsRegistered || !isSettingsHydrated) {
