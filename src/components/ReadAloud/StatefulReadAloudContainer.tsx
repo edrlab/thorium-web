@@ -47,9 +47,14 @@ export const StatefulReadAloudContainer = ({ triggerRef }: StatefulActionContain
   useEffect(() => {
     if (actionState?.isOpen && (!actionState?.docking || actionState?.docking === ThDockingKeys.transient)) {
       const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          setOpen(false);
-        }
+        if (event.key !== "Escape") return;
+
+        // Sheets opened from the player are portaled outside it and close on their own
+        const sheet = document.getElementById(ThActionsKeys.readAloud);
+        const target = event.target as Node;
+        if (sheet && target !== document.body && !sheet.contains(target)) return;
+
+        setOpen(false);
       };
 
       document.addEventListener("keydown", handleEscape, true);
