@@ -293,6 +293,7 @@ export const StatefulBottomSheet = ({
           },
           dragIndicator: {
             className: sheetStyles.dragIndicator,
+            "aria-label": t("reader.app.resize"),
             onPress: onDragPressCallback,
             onKeyDown: onDragKeyCallback
           },
