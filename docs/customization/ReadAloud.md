@@ -254,6 +254,8 @@ The rate action is disabled when the current voice can’t change its rate. The 
 
 Each key accepts the tokens of reader actions or of audio primary actions, so a key can use either `popover` or `compactPopover` (see [`fallbackSheet`](./Docking.md#fallbacksheet)). By default, volume and rate use `compactPopover`, while the settings use `popover`, as its header holds the back button of the voice, highlight, prosody and verbosity subpanels.
 
+An action opened from the expanded player can’t use `bottomSheet` at a breakpoint where the player itself is a popover, modal or fullscreen sheet: these make everything outside them inert, including the bottom sheet. Use `bottomSheet` only where the player is docked or a bottom sheet too.
+
 ## Settings
 
 `readAloud.settings` configures the settings. Use enum `ThReadAloudKeys` to reference them.

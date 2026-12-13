@@ -1,13 +1,14 @@
 /* React Aria modal provides a visual viewport for mobile + keyboard: --visual-viewport-height 
    which should explain why it’s being used here while not mentioned anywhere else in the codebase */
 
+/* Same z-index as React Aria’s popovers, so overlays stack in opening order */
 .fullscreen {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 10;
+  z-index: 100000;
   overflow-y: auto;
   scroll-padding-top: calc(var(--th-sheet-sticky-header, 80px) + var(--th-layout-spacing));
   scroll-padding-bottom: var(--th-layout-spacing);
@@ -23,7 +24,7 @@
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 100000;
   display: flex;
   align-items: center;
   justify-content: center;

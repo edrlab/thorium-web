@@ -210,8 +210,7 @@ export const defaultReadAloudSleepTimerAction: ThAudioActionsTokens = {
   sheet: {
     defaultSheet: ThSheetTypes.modal,
     breakpoints: {
-      [ThBreakpoints.compact]: ThSheetTypes.bottomSheet,
-      [ThBreakpoints.medium]: ThSheetTypes.bottomSheet
+      [ThBreakpoints.compact]: ThSheetTypes.bottomSheet
     }
   },
   snapped: {
