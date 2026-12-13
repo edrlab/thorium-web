@@ -192,6 +192,8 @@ useUniformPanelHeight({
 
 A hook that finds and manages focus/scroll behavior for the first focusable element within a container.
 
+It retries for about half a second while no element is found or the element is hidden, e.g. while a sheet measures its content, then uses `fallbackRef` if one is set.
+
 > [!CAUTION]
 > This hook is specifically designed for React Aria Components and does target the first focusable element based on their idiosyncrasies.
 
