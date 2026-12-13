@@ -258,6 +258,7 @@ interface DockStateObject {
 **Actions:**
 - `ensureProfileActions`: Create the `dock` and `keys` buckets of a profile if missing. `usePublication` dispatches it for the detected profile, to heal persisted states that predate a profile
 - `dockAction`: Dock/undock an action. Takes the requester’s `reserved` flag, and arbitrates on it: a reserved occupant can’t be evicted by a non-reserved action
+- `releaseDockSlot`: Empty the dock slot holding an action, keeping its `docking` so it docks back there when it claims a slot again
 - `setActionOpen`: Set action state open/closed
 - `toggleActionOpen`: Toggle action state
 - `setOverflow`: Set overflow state open/closed

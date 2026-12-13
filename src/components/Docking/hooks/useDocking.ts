@@ -6,7 +6,7 @@ import { ThDockingTypes, ThDockingKeys, ThSheetTypes } from "@/preferences/model
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { makeBreakpointsMap } from "@/core/Helpers/breakpointsMap";
-import { dockAction, setActionOpen } from "@/lib/actionsReducer";
+import { dockAction, releaseDockSlot, setActionOpen } from "@/lib/actionsReducer";
 
 import { usePrevious } from "@/core/Hooks/usePrevious";
 import { useActionsPreferences } from "@/preferences/hooks/useActionsPreferences";
@@ -14,13 +14,13 @@ import { useDockReservation } from "./useDockReservation";
 
 const isDockedType = (type: ThSheetTypes) => type === ThSheetTypes.dockedStart || type === ThSheetTypes.dockedEnd;
 
-export const useDocking = <T extends string>(key: T, { canReserve = true }: { canReserve?: boolean } = {}) => {
+export const useDocking = <T extends string>(key: T, { canDock = true }: { canDock?: boolean } = {}) => {
   const preferences = useActionsPreferences();
   const breakpoint = useAppSelector(state => state.theming.breakpoint);
   const profile = useAppSelector(state => state.reader.profile);
   const actionsMap = useAppSelector(state => profile ? state.actions.keys[profile] : undefined);
   const actionState = actionsMap?.[key];
-  const { dock, reserved, isSlotLockedByOther } = useDockReservation(key, canReserve);
+  const { dock, reserved, isSlotLockedByOther } = useDockReservation(key, canDock);
   const dispatch = useAppDispatch();
 
   const dockingPref = preferences.docking.dock;
@@ -233,6 +233,8 @@ export const useDocking = <T extends string>(key: T, { canReserve = true }: { ca
       return;
     }
 
+    if (!canDock) return;
+
     // The slot was never claimed: docking comes from prefs, or the action was
     // opened at a breakpoint where it rendered as another sheet type.
     // Displacing a non-reserved occupant is allowed — dockAction is the one
@@ -258,7 +260,29 @@ export const useDocking = <T extends string>(key: T, { canReserve = true }: { ca
         profile
       }));
     }
-  }, [effectiveDocking, hasStaleTransient, actionState?.isOpen, actionState?.docking, sheetType, previousSheetType, previousIsOpen, key, dispatch, profile, reserved, reopenOnLoadPref]);
+  }, [effectiveDocking, hasStaleTransient, actionState?.isOpen, actionState?.docking, sheetType, previousSheetType, previousIsOpen, key, dispatch, profile, reserved, reopenOnLoadPref, canDock]);
+
+  // An action that can't dock right now gives its slot up, so its separator can't
+  // open an empty panel, and takes it back once it can dock again
+  useEffect(() => {
+    if (!profile || !dock) return;
+
+    const isInSlot = dock[ThDockingKeys.start]?.actionKey === key || dock[ThDockingKeys.end]?.actionKey === key;
+
+    if (!canDock) {
+      if (isInSlot) dispatch(releaseDockSlot({ key, profile }));
+      return;
+    }
+
+    if (!isInSlot && isDockedType(sheetType) && (effectiveDocking === ThDockingKeys.start || effectiveDocking === ThDockingKeys.end)) {
+      dispatch(dockAction({
+        key: key,
+        dockingKey: effectiveDocking,
+        profile: profile,
+        reserved
+      }));
+    }
+  }, [canDock, dock, effectiveDocking, sheetType, key, profile, reserved, dispatch]);
 
   // Dismiss when the sheet stops being docked. `docking` is left pointing at
   // the slot, so it is reclaimed for free once the slot comes back

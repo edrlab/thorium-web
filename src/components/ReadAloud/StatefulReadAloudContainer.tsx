@@ -32,7 +32,7 @@ export const StatefulReadAloudContainer = ({ triggerRef }: StatefulActionContain
   const actionState = useAppSelector(state => profile ? state.actions.keys[profile][ThActionsKeys.readAloud] : undefined);
   const dispatch = useAppDispatch();
   const { isActive, setActive } = useReadAloudState();
-  const docking = useDocking(ThActionsKeys.readAloud, { canReserve: isActive });
+  const docking = useDocking(ThActionsKeys.readAloud, { canDock: isActive });
   const sheetType = docking.sheetType;
   const isDialogSheet = sheetType === ThSheetTypes.modal || sheetType === ThSheetTypes.fullscreen;
 

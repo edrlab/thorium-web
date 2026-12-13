@@ -32,6 +32,14 @@ export interface ActionStateDockPayload {
   }
 }
 
+export interface ActionStateReleasePayload {
+  type: string;
+  payload: {
+    key: ActionsStateKeys;
+    profile: string;
+  }
+}
+
 export interface ActionStateOpenPayload {
   type: string;
   payload: {
@@ -282,6 +290,22 @@ export const actionsSlice = createSlice({
         docking: dockingKey
       };
     },
+    // Empties the slot holding the action but keeps its `docking`,
+    // so the action docks back there when it claims a slot again
+    releaseDockSlot: (state, action: ActionStateReleasePayload) => {
+      const { key, profile } = action.payload;
+      initializeProfileDock(state, profile);
+
+      for (const slot of [ThDockingKeys.start, ThDockingKeys.end] as const) {
+        if (state.dock[profile][slot].actionKey === key) {
+          state.dock[profile][slot] = {
+            ...state.dock[profile][slot],
+            actionKey: null,
+            reserved: false
+          }
+        }
+      }
+    },
     setActionOpen: (state, action: ActionStateOpenPayload) => {      
       const { key, isOpen, profile } = action.payload;
       
@@ -368,6 +392,7 @@ export const actionsSlice = createSlice({
 export const {
   ensureProfileActions,
   dockAction,
+  releaseDockSlot,
   setActionOpen,
   toggleActionOpen, 
   setOverflow, 
