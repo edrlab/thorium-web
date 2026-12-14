@@ -1,0 +1,214 @@
+"use client";
+
+import { useEffect, useMemo, useRef } from "react";
+
+import { getVoiceId, IReadAloudDefaults, PublicationGuidedNavigationProvider, ReadAloudListeners, ReadiumSpeechPlaybackEngine, ReadiumSpeechVoice } from "@readium/navigator";
+
+import { ReadAloudConfig } from "@/components/Reader/StatefulReaderWrapper";
+
+import { ReadAloudNavigatorLoadProps, useReadAloudNavigator } from "@/core/Hooks/ReadAloud/useReadAloudNavigator";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
+
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { resetReadAloudPlayer, setReadAloudAnyVoiceHasBoundaries, setReadAloudDetached, setReadAloudNavigationLocked, setReadAloudNavigatorVoice, setReadAloudStatus, setReadAloudVoiceControls, setReadAloudWaiting } from "@/lib/readAloudPlayerReducer";
+import { useReadAloudState } from "./useReadAloudState";
+import { useReadAloudStatelessCache } from "./useReadAloudStatelessCache";
+import { useReadAloudLanguage } from "./useReadAloudLanguage";
+import { useReadAloudVerbosity } from "./useReadAloudVerbosity";
+import { useSleepTimerCountdown } from "../../Playback/actions/SleepTimer/hooks/useSleepTimerCountdown";
+import { getMainVoiceId } from "../helpers/getMainVoiceId";
+import { getVoiceControls } from "../helpers/getVoiceControls";
+import { getStoredVoices, toVoicePreference } from "../helpers/voicePreference";
+import { useHighlightPresets } from "../Settings/Highlight/hooks/useHighlightPresets";
+import { useProsodyPresets } from "../Settings/Prosody/hooks/useProsodyPresets";
+
+// Pinned rather than left to the navigator's own defaults
+const readAloudDefaults: IReadAloudDefaults = {
+  segmentation: "sentence",
+  format: "plain",
+  verbosity: "none",
+  interruptions: {
+    abbreviation: "after",
+    biblioref: "never",
+    glossref: "never",
+    noteref: "after",
+    pagebreak: "never"
+  }
+};
+
+interface UseReadAloudInitProps {
+  navigatorReady: boolean;
+  config?: ReadAloudConfig;
+  getVisualNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null;
+}
+
+export const useReadAloudInit = ({
+  navigatorReady,
+  config,
+  getVisualNavigator
+}: UseReadAloudInitProps) => {
+  const { isActive, setActive } = useReadAloudState();
+  const dispatch = useAppDispatch();
+
+  const isFXL = useAppSelector(state => state.publication.isFXL);
+
+  const format = useAppSelector(state => state.readAloudSettings.format);
+  const interruptions = useAppSelector(state => state.readAloudSettings.interruptions);
+  const keepCentered = useAppSelector(state => state.readAloudSettings.keepCentered);
+  const { verbosity } = useReadAloudVerbosity();
+  const language = useAppSelector(state => state.readAloudSettings.language);
+  const segmentation = useAppSelector(state => state.readAloudSettings.segmentation);
+  const pauseDuration = useAppSelector(state => state.readAloudSettings.pauseDuration);
+  const autoPause = useAppSelector(state => state.readAloudSettings.autoPause);
+  const rate = useAppSelector(state => state.readAloudSettings.rate);
+  const pitch = useAppSelector(state => state.readAloudSettings.pitch);
+  const volume = useAppSelector(state => state.readAloudSettings.volume);
+  const utteranceStyle = useAppSelector(state => state.readAloudSettings.utteranceStyle);
+  const wordStyle = useAppSelector(state => state.readAloudSettings.wordStyle);
+  const storedVoices = useAppSelector(state => state.readAloudSettings.voice);
+  const languageOverride = useAppSelector(state => state.readAloudSettings.languageOverride);
+  const voiceControls = useAppSelector(state => state.readAloudPlayer.voiceControls);
+  const publicationLanguage = useReadAloudLanguage();
+  const voice = useMemo(() => toVoicePreference(getStoredVoices(storedVoices), publicationLanguage), [storedVoices, publicationLanguage]);
+
+  const cache = useReadAloudStatelessCache(
+    format,
+    interruptions,
+    keepCentered,
+    verbosity,
+    language,
+    segmentation,
+    pauseDuration,
+    autoPause,
+    rate,
+    pitch,
+    volume,
+    utteranceStyle,
+    wordStyle,
+    voice,
+    languageOverride,
+    voiceControls,
+    publicationLanguage
+  );
+  const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake } = useReadAloudPreferences();
+
+  const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting } = useReadAloudNavigator();
+
+  useSleepTimerCountdown();
+
+  const { applyTheme } = useHighlightPresets();
+  const { applyLayout } = useProsodyPresets();
+
+  // Factories may be recreated on each render, so they are read at load time only
+  const configRef = useRef(config);
+  useEffect(() => {
+    configRef.current = config;
+  }, [config]);
+
+  // Recolors the highlight when the reading theme changes
+  useEffect(() => {
+    applyTheme();
+  }, [applyTheme]);
+
+  // Pausing after each spread becomes pausing after each sentence outside fixed layout
+  useEffect(() => {
+    applyLayout();
+  }, [applyLayout]);
+
+  useEffect(() => {
+    if (!navigatorReady || !isActive) return;
+
+    const visualNavigator = getVisualNavigator();
+    if (!visualNavigator) return;
+
+    // Read at load time only: settings changes are submitted to the loaded navigator
+    const { settings: preferences } = cache.current;
+
+    // Persisted with the player state, but only valid for the navigator they came from
+    dispatch(resetReadAloudPlayer());
+
+    let voices: ReadiumSpeechVoice[] = [];
+
+    // The default voice is picked asynchronously by the engine, so it is only known once state changes
+    const syncVoiceControls = () => {
+      const voiceId = getMainVoiceId(getSetting("voice"), cache.current.publicationLanguage);
+      const mainVoice = voices.find((item) => getVoiceId(item) === voiceId);
+      if (!mainVoice) return;
+      const voiceControls = getVoiceControls(mainVoice);
+      const current = cache.current.voiceControls;
+      if (current.boundary !== voiceControls.boundary || current.speed !== voiceControls.speed || current.pitch !== voiceControls.pitch) {
+        dispatch(setReadAloudVoiceControls(voiceControls));
+      }
+    };
+
+    const listeners: ReadAloudListeners = {
+      stateChanged: (state) => {
+        dispatch(setReadAloudStatus(state));
+        // The toolkit only locks navigation in the content, the app's own navigation is locked with this
+        dispatch(setReadAloudNavigationLocked(!isDetachable() && (state === "playing" || state === "loading")));
+        syncVoiceControls();
+      },
+      waiting: (isWaiting) => dispatch(setReadAloudWaiting(isWaiting)),
+      detachedChanged: (detached) => dispatch(setReadAloudDetached(detached)),
+      voicesChanged: () => {
+        dispatch(setReadAloudNavigatorVoice(getSetting("voice") ?? null));
+        syncVoiceControls();
+      },
+      error: (error) => console.warn("Read aloud:", error)
+    };
+
+    const { publication } = visualNavigator;
+    const provider = configRef.current?.provider?.(publication) ?? new PublicationGuidedNavigationProvider(publication, { generateFromMarkup });
+    const engineFactory = configRef.current?.engine;
+    const { readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions } = configRef.current ?? {};
+
+    let cancelled = false;
+
+    // Fixed layout splits sentences into positioned text fragments
+    const defaults: IReadAloudDefaults = { ...readAloudDefaults, reconstruct: isFXL, detachable, readFromPointer, startInViewport };
+
+    const load = async () => {
+      let engine: ReadiumSpeechPlaybackEngine | undefined;
+      try {
+        engine = await engineFactory?.(publication);
+      } catch (error) {
+        console.warn("Read aloud:", error);
+        // Otherwise the player stays active with nothing to play
+        if (!cancelled) setActive(false);
+        return;
+      }
+      if (cancelled) {
+        await engine?.destroy().catch((error) => console.warn("Read aloud:", error));
+        return;
+      }
+
+      // The callback only runs once the navigator is created
+      let isLoaded = false;
+      await ReadAloudNavigatorLoad({ navigator: visualNavigator, listeners, preferences, defaults, provider, engine, keepAwake, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
+        // Same voices as the voice selector, an empty list leaves it unknown
+        const { publicationLanguage } = cache.current;
+        isLoaded = true;
+        voices = await getVoices({ languages: publicationLanguage ? [publicationLanguage] : undefined });
+        if (cancelled) return;
+        syncVoiceControls();
+        dispatch(setReadAloudAnyVoiceHasBoundaries(voices.length > 0 ? voices.some((item) => getVoiceControls(item).boundary) : null));
+      });
+      if (!isLoaded && !cancelled) setActive(false);
+    };
+
+    load();
+
+    return () => {
+      cancelled = true;
+      ReadAloudNavigatorDestroy();
+      dispatch(resetReadAloudPlayer());
+    };
+  }, [navigatorReady, isActive, setActive, getVisualNavigator, isFXL, generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, cache, dispatch, ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting]);
+
+  // So that the next publication doesn't start reading on its own
+  useEffect(() => {
+    return () => {
+      setActive(false);
+    };
+  }, [setActive]);
+};

@@ -1,13 +1,14 @@
 /* React Aria modal provides a visual viewport for mobile + keyboard: --visual-viewport-height 
    which should explain why it’s being used here while not mentioned anywhere else in the codebase */
 
+/* Same z-index as React Aria’s popovers, so overlays stack in opening order */
 .fullscreen {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 10;
+  z-index: 100000;
   overflow-y: auto;
   scroll-padding-top: calc(var(--th-sheet-sticky-header, 80px) + var(--th-layout-spacing));
   scroll-padding-bottom: var(--th-layout-spacing);
@@ -23,7 +24,7 @@
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 100000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,7 +40,7 @@
   scroll-padding-bottom: var(--th-layout-spacing);
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--th-layout-constraints-modal, 600px);
+  max-width: var(--th-layout-constraints-modal-width, var(--th-layout-constraints-modal, 600px));
   max-height: 90dvh;
   background-color: var(--th-theme-background);
   color: var(--th-theme-text);
@@ -54,7 +55,7 @@
   scroll-padding-bottom: var(--th-layout-spacing);
   box-sizing: border-box;
   width: calc(340px + (2 * var(--th-layout-spacing)));
-  max-width: var(--th-layout-constraints-popover, 500px);
+  max-width: var(--th-layout-constraints-popover-width, var(--th-layout-constraints-popover, 500px));
   max-height: 100%;
   max-height: var(--visual-viewport-height, 100dvh);
   padding: 0;
@@ -71,7 +72,7 @@
   scroll-padding-bottom: var(--th-layout-spacing);
   box-sizing: border-box;
   width: calc(340px + (2 * var(--th-layout-spacing)));
-  max-width: var(--th-layout-constraints-popover, 500px);
+  max-width: var(--th-layout-constraints-popover-width, var(--th-layout-constraints-popover, 500px));
   max-height: 100%;
   max-height: var(--visual-viewport-height, 100dvh);
   padding: 0;
@@ -219,6 +220,12 @@
   border-top-left-radius: 28px !important;
   border-top-right-radius: 28px !important;
   transition: border-radius 500ms;
+}
+
+.draggableHeaderActions {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 2px;
 }
 
 .draggable[data-full-height] .draggableHeader {

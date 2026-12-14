@@ -10,3 +10,8 @@ export {
   useAudioNavigator,
   ThCoverUrlResolverContext
 } from "../../core/Hooks";
+
+export {
+  useAudioPreferences,
+  ThAudioPreferencesProvider
+} from "../../preferences";

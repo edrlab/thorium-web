@@ -9,7 +9,7 @@ export enum ThPluginType {
 export type ActionComponent = StatefulActionsMapObject;
 
 export interface SettingComponent extends ThSettingsEntry {
-  type?: "text" | "spacing";
+  type?: "text" | "spacing" | "readAloudVoice" | "readAloudHighlight" | "readAloudProsody" | "readAloudVerbosity";
   props?: any;
 }
 
@@ -22,6 +22,7 @@ export interface ThPlugin {
     actions?: Record<string, ActionComponent>;
     settings?: Record<string, SettingComponent>;
     primaryAudioActions?: Record<string, ActionComponent>;
+    readAloudActions?: Record<string, ActionComponent>;
   };
 }
 
@@ -55,6 +56,7 @@ class PluginRegistryClass {
     const actionsComponentsMap: Record<string, ActionComponent> = {} as Record<string, ActionComponent>;
     const settingsComponentsMap: Record<string, SettingComponent> = {} as Record<string, SettingComponent>;
     const primaryAudioActionsMap: Record<string, ActionComponent> = {} as Record<string, ActionComponent>;
+    const readAloudActionsMap: Record<string, ActionComponent> = {} as Record<string, ActionComponent>;
 
     // Process plugins in reverse order so later plugins override earlier ones
     [...pluginsStore].reverse().forEach(plugin => {
@@ -78,12 +80,20 @@ class PluginRegistryClass {
           primaryAudioActionsMap[key as string] = component;
         });
       }
+
+      // Merge read aloud action components
+      if (plugin.components.readAloudActions) {
+        Object.entries(plugin.components.readAloudActions).forEach(([key, component]) => {
+          readAloudActionsMap[key as string] = component;
+        });
+      }
     });
 
     return {
       actionsComponentsMap,
       settingsComponentsMap,
-      primaryAudioActionsMap
+      primaryAudioActionsMap,
+      readAloudActionsMap
     };
   }
 }

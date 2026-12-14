@@ -65,7 +65,8 @@
       },
       "back": {
         "trigger": "Back"
-      }
+      },
+      "resize": "Resize"
     },
     "navigation": {
       "scroll": {
@@ -122,6 +123,38 @@
         "low": "Low",
         "high": "High",
         "max": "Max"
+      }
+    },
+    "readAloud": {
+      "player": {
+        "actions": "Player actions",
+        "mediaActions": "Read aloud actions"
+      },
+      "settings": {
+        "voice": {
+          "advanced": {
+            "trigger": "Customize",
+            "tooltip": "Customize voice, volume and pitch"
+          }
+        },
+        "highlight": {
+          "advanced": {
+            "trigger": "Customize",
+            "tooltip": "Customize highlight styles and colors"
+          }
+        },
+        "prosody": {
+          "advanced": {
+            "trigger": "Customize",
+            "tooltip": "Customize speed and pauses"
+          }
+        },
+        "verbosity": {
+          "advanced": {
+            "trigger": "Customize",
+            "tooltip": "Customize what is announced and when"
+          }
+        }
       }
     }
   },

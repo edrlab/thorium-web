@@ -6,7 +6,8 @@ Thorium Web is a web-based reader for EPUB and other digital publications, built
 
 ## Features
 
-- Supports EPUB
+- Supports EPUB (reflowable and fixed layout), Web Publications, Divina (comics) and audiobooks
+- Read aloud with text-to-speech, highlighting the sentence and word being read
 - Fast and responsive rendering of publications using Next.js
 - Accessible design for readers with disabilities
 - Customizable reading experience with themes, adjustable font sizes, line heights, word- and letter-spacing, etc.
@@ -36,33 +37,45 @@ The development server will automatically reload the page when you make changes 
 To use Thorium Web in your own project, install the package and its peer dependencies:
 
 ```bash
-npm install @edrlab/thorium-web @readium/css @readium/navigator @readium/navigator-html-injectables @readium/shared react-redux @reduxjs/toolkit i18next i18next-browser-languagedetector i18next-http-backend motion react-aria react-aria-components react-stately react-modal-sheet react-resizable-panels 
+npm install @edrlab/thorium-web "@readium/css@^2.0.5" "@readium/navigator@~2.19.0" "@readium/navigator-html-injectables@~2.11.3" "@readium/shared@~2.11.0" "@reduxjs/toolkit@^2.11.2" "i18next@^26.4.2" "i18next-browser-languagedetector@^8.2.1" "i18next-http-backend@^4.0.2" "motion@^12.34.3" "react@^19.3.0" "react-aria@^3.52.1" "react-aria-components@^1.21.1" "react-dom@^19.3.0" "react-i18next@^17.0.15" "react-modal-sheet@5.2.1" "react-redux@^9.3.0" "react-resizable-panels@^4.13.3" "react-stately@^3.50.0"
 ```
 
 Then you can import and use the components in your own code:
 
 ```tsx
-import { StatefulReader } from "@edrlab/thorium-web/epub"
+import { StatefulReaderWrapper, ThStoreProvider, usePublication } from "@edrlab/thorium-web/reader";
 
-const MyApp = () => {
-  // ... fetch the manifest and get its self link href
+// usePublication updates the store, so it must be called inside ThStoreProvider
+const Reader = ({ manifestUrl }) => {
+  const { publication, profile, selfLink, localDataKey, isLoading, error } = usePublication({ url: manifestUrl });
+
+  if (isLoading || error) return null;
+
   return (
-    <StatefulReader
-      rawManifest={ manifestObject }
-      selfHref={ manifestSelfHref }
+    <StatefulReaderWrapper
+      profile={ profile }
+      publication={ publication }
+      localDataKey={ localDataKey }
+      publicationKey={ selfLink }
     />
-  )
-}
+  );
+};
+
+const MyApp = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <Reader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
-You can use the StatefulReader component to use the same exact Reader component as the one in the Next.JS App, but with your own [plugins, store and preferences](./docs/packages/Epub/Guide.md). Or you can use its components to build your own custom reader.
+`StatefulReaderWrapper` renders the same reader as the Next.JS App for the publication’s profile, with your own [plugins, store and preferences](./docs/packages/Reader/ReadMe.md). Or you can use its components to build your own custom reader, see [the packages](./docs/packages/ReadMe.md).
 
 > [!IMPORTANT]
 > At this point in time, when using components from `@edrlab/thorium-web/epub`, you have to import the store/lib, hooks and Preferences Provider from the same path, otherwise your custom app will use another instance.
 
 ## Customizing
 
-You can customize this project extensively through [Preferences](./src/preferences.ts): breakpoints, which and how to display actions, themes provided to users, configuration of the docking system, sizes and offsets of icons, etc.
+You can customize this project extensively through [Preferences](./src/preferences/defaultPreferences.ts): breakpoints, which and how to display actions, themes provided to users, configuration of the docking system, sizes and offsets of icons, etc.
 
 See [Customization in docs](./docs/customization/Customization.md) for further details.
 
