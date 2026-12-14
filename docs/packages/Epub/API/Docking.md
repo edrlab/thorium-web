@@ -83,7 +83,7 @@ const useDocking = <T extends string>(key: T, { canDock = true }: { canDock?: bo
 
 **Parameters:**
 - `key`: A unique identifier for the dockable component
-- `canDock`: whether the action can hold a dock slot right now. While `false`, it gives up its slot, so the slot’s resize handle can’t open an empty panel, and isn’t [reserved](../../../customization/Docking.md#reserved-actions). It takes the slot back once `true` again. The read-aloud player can only dock while read aloud is active
+- `canDock`: whether the action can hold a dock slot right now. While `false`, it gives up its slot, so the slot’s resize handle can’t open an empty panel, and isn’t [reserved](../../../customization/Docking.md#reserved-actions). It takes the slot back once `true` again. The read-aloud player can only dock while read aloud is active and the player is expanded
 
 **Returns:**
 - `getDocker`: Function that returns an array of available docking positions based on:
