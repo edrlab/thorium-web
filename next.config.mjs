@@ -42,8 +42,7 @@ const nextConfig = {
     },
   },
   async redirects() {
-    const isProduction = process.env.NODE_ENV === "production";
-    const isManifestEnabled = !isProduction || process.env.MANIFEST_ROUTE_FORCE_ENABLE === "true";
+    const isManifestEnabled = process.env.MANIFEST_ROUTE_FORCE_ENABLE === "true";
 
     const redirects = [
       {
@@ -53,7 +52,7 @@ const nextConfig = {
       },
     ];
 
-    if (isProduction && !isManifestEnabled) {
+    if (!isManifestEnabled) {
       redirects.push({
         source: "/read/manifest/:path*",
         destination: "/",

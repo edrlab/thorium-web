@@ -2,6 +2,8 @@
 
 The environment variables are used to configure the application. They can be set in the `.env` file or directly in bash when running the application.
 
+`.env` holds the defaults, and `.env.development` overrides them for `pnpm dev`, which enables the demo pages and the manifest route.
+
 Remember that you have to rebuild and restart the app for the changes to take effect since environment variables in Next.js are embedded at build time.
 
 ## Demo pages
@@ -16,15 +18,15 @@ Set to true to show the demo pages.
 DEMO_PAGES_ENABLE=true
 ```
 
-It is read at request time, so it doesn’t require a rebuild. `.env.development` sets it for `pnpm dev`.
+It is read at request time, so it doesn’t require a rebuild.
 
 ## Manifest
 
-By default, the `/read/manifest/[base64url-encoded-manifest]` route is disabled in production for security reasons. Environment variables are therefore provided to enable it, as well as to configure the allowed domains for fetching the publication.
+By default, the `/read/manifest/[base64url-encoded-manifest]` route is disabled for security reasons. Environment variables are therefore provided to enable it, as well as to configure the allowed domains for fetching the publication.
 
 ### MANIFEST_ROUTE_FORCE_ENABLE
 
-Set to true to enable manifest route in production.
+Set to true to enable the manifest route.
 
 ```bash
 MANIFEST_ROUTE_FORCE_ENABLE=true

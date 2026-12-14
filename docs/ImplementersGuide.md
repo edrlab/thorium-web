@@ -138,11 +138,11 @@ The homepage only shows the name and version of Thorium Web unless `DEMO_PAGES_E
 The application supports two main routes for accessing publications:
 
 - `/read/[identifier]` - For accessing publications by their identifier (the list of publications is defined in `src/config/publications.ts`)
-- `/read/manifest/[manifest]` - For accessing publications via their manifest URL (must be URL-encoded). Note: This route is disabled in production by default for security reasons.
+- `/read/manifest/[manifest]` - For accessing publications via their manifest URL (must be URL-encoded). Note: This route is disabled by default for security reasons.
 
 Manifest URLs are validated against the allowed domains configured in `.env`. You can configure the allowed domains by setting `MANIFEST_ALLOWED_DOMAINS` in your environment variables.
 
-To enable the `read/manifest/[manifest]` route in production, set `MANIFEST_ROUTE_FORCE_ENABLE=true` in your environment variables.
+To enable the `read/manifest/[manifest]` route, set `MANIFEST_ROUTE_FORCE_ENABLE=true` in your environment variables.
 
 For CDN or subdirectory support, you can set `ASSET_PREFIX` to your CDN URL or subdirectory path (e.g., `https://cdn.example.com` or `/subdirectory`). This will be used as the base path for all static assets.
 
