@@ -48,6 +48,10 @@
                 "compact": "Seuraava",
                 "descriptive": "Seuraava lause"
             },
+            "goToNextTrack": {
+                "compact": "Seuraava",
+                "descriptive": "Seuraava raita"
+            },
             "goToPosition": {
                 "compact": "Siirry…",
                 "descriptive": "Siirry kohtaan"
@@ -68,8 +72,22 @@
                 "compact": "Edellinen",
                 "descriptive": "Edellinen lause"
             },
+            "goToPreviousTrack": {
+                "compact": "Edellinen",
+                "descriptive": "Edellinen raita"
+            },
+            "goToReadAloudPosition": {
+                "compact": "Takaisin nykyiseen lauseeseen",
+                "descriptive": "Palaa takaisin luettavaan lauseeseen"
+            },
             "readAloud": {
                 "compact": "Luenta"
+            },
+            "rotateImage": {
+                "compact": "Kierrä"
+            },
+            "stopReadAloud": {
+                "compact": "Lopeta luenta"
             }
         },
         "annotations": {
@@ -92,6 +110,9 @@
                     "description": "Lukemisen aikana lisätyt kirjanmerkit näytetään tässä listassa.",
                     "title": "Ei kirjanmerkkejä"
                 },
+                "events": {
+                    "added": "Kirjanmerkki lisätty"
+                },
                 "title": "Kirjanmerkit"
             },
             "note": {
@@ -111,23 +132,40 @@
         },
         "playback": {
             "actions": {
+                "collapsePlayer": {
+                    "descriptive": "Piilota soitin"
+                },
+                "expandPlayer": {
+                    "descriptive": "Näytä soitin"
+                },
+                "next": "Seuraava",
                 "pause": "Pysäytä",
                 "play": "Toista",
+                "previous": "Edellinen",
                 "skipBackward": {
                     "compact": "Pikakelaa",
                     "descriptive": "Ohita taaksepäin"
                 },
+                "skipBackwardBy": {
+                    "descriptive": "Siirry taaksepäin {{ duration }}"
+                },
                 "skipForward": {
                     "compact": "Eteenpäin",
                     "descriptive": "Ohita eteenpäin"
+                },
+                "skipForwardBy": {
+                    "descriptive": "Siirry eteenpäin {{ duration }}"
                 }
+            },
+            "errors": {
+                "ttsLanguageNotSupported": "Tekstistä puheeksi -toiminto ei tue tätä kieltä."
             },
             "preferences": {
                 "audio": {
                     "skipBackwardInterval": "Taaksepäin ohittamisen väli",
                     "skipForwardInterval": "Eteenpäin ohittamisen väli",
                     "skipInterval": "Ohita väli",
-                    "title": "Ääniasetukset",
+                    "title": "Soittimen asetukset",
                     "volume": "Äänenvoimakkuus"
                 },
                 "autoPlay": {
@@ -136,17 +174,133 @@
                 },
                 "playbackRate": {
                     "compact": "Nopeus",
-                    "descriptive": "Toistonopeus"
+                    "descriptive": "Toistonopeus",
+                    "value": "{{ rate }}×"
+                },
+                "readAloud": {
+                    "abbreviations": {
+                        "after": "Lyhenne ja aukikirjoitettu muoto",
+                        "inline": "Aukikirjoitettu",
+                        "never": "Lyhennetty",
+                        "title": "Lyhenteet"
+                    },
+                    "additionalLanguages": "Muut kielet",
+                    "autoPause": {
+                        "block": "Joka kappaleen jälkeen",
+                        "none": "Pois päältä",
+                        "page": "Joka sivun jälkeen",
+                        "spread": "Joka aukeaman jälkeen",
+                        "title": "Pysäytä automaattisesti",
+                        "utterance": "Joka lauseen jälkeen"
+                    },
+                    "bibliography": {
+                        "after": "Lauseen jälkeen",
+                        "inline": "Viittauksen kohdalla",
+                        "never": "Ei koskaan",
+                        "title": "Lähdeviittaukset"
+                    },
+                    "glossary": {
+                        "after": "Lauseen jälkeen",
+                        "inline": "Viittauksen kohdalla",
+                        "never": "Ei koskaan",
+                        "title": "Sanaselitykset"
+                    },
+                    "highlight": {
+                        "presets": {
+                            "authored": "Tekijän luomat",
+                            "custom": "Mukautetut",
+                            "mask": "Fokus",
+                            "none": "Ei mitään",
+                            "sentence": "Lause",
+                            "sentenceAndWord": "Lause ja sana",
+                            "title": "Korostusasetukset",
+                            "word": "Sana"
+                        },
+                        "sentenceStyle": "Lauseen korostus",
+                        "styles": {
+                            "highlight": "Korostus",
+                            "highlightUnderline": "Korosta ja alleviivaa",
+                            "mask": "Häivytä ympäröivä teksti",
+                            "none": "Ei mitään",
+                            "outline": "Ääriviivat",
+                            "textColor": "Tekstin väri",
+                            "underline": "Alleviivaus"
+                        },
+                        "title": "Korostus",
+                        "wordStyle": "Sanan korostus"
+                    },
+                    "keepCentered": {
+                        "label": "Näytä luettava lause näytön keskellä vieritettäessä",
+                        "title": "Pidä keskellä"
+                    },
+                    "language": {
+                        "always": "Aina, myös yksittäiset sanat ja lauseet",
+                        "blockLevel": "Kokonaiset kappaleet",
+                        "none": "Ei koskaan",
+                        "title": "Vaihda ääntä kielen mukaan"
+                    },
+                    "languageOverride": {
+                        "declared": "Kuten ilmoitettu ({{ language }})",
+                        "title": "Julkaisun kieli",
+                        "undeclared": "Ei määritelty"
+                    },
+                    "notes": {
+                        "after": "Lauseen jälkeen",
+                        "inline": "Viittauksen kohdalla",
+                        "never": "Ei koskaan",
+                        "title": "Merkinnät"
+                    },
+                    "pageBreaks": {
+                        "after": "Lauseen jälkeen",
+                        "inline": "Esiintymiskohdassa",
+                        "never": "Ei koskaan",
+                        "title": "Sivunvaihdot"
+                    },
+                    "pauseDuration": "Tauko lauseiden välissä",
+                    "pitch": "Äänenkorkeus",
+                    "prosody": {
+                        "presets": {
+                            "autoPause": "Autom. tauko",
+                            "custom": "Mukautettu",
+                            "default": "Oletus",
+                            "fast": "Nopea",
+                            "slow": "Hidas",
+                            "title": "Lukurytmin asetukset"
+                        },
+                        "title": "Rytmi"
+                    },
+                    "title": "Lue ääneen -asetukset",
+                    "verbosity": {
+                        "few": "Vähän",
+                        "most": "Useita",
+                        "none": "Ei mitään",
+                        "some": "Joitakin",
+                        "title": "Ilmoitukset"
+                    },
+                    "voice": {
+                        "prerecorded": "Julkaisuun sisältyvä ääni",
+                        "system": "Järjestelmän oletus",
+                        "title": "Ääni"
+                    }
                 },
                 "sleepTimer": {
                     "compact": "Ajastin",
+                    "custom": {
+                        "duration": "Kesto",
+                        "endTime": "Päättymisaika",
+                        "until": "{{ time }} saakka"
+                    },
                     "descriptive": "Uniajastin",
+                    "off": "Pois päältä",
                     "presets": {
+                        "custom": "Mukautettu",
                         "endOfChapter": "Luvun loppu",
+                        "endOfNextChapter": "Seuraavan luvun lopussa",
                         "endOfResource": "Resurssin loppu"
                     }
                 }
-            }
+            },
+            "trackN": "Äänitiedosto {{ index }}"
         },
         "preferences": {
             "brightness": "Kirkkaus",
@@ -190,6 +344,8 @@
                 },
                 "publisher": "Julkaisijan fontti",
                 "sans": "Sans serif",
+                "serif": "Serif",
+                "specialized": "Erikoisfontit",
                 "title": "Kirjasintyyppi"
             },
             "fontSize": "Tekstin koko",
@@ -298,6 +454,9 @@
             "zoom": "Tarkennus"
         },
         "progression": {
+            "page": {
+                "descriptive": "Sivu {{ index }}"
+            },
             "pagesLeft": {
                 "descriptive_one": "{{ count }} sivu jäljellä",
                 "descriptive_other": "{{ count }} sivua jäljellä"
@@ -311,6 +470,9 @@
                 "descriptive_other": "{{ count }} sivua jäljellä julkaisussa"
             },
             "percentage": "{{ percentage }}%",
+            "position": {
+                "descriptive": "Sijainti {{ index }}"
+            },
             "positionsLeft": {
                 "compact_one": "{{ count }} jäljellä",
                 "compact_other": "{{ count }} jäljellä",
@@ -330,6 +492,10 @@
                 "descriptive_other": "{{ count }} sijaintia jäljellä julkaisussa"
             },
             "range": "{{ start }}–{{ end }}",
+            "timeLeftInPublication": {
+                "compact": "{{ duration }} jäljellä",
+                "descriptive": "{{ duration }} jäljellä julkaisussa"
+            },
             "xOfY": {
                 "compact": "{{ x }} / {{ y }}",
                 "descriptive": "{{ x }} / {{ y }} ({{ z }})"

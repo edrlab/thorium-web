@@ -23,6 +23,16 @@
             "showAll": "Show all",
             "sortBy": "Sort by",
             "toggle": "Toggle"
+        },
+        "colors": {
+            "blue": "Blue",
+            "gray": "Gray",
+            "green": "Green",
+            "orange": "Orange",
+            "pink": "Pink",
+            "purple": "Purple",
+            "red": "Red",
+            "yellow": "Yellow"
         }
     },
     "reader": {
@@ -165,7 +175,7 @@
                     "skipBackwardInterval": "Skip backward interval",
                     "skipForwardInterval": "Skip forward interval",
                     "skipInterval": "Skip interval",
-                    "title": "Audio Settings",
+                    "title": "Player options",
                     "volume": "Volume"
                 },
                 "autoPlay": {
