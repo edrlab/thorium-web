@@ -11,7 +11,7 @@ The `createAudioPreferences` helper creates a validated `ThAudioPreferences` obj
 - secondary action keys present in `displayOrder` but missing from `keys`
 
 ```typescript
-import { createAudioPreferences } from "@edrlab/thorium-web/audio";
+import { createAudioPreferences } from "@edrlab/thorium-web/core/preferences";
 
 const myPreferences = createAudioPreferences({
   // ... your audio preferences
@@ -23,7 +23,7 @@ const myPreferences = createAudioPreferences({
 You can extend the audio actions by adding custom keys:
 
 ```typescript
-import { createAudioPreferences, AudioCustomizableKeys, ThAudioActionKeys } from "@edrlab/thorium-web/audio";
+import { createAudioPreferences, AudioCustomizableKeys, ThAudioActionKeys } from "@edrlab/thorium-web/core/preferences";
 
 enum MyAudioActions {
   bookmark = "audio.bookmark"

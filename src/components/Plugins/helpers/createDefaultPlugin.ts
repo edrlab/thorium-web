@@ -1,5 +1,5 @@
 import { ThPlugin } from "../PluginRegistry";
-import { ThActionsKeys, ThSettingsKeys } from "@/preferences/models";
+import { ThActionsKeys, ThReadAloudActionKeys, ThReadAloudKeys, ThSettingsKeys } from "@/preferences/models";
 
 import { StatefulFullscreenTrigger } from "../../Actions/Fullscreen/StatefulFullscreenTrigger";
 import { StatefulJumpToPositionTrigger } from "../../Actions/JumpToPosition/StatefulJumpToPositionTrigger";
@@ -8,6 +8,17 @@ import { StatefulSettingsTrigger } from "../../Actions/Settings/StatefulSettings
 import { StatefulVisualSettingsContainer } from "../../Actions/Settings/StatefulVisualSettingsContainer";
 import { StatefulTocTrigger } from "../../Actions/Toc/StatefulTocTrigger";
 import { StatefulTocContainer } from "../../Actions/Toc/StatefulTocContainer";
+import { StatefulReadAloudTrigger } from "../../ReadAloud/StatefulReadAloudTrigger";
+import { StatefulReadAloudContainer } from "../../ReadAloud/StatefulReadAloudContainer";
+import { StatefulReadAloudVolumeTrigger } from "../../ReadAloud/actions/Volume/StatefulReadAloudVolumeTrigger";
+import { StatefulReadAloudVolumeContainer } from "../../ReadAloud/actions/Volume/StatefulReadAloudVolumeContainer";
+import { StatefulReadAloudRateTrigger } from "../../ReadAloud/actions/Rate/StatefulReadAloudRateTrigger";
+import { StatefulReadAloudRateContainer } from "../../ReadAloud/actions/Rate/StatefulReadAloudRateContainer";
+import { StatefulReadAloudSleepTimerTrigger } from "../../ReadAloud/actions/SleepTimer/StatefulReadAloudSleepTimerTrigger";
+import { StatefulReadAloudSleepTimerContainer } from "../../ReadAloud/actions/SleepTimer/StatefulReadAloudSleepTimerContainer";
+import { StatefulReadAloudSettingsTrigger } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsTrigger";
+import { StatefulReadAloudSettingsContainer } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsContainer";
+import { StatefulReadAloudReattachTrigger } from "../../ReadAloud/actions/Reattach/StatefulReadAloudReattachTrigger";
 
 import { StatefulColumns } from "../../Epub/Settings/StatefulColumns";
 import { StatefulDivinaQuality } from "../../Divina/Settings/StatefulDivinaQuality";
@@ -32,13 +43,37 @@ import { StatefulNoRuby } from "../../Settings/Text/StatefulNoRuby";
 import { StatefulTheme } from "../../Settings/StatefulTheme";
 import { StatefulWordSpacing } from "../../Settings/Spacing/StatefulWordSpacing";
 import { StatefulZoom } from "../../Settings/StatefulZoom";
+import { StatefulReadAloudVoice } from "../../ReadAloud/Settings/Voice/StatefulReadAloudVoice";
+import { StatefulReadAloudVoiceGroup } from "../../ReadAloud/Settings/Voice/StatefulReadAloudVoiceGroup";
+import { StatefulReadAloudRate } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudRate";
+import { StatefulReadAloudPitch } from "../../ReadAloud/Settings/Voice/StatefulReadAloudPitch";
+import { StatefulReadAloudVolume } from "../../ReadAloud/Settings/Voice/StatefulReadAloudVolume";
+import { StatefulReadAloudPauseDuration } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudPauseDuration";
+import { StatefulReadAloudUtteranceStyle } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudUtteranceStyle";
+import { StatefulReadAloudWordStyle } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudWordStyle";
+import { StatefulReadAloudKeepCentered } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudKeepCentered";
+import { StatefulReadAloudHighlightGroup } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightGroup";
+import { StatefulReadAloudHighlightPresets } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightPresets";
+import { StatefulReadAloudAutoPause } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPause";
+import { StatefulReadAloudProsodyGroup } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyGroup";
+import { StatefulReadAloudProsodyPresets } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyPresets";
+import { StatefulReadAloudVerbosity } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudVerbosity";
+import { StatefulReadAloudVerbosityGroup } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudVerbosityGroup";
+import { StatefulReadAloudAdditionalVoices } from "../../ReadAloud/Settings/Voice/StatefulReadAloudAdditionalVoices";
+import { StatefulReadAloudLanguage } from "../../ReadAloud/Settings/Voice/StatefulReadAloudLanguage";
+import { StatefulReadAloudLanguageOverride } from "../../ReadAloud/Settings/Voice/StatefulReadAloudLanguageOverride";
+import { StatefulReadAloudNotes } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudNotes";
+import { StatefulReadAloudPageBreaks } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudPageBreaks";
+import { StatefulReadAloudAbbreviations } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudAbbreviations";
+import { StatefulReadAloudBibliography } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudBibliography";
+import { StatefulReadAloudGlossary } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudGlossary";
 
 export const createDefaultPlugin = (): ThPlugin => {
   return {
     id: "core",
     name: "Core Components",
     description: "Default components for Thorium Web Epub StatefulReader",
-    version: "1.7.0",
+    version: "1.8.0",
     components: {
       actions: {
         [ThActionsKeys.fullscreen]: {
@@ -55,6 +90,31 @@ export const createDefaultPlugin = (): ThPlugin => {
         [ThActionsKeys.toc]: {
           Trigger: StatefulTocTrigger,
           Target: StatefulTocContainer
+        },
+        [ThActionsKeys.readAloud]: {
+          Trigger: StatefulReadAloudTrigger,
+          Target: StatefulReadAloudContainer
+        }
+      },
+      readAloudActions: {
+        [ThReadAloudActionKeys.volume]: {
+          Trigger: StatefulReadAloudVolumeTrigger,
+          Target: StatefulReadAloudVolumeContainer
+        },
+        [ThReadAloudActionKeys.rate]: {
+          Trigger: StatefulReadAloudRateTrigger,
+          Target: StatefulReadAloudRateContainer
+        },
+        [ThReadAloudActionKeys.sleepTimer]: {
+          Trigger: StatefulReadAloudSleepTimerTrigger,
+          Target: StatefulReadAloudSleepTimerContainer
+        },
+        [ThReadAloudActionKeys.settings]: {
+          Trigger: StatefulReadAloudSettingsTrigger,
+          Target: StatefulReadAloudSettingsContainer
+        },
+        [ThReadAloudActionKeys.reattach]: {
+          Trigger: StatefulReadAloudReattachTrigger
         }
       },
       settings: {
@@ -140,6 +200,98 @@ export const createDefaultPlugin = (): ThPlugin => {
         },
         [ThSettingsKeys.zoom]: {
           Comp: StatefulZoom
+        },
+        [ThReadAloudKeys.voiceGroup]: {
+          Comp: StatefulReadAloudVoiceGroup
+        },
+        [ThReadAloudKeys.voice]: {
+          Comp: StatefulReadAloudVoice,
+          type: "readAloudVoice"
+        },
+        [ThReadAloudKeys.rate]: {
+          Comp: StatefulReadAloudRate,
+          type: "readAloudProsody"
+        },
+        [ThReadAloudKeys.pitch]: {
+          Comp: StatefulReadAloudPitch,
+          type: "readAloudVoice"
+        },
+        [ThReadAloudKeys.volume]: {
+          Comp: StatefulReadAloudVolume,
+          type: "readAloudVoice"
+        },
+        [ThReadAloudKeys.pauseDuration]: {
+          Comp: StatefulReadAloudPauseDuration,
+          type: "readAloudProsody"
+        },
+        [ThReadAloudKeys.highlightGroup]: {
+          Comp: StatefulReadAloudHighlightGroup
+        },
+        [ThReadAloudKeys.highlightPresets]: {
+          Comp: StatefulReadAloudHighlightPresets,
+          type: "readAloudHighlight"
+        },
+        [ThReadAloudKeys.utteranceStyle]: {
+          Comp: StatefulReadAloudUtteranceStyle,
+          type: "readAloudHighlight"
+        },
+        [ThReadAloudKeys.wordStyle]: {
+          Comp: StatefulReadAloudWordStyle,
+          type: "readAloudHighlight"
+        },
+        [ThReadAloudKeys.keepCentered]: {
+          Comp: StatefulReadAloudKeepCentered,
+          type: "readAloudHighlight"
+        },
+        [ThReadAloudKeys.autoPause]: {
+          Comp: StatefulReadAloudAutoPause,
+          type: "readAloudProsody"
+        },
+        [ThReadAloudKeys.prosodyGroup]: {
+          Comp: StatefulReadAloudProsodyGroup
+        },
+        [ThReadAloudKeys.prosodyPresets]: {
+          Comp: StatefulReadAloudProsodyPresets,
+          type: "readAloudProsody"
+        },
+        [ThReadAloudKeys.verbosityGroup]: {
+          Comp: StatefulReadAloudVerbosityGroup
+        },
+        [ThReadAloudKeys.verbosity]: {
+          Comp: StatefulReadAloudVerbosity,
+          type: "readAloudVerbosity"
+        },
+        [ThReadAloudKeys.language]: {
+          Comp: StatefulReadAloudLanguage,
+          type: "readAloudVoice"
+        },
+        [ThReadAloudKeys.languageOverride]: {
+          Comp: StatefulReadAloudLanguageOverride,
+          type: "readAloudVoice"
+        },
+        [ThReadAloudKeys.additionalVoices]: {
+          Comp: StatefulReadAloudAdditionalVoices,
+          type: "readAloudVoice"
+        },
+        [ThReadAloudKeys.notes]: {
+          Comp: StatefulReadAloudNotes,
+          type: "readAloudVerbosity"
+        },
+        [ThReadAloudKeys.pageBreaks]: {
+          Comp: StatefulReadAloudPageBreaks,
+          type: "readAloudVerbosity"
+        },
+        [ThReadAloudKeys.abbreviations]: {
+          Comp: StatefulReadAloudAbbreviations,
+          type: "readAloudVerbosity"
+        },
+        [ThReadAloudKeys.bibliography]: {
+          Comp: StatefulReadAloudBibliography,
+          type: "readAloudVerbosity"
+        },
+        [ThReadAloudKeys.glossary]: {
+          Comp: StatefulReadAloudGlossary,
+          type: "readAloudVerbosity"
         }
       }
     }

@@ -23,6 +23,16 @@
             "showAll": "Visa alla",
             "sortBy": "Sortera efter",
             "toggle": "Växla"
+        },
+        "colors": {
+            "blue": "Blå",
+            "gray": "Grå",
+            "green": "Grön",
+            "orange": "Orange",
+            "pink": "Rosa",
+            "purple": "Lila",
+            "red": "Röd",
+            "yellow": "Gul"
         }
     },
     "reader": {
@@ -48,6 +58,10 @@
                 "compact": "Nästa",
                 "descriptive": "Nästa mening"
             },
+            "goToNextTrack": {
+                "compact": "Nästa",
+                "descriptive": "Nästa spår"
+            },
             "goToPosition": {
                 "compact": "Hoppa till…",
                 "descriptive": "Hoppa till position"
@@ -68,14 +82,28 @@
                 "compact": "Föregående",
                 "descriptive": "Föregående mening"
             },
+            "goToPreviousTrack": {
+                "compact": "Föregående",
+                "descriptive": "Föregående spår"
+            },
+            "goToReadAloudPosition": {
+                "compact": "Tillbaka till nuvarande mening",
+                "descriptive": "Gå tillbaka till meningen som läses upp just nu"
+            },
             "readAloud": {
-                "compact": "Läs högt"
+                "compact": "Läs upp"
+            },
+            "rotateImage": {
+                "compact": "Rotera"
+            },
+            "stopReadAloud": {
+                "compact": "Sluta läsa upp"
             }
         },
         "annotations": {
             "actions": {
                 "editNote": {
-                    "compact": "Redigera anteckning"
+                    "compact": "Lägg till anteckning"
                 }
             },
             "bookmarks": {
@@ -91,6 +119,9 @@
                 "emptyState": {
                     "description": "Bokmärken som du lagt till under läsning kommer att visas i den här listan.",
                     "title": "Inga bokmärken"
+                },
+                "events": {
+                    "added": "Bokmärke tillagt"
                 },
                 "title": "Bokmärken"
             },
@@ -111,23 +142,40 @@
         },
         "playback": {
             "actions": {
+                "collapsePlayer": {
+                    "descriptive": "Fäll ihop spelaren"
+                },
+                "expandPlayer": {
+                    "descriptive": "Fäll ut spelaren"
+                },
+                "next": "Nästa",
                 "pause": "Paus",
                 "play": "Spela",
+                "previous": "Föregående",
                 "skipBackward": {
                     "compact": "Hoppa tillbaka",
                     "descriptive": "Hoppa bakåt"
                 },
+                "skipBackwardBy": {
+                    "descriptive": "Hoppa bakåt {{ duration }}"
+                },
                 "skipForward": {
                     "compact": "Framåt",
                     "descriptive": "Hoppa framåt"
+                },
+                "skipForwardBy": {
+                    "descriptive": "Hoppa framåt {{ duration }}"
                 }
+            },
+            "errors": {
+                "ttsLanguageNotSupported": "Det här språket stöds inte av text-till-tal-rösterna."
             },
             "preferences": {
                 "audio": {
                     "skipBackwardInterval": "Hoppa bakåt intervall",
                     "skipForwardInterval": "Hoppa framåt intervall",
                     "skipInterval": "Längd på hopp",
-                    "title": "Ljudinställningar",
+                    "title": "Spelarinställningar",
                     "volume": "Volym"
                 },
                 "autoPlay": {
@@ -136,17 +184,133 @@
                 },
                 "playbackRate": {
                     "compact": "Hastighet",
-                    "descriptive": "Uppspelningshastighet"
+                    "descriptive": "Uppspelningshastighet",
+                    "value": "{{ rate }}×"
+                },
+                "readAloud": {
+                    "abbreviations": {
+                        "after": "Tillsammans med klartexten",
+                        "inline": "I klartext",
+                        "never": "Som skriven",
+                        "title": "Förkortningar"
+                    },
+                    "additionalLanguages": "Ytterligare språk",
+                    "autoPause": {
+                        "block": "Efter varje stycke",
+                        "none": "Av",
+                        "page": "Efter varje sida",
+                        "spread": "Efter varje uppslag",
+                        "title": "Pausa automatiskt",
+                        "utterance": "Efter varje mening"
+                    },
+                    "bibliography": {
+                        "after": "Efter meningens slut",
+                        "inline": "Där de refereras",
+                        "never": "Aldrig",
+                        "title": "Bibliografiska referenser"
+                    },
+                    "glossary": {
+                        "after": "Efter meningens slut",
+                        "inline": "Där de refereras",
+                        "never": "Aldrig",
+                        "title": "Ordboksdefinitioner"
+                    },
+                    "highlight": {
+                        "presets": {
+                            "authored": "Som originalet",
+                            "custom": "Anpassad",
+                            "mask": "Fokus",
+                            "none": "Ingen",
+                            "sentence": "Mening",
+                            "sentenceAndWord": "Mening och ord",
+                            "title": "Förval för markering",
+                            "word": "Ord"
+                        },
+                        "sentenceStyle": "Markering av mening",
+                        "styles": {
+                            "highlight": "Markering",
+                            "highlightUnderline": "Markering och understrykning",
+                            "mask": "Tona ner övrigt innehåll",
+                            "none": "Ingen",
+                            "outline": "Ram",
+                            "textColor": "Färg",
+                            "underline": "Understrykning"
+                        },
+                        "title": "Markering",
+                        "wordStyle": "Markering av ord"
+                    },
+                    "keepCentered": {
+                        "label": "Behåll den upplästa meningen i mitten av skärmen när du skrollar",
+                        "title": "Centrering"
+                    },
+                    "language": {
+                        "always": "Alltid, inklusive text i löpande text",
+                        "blockLevel": "För stycken på ett annat språk",
+                        "none": "Aldrig",
+                        "title": "Byt röst för andra språk"
+                    },
+                    "languageOverride": {
+                        "declared": "Som angivet ({{ language }})",
+                        "title": "Bokens språk",
+                        "undeclared": "Inte angivet"
+                    },
+                    "notes": {
+                        "after": "Efter meningens slut",
+                        "inline": "Där de refereras",
+                        "never": "Aldrig",
+                        "title": "Anteckningar"
+                    },
+                    "pageBreaks": {
+                        "after": "Efter meningens slut",
+                        "inline": "Där de visas",
+                        "never": "Aldrig",
+                        "title": "Sidbrytningar"
+                    },
+                    "pauseDuration": "Paus mellan meningar",
+                    "pitch": "Tonhöjd",
+                    "prosody": {
+                        "presets": {
+                            "autoPause": "Automatiska pauser",
+                            "custom": "Anpassad",
+                            "default": "Standard",
+                            "fast": "Snabb",
+                            "slow": "Långsam",
+                            "title": "Förinställningar för läsrytm"
+                        },
+                        "title": "Läsrytm"
+                    },
+                    "title": "Inställningar för uppläsning",
+                    "verbosity": {
+                        "few": "Få",
+                        "most": "Många",
+                        "none": "Inga",
+                        "some": "Vissa",
+                        "title": "Meddelanden"
+                    },
+                    "voice": {
+                        "prerecorded": "Förinspelad röst",
+                        "system": "Operativsystemets röst",
+                        "title": "Röst"
+                    }
                 },
                 "sleepTimer": {
                     "compact": "Timer",
-                    "descriptive": "Sovtimer",
+                    "custom": {
+                        "duration": "Längd",
+                        "endTime": "Sluttid",
+                        "until": "Tills {{ time }}"
+                    },
+                    "descriptive": "Sömntimer",
+                    "off": "Av",
                     "presets": {
+                        "custom": "Anpassad",
                         "endOfChapter": "Kapitlets slut",
-                        "endOfResource": "Slut på resurs"
+                        "endOfNextChapter": "Slutet av nästa kapitel",
+                        "endOfResource": "Slut på avsnitt"
                     }
                 }
-            }
+            },
+            "trackN": "Spår {{ index }}"
         },
         "preferences": {
             "brightness": "Ljusstyrka",
@@ -177,19 +341,21 @@
             "fontFamily": {
                 "humanist": {
                     "compact": "Humanist",
-                    "descriptive": "Humanist sans-serif"
+                    "descriptive": "Humanistisk sans-serif"
                 },
                 "modern": {
                     "compact": "Modern",
-                    "descriptive": "Modern serif"
+                    "descriptive": "Modern seriff"
                 },
                 "monospace": "Monospace",
                 "oldStyle": {
                     "compact": "Old style",
-                    "descriptive": "Old style serif"
+                    "descriptive": "Gammaldags seriff"
                 },
-                "publisher": "Utgivarens teckensnitt",
+                "publisher": "Originalets typsnitt",
                 "sans": "Sans-serif",
+                "serif": "Seriff",
+                "specialized": "Anpassade",
                 "title": "Teckensnittsfamilj"
             },
             "fontSize": "Teckenstorlek",
@@ -228,7 +394,7 @@
             "paragraphSpacing": "Styckeavstånd",
             "publisherStyles": {
                 "label": "Använd originalformat",
-                "title": "Utgivarens stilar"
+                "title": "Originalets stilar"
             },
             "readingDirection": {
                 "default": {
@@ -298,6 +464,9 @@
             "zoom": "Zooma"
         },
         "progression": {
+            "page": {
+                "descriptive": "Sida {{ index }}"
+            },
             "pagesLeft": {
                 "descriptive_one": "{{ count }} sida kvar",
                 "descriptive_other": "{{ count }} sidor kvar"
@@ -311,6 +480,9 @@
                 "descriptive_other": "{{ count }} sidor kvar i publikationen"
             },
             "percentage": "{{ percentage }}%",
+            "position": {
+                "descriptive": "Position {{ index }}"
+            },
             "positionsLeft": {
                 "compact_one": "{{ count }} vänster",
                 "compact_other": "{{ count }} vänster",
@@ -319,7 +491,7 @@
             },
             "positionsLeftInChapter": {
                 "compact_one": "{{ count }} kvar i kapitlet",
-                "compact_other": "{{ count }} kvar i kapitel",
+                "compact_other": "{{ count }} kvar i kapitlet",
                 "descriptive_one": "{{ count }} position kvar i kapitlet",
                 "descriptive_other": "{{ count }} positioner kvar i nuvarande kapitel"
             },
@@ -330,6 +502,10 @@
                 "descriptive_other": "{{ count }} positioner kvar i publikationen"
             },
             "range": "{{ start }}–{{ end }}",
+            "timeLeftInPublication": {
+                "compact": "{{ duration }} kvar",
+                "descriptive": "{{ duration }} kvar i boken"
+            },
             "xOfY": {
                 "compact": "{{ x }} av {{ y }}",
                 "descriptive": "{{ x }} av {{ y }} ({{ z }})"

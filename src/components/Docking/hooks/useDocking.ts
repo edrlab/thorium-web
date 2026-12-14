@@ -6,7 +6,7 @@ import { ThDockingTypes, ThDockingKeys, ThSheetTypes } from "@/preferences/model
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { makeBreakpointsMap } from "@/core/Helpers/breakpointsMap";
-import { dockAction, setActionOpen } from "@/lib/actionsReducer";
+import { dockAction, releaseDockSlot, setActionOpen } from "@/lib/actionsReducer";
 
 import { usePrevious } from "@/core/Hooks/usePrevious";
 import { useActionsPreferences } from "@/preferences/hooks/useActionsPreferences";
@@ -14,13 +14,13 @@ import { useDockReservation } from "./useDockReservation";
 
 const isDockedType = (type: ThSheetTypes) => type === ThSheetTypes.dockedStart || type === ThSheetTypes.dockedEnd;
 
-export const useDocking = <T extends string>(key: T) => {
+export const useDocking = <T extends string>(key: T, { canDock = true }: { canDock?: boolean } = {}) => {
   const preferences = useActionsPreferences();
   const breakpoint = useAppSelector(state => state.theming.breakpoint);
   const profile = useAppSelector(state => state.reader.profile);
   const actionsMap = useAppSelector(state => profile ? state.actions.keys[profile] : undefined);
   const actionState = actionsMap?.[key];
-  const { dock, reserved, isSlotLockedByOther } = useDockReservation(key);
+  const { dock, reserved, isSlotLockedByOther } = useDockReservation(key, canDock);
   const dispatch = useAppDispatch();
 
   const dockingPref = preferences.docking.dock;
@@ -167,6 +167,7 @@ export const useDocking = <T extends string>(key: T) => {
   }, [dockablePref, safeDefaultSheet, effectiveDocking, canBeDocked, isDockedSheetPref, usableSheetPref, nonDockedSheetPref, breakpoint]);
 
   const previousSheetType = usePrevious(sheetType);
+  const previousIsOpen = usePrevious(actionState?.isOpen);
 
   // Builds the docker for the action based on all preferences
   const getDocker = useCallback((): ThDockingKeys[] => {
@@ -205,8 +206,8 @@ export const useDocking = <T extends string>(key: T) => {
       }
     });
 
-    // If the action can only be transient, then it can’t be docked
-    if (dockerKeys.length === 1 && dockerKeys[0] === ThDockingKeys.transient) return [];
+    // A single option leaves nothing to choose, e.g. transient only, or a reserved action with one slot
+    if (dockerKeys.length === 1) return [];
 
     return dockerKeys;
   }, [preferences.docking.displayOrder, currentDockConfig, sheetPref, dockablePref, reserved, canBeDocked]);
@@ -220,11 +221,9 @@ export const useDocking = <T extends string>(key: T) => {
       // Docking isn't available at this breakpoint. A remembered `isOpen:
       // true` from a wider viewport shouldn't leak into whatever fallback
       // sheet this action renders as on a cold load — the "dismiss when
-      // sheet stops being docked" effect below can't catch this itself,
-      // since `usePrevious` has nothing to compare against on first render.
-      // Gated to that one-shot case: previousSheetType is only null on
-      // mount, so a later deliberate reopen isn't clobbered right back shut
-      if (previousSheetType == null && (actionState?.docking === ThDockingKeys.start || actionState?.docking === ThDockingKeys.end) && actionState?.isOpen) {
+      // sheet stops being docked" effect below has no previous sheet type.
+      // Holds until the sheet type or open state first changes, so a later reopen isn't clobbered
+      if (previousSheetType == null && previousIsOpen == null && (actionState?.docking === ThDockingKeys.start || actionState?.docking === ThDockingKeys.end) && actionState?.isOpen) {
         dispatch(setActionOpen({
           key: key,
           isOpen: false,
@@ -233,6 +232,8 @@ export const useDocking = <T extends string>(key: T) => {
       }
       return;
     }
+
+    if (!canDock) return;
 
     // The slot was never claimed: docking comes from prefs, or the action was
     // opened at a breakpoint where it rendered as another sheet type.
@@ -259,7 +260,29 @@ export const useDocking = <T extends string>(key: T) => {
         profile
       }));
     }
-  }, [effectiveDocking, hasStaleTransient, actionState?.isOpen, actionState?.docking, sheetType, previousSheetType, key, dispatch, profile, reserved, reopenOnLoadPref]);
+  }, [effectiveDocking, hasStaleTransient, actionState?.isOpen, actionState?.docking, sheetType, previousSheetType, previousIsOpen, key, dispatch, profile, reserved, reopenOnLoadPref, canDock]);
+
+  // An action that can't dock right now gives its slot up, so its separator can't
+  // open an empty panel, and takes it back once it can dock again
+  useEffect(() => {
+    if (!profile || !dock) return;
+
+    const isInSlot = dock[ThDockingKeys.start]?.actionKey === key || dock[ThDockingKeys.end]?.actionKey === key;
+
+    if (!canDock) {
+      if (isInSlot) dispatch(releaseDockSlot({ key, profile }));
+      return;
+    }
+
+    if (!isInSlot && isDockedType(sheetType) && (effectiveDocking === ThDockingKeys.start || effectiveDocking === ThDockingKeys.end)) {
+      dispatch(dockAction({
+        key: key,
+        dockingKey: effectiveDocking,
+        profile: profile,
+        reserved
+      }));
+    }
+  }, [canDock, dock, effectiveDocking, sheetType, key, profile, reserved, dispatch]);
 
   // Dismiss when the sheet stops being docked. `docking` is left pointing at
   // the slot, so it is reclaimed for free once the slot comes back
@@ -274,14 +297,14 @@ export const useDocking = <T extends string>(key: T) => {
     if (effectiveDocking === ThDockingKeys.end && !isSlotLockedByOther(ThDockingKeys.end)) return;
 
     if (!previousSheetType || !isDockedType(previousSheetType) || isDockedType(sheetType)) return;
-    if (!breakpoint || !profile) return;
+    if (!profile) return;
 
     dispatch(setActionOpen({
       key: key,
       isOpen: false,
       profile
     }));
-  }, [dispatch, key, sheetType, previousSheetType, breakpoint, profile, effectiveDocking, isSlotLockedByOther]);
+  }, [dispatch, key, sheetType, previousSheetType, profile, effectiveDocking, isSlotLockedByOther]);
 
   // Sync action docking property with profile dock state when profile changes.
   // The slot is authoritative here: it can already name this action while the

@@ -97,14 +97,14 @@ Additional layout configuration options:
 - `spacing`: Spacing between components
 - `progressBar`: Progress bar variant configuration
 - `defaults`: Default layout values (dockingWidth, scrim)
-- `constraints`: Size constraints for different sheet types
+- `constraints`: Size constraints for different sheet types; `popover` and `modal` accept a number (max-width) or `{ width, height }`
 
 #### Progress Bar Configuration
 
 Configure progress bar appearance using the `progressBar` property:
 
 ```typescript
-import { ThAudioProgressBarVariant } from "@edrlab/thorium-web/audio";
+import { ThAudioProgressBarVariant } from "@edrlab/thorium-web/core/preferences";
 
 theming: {
   layout: {
@@ -162,7 +162,7 @@ When using `timeline` or `toc` affordances, the player supports fragment-based n
 Example configuration with fragment-based sleep timer:
 
 ```typescript
-import { createAudioPreferences, ThSettingsTimerVariant } from "@edrlab/thorium-web/audio";
+import { createAudioPreferences, ThSettingsTimerVariant } from "@edrlab/thorium-web/core/preferences";
 
 const preferences = createAudioPreferences({
   affordances: {

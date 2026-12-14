@@ -118,7 +118,7 @@ Base component for action icons.
 
 **Props:**
 - `className`: Optional CSS class name
-- `aria-label`: Accessibility label
+- `aria-label`: Accessibility label. Falls back to `tooltipLabel` when neither `aria-label` nor `aria-labelledby` is provided; pass it explicitly if the icon also displays text, so that text is part of the accessible name
 - `placement`: Tooltip placement
 - `tooltipLabel`: Tooltip text
 - `onPress`: Press event handler

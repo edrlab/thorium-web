@@ -82,15 +82,22 @@ export const mapPreferencesToState = <T extends CustomizableKeys>(prefs: ThPrefe
     },
     ui: prefs.theming?.layout?.ui,
     scrollAffordances: {
-      hintInImmersive: prefs.affordances?.scroll?.hintInImmersive ?? false,
-      toggleOnMiddlePointer: prefs.affordances?.scroll?.toggleOnMiddlePointer ?? [],
-      hideOnForwardScroll: prefs.affordances?.scroll?.hideOnForwardScroll ?? false,
-      showOnBackwardScroll: prefs.affordances?.scroll?.showOnBackwardScroll ?? false
+      hintInImmersive: prefs.affordances?.scroll?.hintInImmersive,
+      toggleOnMiddlePointer: prefs.affordances?.scroll?.toggleOnMiddlePointer,
+      hideOnForwardScroll: prefs.affordances?.scroll?.hideOnForwardScroll,
+      showOnBackwardScroll: prefs.affordances?.scroll?.showOnBackwardScroll
     },
     paginatedAffordances: {
       reflow: mapPaginatedAffordance(prefs.affordances?.paginated?.reflow),
       fxl: mapPaginatedAffordance(prefs.affordances?.paginated?.fxl),
       divina: mapPaginatedAffordance(prefs.affordances?.paginated?.divina)
+    },
+    readAloud: {
+      generateFromMarkup: prefs.readAloud?.generateFromMarkup,
+      readFromPointer: prefs.readAloud?.readFromPointer,
+      detachable: prefs.readAloud?.detachable,
+      startInViewport: prefs.readAloud?.startInViewport,
+      keepAwake: prefs.readAloud?.keepAwake
     }
   };
 }
@@ -240,6 +247,12 @@ export const mapStateToPreferences = <T extends CustomizableKeys = CustomizableK
           divina: updatePaginatedAffordance(state.paginatedAffordances.divina, currentPrefs.affordances?.paginated?.divina)
         }
       })
-    }
+    },
+    ...(state.readAloud && {
+      readAloud: {
+        ...currentPrefs.readAloud,
+        ...state.readAloud
+      }
+    })
   };
 };

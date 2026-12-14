@@ -32,6 +32,14 @@ export interface ActionStateDockPayload {
   }
 }
 
+export interface ActionStateReleasePayload {
+  type: string;
+  payload: {
+    key: ActionsStateKeys;
+    profile: string;
+  }
+}
+
 export interface ActionStateOpenPayload {
   type: string;
   payload: {
@@ -225,12 +233,12 @@ export const actionsSlice = createSlice({
             return;
           }
 
-          // We need to find if any other action has the same docking key.
-          // If it does, we also have to close it so that its transient sheet
+          // The occupant is evicted and closed so that its transient sheet
           // doesn’t pop over on the screen when it’s replaced. The requester is
-          // skipped: re-docking in place must not close it by evicting itself
+          // skipped: re-docking in place must not close it by evicting itself.
+          // An action that gave the slot up keeps its docking, to take it back later
           for (const k in profileKeys) {
-            if (k !== key && profileKeys[k as ActionsStateKeys]?.docking === dockingKey) {
+            if (k !== key && k === occupant.actionKey && profileKeys[k as ActionsStateKeys]?.docking === dockingKey) {
               profileKeys[k as ActionsStateKeys] = {
                 ...profileKeys[k as ActionsStateKeys],
                 docking: ThDockingKeys.transient,
@@ -281,6 +289,22 @@ export const actionsSlice = createSlice({
         ...profileKeys[key],
         docking: dockingKey
       };
+    },
+    // Empties the slot holding the action but keeps its `docking`,
+    // so the action docks back there when it claims a slot again
+    releaseDockSlot: (state, action: ActionStateReleasePayload) => {
+      const { key, profile } = action.payload;
+      initializeProfileDock(state, profile);
+
+      for (const slot of [ThDockingKeys.start, ThDockingKeys.end] as const) {
+        if (state.dock[profile][slot].actionKey === key) {
+          state.dock[profile][slot] = {
+            ...state.dock[profile][slot],
+            actionKey: null,
+            reserved: false
+          }
+        }
+      }
     },
     setActionOpen: (state, action: ActionStateOpenPayload) => {      
       const { key, isOpen, profile } = action.payload;
@@ -368,6 +392,7 @@ export const actionsSlice = createSlice({
 export const {
   ensureProfileActions,
   dockAction,
+  releaseDockSlot,
   setActionOpen,
   toggleActionOpen, 
   setOverflow, 

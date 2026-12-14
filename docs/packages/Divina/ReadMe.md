@@ -9,14 +9,7 @@ It shares its preferences system, store, and most of its components with the EPU
 
 ## Installation
 
-Thorium Web relies on peer dependencies to work. You must install them manually.
-
-```bash
-npm install @edrlab/thorium-web @readium/css @readium/navigator @readium/navigator-html-injectables @readium/shared react-redux @reduxjs/toolkit i18next i18next-browser-languagedetector i18next-http-backend motion react-aria react-aria-components react-stately react-modal-sheet react-resizable-panels
-```
-
-> [!IMPORTANT]
-> Divina requires `@readium/navigator` `^2.11.1`, `@readium/shared` `^2.6.0`, and `@readium/navigator-html-injectables` `^2.8.4`.
+Thorium Web relies on peer dependencies to work. You must install them manually, see [Usage](../ReadMe.md#usage) for the command.
 
 ## Reader Component
 
@@ -27,7 +20,7 @@ The simplest way to render a Divina publication is the `StatefulReaderWrapper` f
 ```tsx
 import { StatefulReaderWrapper, ThStoreProvider, usePublication } from "@edrlab/thorium-web/reader";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, profile, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -37,15 +30,19 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <StatefulReaderWrapper
-        profile={ profile }
-        publication={ publication }
-        localDataKey={ localDataKey }
-      />
-    </ThStoreProvider>
+    <StatefulReaderWrapper
+      profile={ profile }
+      publication={ publication }
+      localDataKey={ localDataKey }
+    />
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 ### Standalone
@@ -113,7 +110,7 @@ const DivinaWithTheming = ({ publication, localDataKey }) => {
   );
 };
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -123,18 +120,22 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <ThPreferencesProvider>
-        <ThI18nProvider>
-          <DivinaWithTheming
-            publication={ publication }
-            localDataKey={ localDataKey }
-          />
-        </ThI18nProvider>
-      </ThPreferencesProvider>
-    </ThStoreProvider>
+    <ThPreferencesProvider>
+      <ThI18nProvider>
+        <DivinaWithTheming
+          publication={ publication }
+          localDataKey={ localDataKey }
+        />
+      </ThI18nProvider>
+    </ThPreferencesProvider>
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 The `StatefulDivinaReader` accepts the same props as the other visual readers:
@@ -143,6 +144,7 @@ The `StatefulDivinaReader` accepts the same props as the other visual readers:
 - `localDataKey`: `string | null` — unique key for storing local reading data (position, etc.).
 - `plugins`: `ThPlugin[]` (optional) — override the default plugin set.
 - `positionStorage`: `PositionStorage` (optional) — custom interface for persisting the reading position.
+- `settingsStorage`: `SettingsStorage` (optional) — custom interface for persisting the publication’s settings, see [SettingsStorage Interface](../Reader/ReadMe.md#settingsstorage-interface).
 - `containerRefSetter`: `(el: Element | null) => void` (optional) — attach the reader’s root container, e.g. `setContainerRef` from `useTheming`, so that container breakpoints are resolved against it.
 
 > [!CAUTION]

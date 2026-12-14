@@ -30,6 +30,7 @@ export const StatefulAudioTocTrigger = ({ ref }: StatefulActionTriggerProps) => 
   return (
     <StatefulActionIcon
       ref={ ref }
+      aria-label={ t("reader.tableOfContents.title") }
       tooltipLabel={ t("reader.tableOfContents.title") }
       shortcut={ shortcut }
       placement="top"

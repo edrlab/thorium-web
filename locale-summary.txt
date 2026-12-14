@@ -1,287 +1,249 @@
 Locale Completion Status
 Reference language: en
-Generated: 2026-10-07T15:58:16.776Z
+Generated: 2026-12-14T09:24:27.722Z
 
 
 Locale Completion Summary:
 ----------------------------------------
 EN     [■■■■■■■■■■■■■■■■■■■■] 100%
-AR     [■■■■■■■■■■■■■■■■■■■□]  97%
 DA     [■■■■■■■■■■■■■■■■■■■□]  97%
-ES     [■■■■■■■■■■■■■■■■■■■□]  97%
-ET     [■■■■■■■■■■■■■■■■■■■□]  97%
-FI     [■■■■■■■■■■■■■■■■■■■□]  97%
-FR     [■■■■■■■■■■■■■■■■■■■□]  97%
 IT     [■■■■■■■■■■■■■■■■■■■□]  97%
 LT     [■■■■■■■■■■■■■■■■■■■□]  97%
 SV     [■■■■■■■■■■■■■■■■■■■□]  97%
-PL     [■■■■■■■■■■■■■■■■■■□□]  93%
-PT-PT  [■■■■■■■■■■■■■■■■■□□□]  87%
-SL     [■■■■■■■■■■■■■■□□□□□□]  73%
-PT-BR  [■■■■■■■■■■■■□□□□□□□□]  60%
-TA     [■■■■■■■■□□□□□□□□□□□□]  41%
-TR     [■■■■■■■□□□□□□□□□□□□□]  39%
-EL     [■■■■□□□□□□□□□□□□□□□□]  23%
-BG     [■□□□□□□□□□□□□□□□□□□□]   5%
-HE     [□□□□□□□□□□□□□□□□□□□□]   3%
+FI     [■■■■■■■■■■■■■■■■■■■□]  95%
+PT-BR  [■■■■■■■■■■■■■■■■■■■□]  95%
+PL     [■■■■■■■■■■■■■■■■■■□□]  94%
+ES     [■■■■■■■■■■■■■■■■■■□□]  93%
+FR     [■■■■■■■■■■■■■■■■□□□□]  82%
+ET     [■■■■■■■■■■■■■■■■□□□□]  81%
+NL     [■■■■■■■■■■■■■■■□□□□□]  76%
+AR     [■■■■■■■■■■■■■□□□□□□□]  66%
+SL     [■■■■■■■■■■■■□□□□□□□□]  61%
+PT-PT  [■■■■■■■■■■■□□□□□□□□□]  59%
+TA     [■■■■■□□□□□□□□□□□□□□□]  28%
+TR     [■■■■■□□□□□□□□□□□□□□□]  27%
+EL     [■■■□□□□□□□□□□□□□□□□□]  18%
+NB-NO  [■■■□□□□□□□□□□□□□□□□□]  18%
+BG     [□□□□□□□□□□□□□□□□□□□□]   3%
+HE     [□□□□□□□□□□□□□□□□□□□□]   2%
 BN     [□□□□□□□□□□□□□□□□□□□□]   0%
 BRH    [□□□□□□□□□□□□□□□□□□□□]   0%
 FA     [□□□□□□□□□□□□□□□□□□□□]   0%
-NB-NO  [□□□□□□□□□□□□□□□□□□□□]   0%
+IS     [□□□□□□□□□□□□□□□□□□□□]   0%
 UK     [□□□□□□□□□□□□□□□□□□□□]   0%
 
 
 Inferred Usage Summary:
 ----------------------------------------
 EN     [■■■■■■■■■■■■■■■■■■■■] 100%
-AR     [■■■■■■■■■■■■■■■■■■□□]  93%
 DA     [■■■■■■■■■■■■■■■■■■□□]  93%
-ES     [■■■■■■■■■■■■■■■■■■□□]  93%
-ET     [■■■■■■■■■■■■■■■■■■□□]  93%
-FI     [■■■■■■■■■■■■■■■■■■□□]  93%
-FR     [■■■■■■■■■■■■■■■■■■□□]  93%
 IT     [■■■■■■■■■■■■■■■■■■□□]  93%
 LT     [■■■■■■■■■■■■■■■■■■□□]  93%
 SV     [■■■■■■■■■■■■■■■■■■□□]  93%
+FI     [■■■■■■■■■■■■■■■■■■□□]  93%
+PT-BR  [■■■■■■■■■■■■■■■■■■□□]  93%
 PL     [■■■■■■■■■■■■■■■■■■□□]  93%
-PT-PT  [■■■■■■■■■■■■■■■□□□□□]  79%
-PT-BR  [■■■■■■■■■■■■□□□□□□□□]  64%
-TA     [■■■■■■■■■■■□□□□□□□□□]  59%
-SL     [■■■■■■■■■■■□□□□□□□□□]  55%
-EL     [■■■■■■■□□□□□□□□□□□□□]  39%
-TR     [■■■■■□□□□□□□□□□□□□□□]  27%
-BG     [■□□□□□□□□□□□□□□□□□□□]   9%
-HE     [□□□□□□□□□□□□□□□□□□□□]   4%
+ES     [■■■■■■■■■■■■■■■■■□□□]  89%
+ET     [■■■■■■■■■■■■■■■■■□□□]  85%
+FR     [■■■■■■■■■■■■■■■■□□□□]  81%
+AR     [■■■■■■■■■■■■■■□□□□□□]  74%
+PT-PT  [■■■■■■■■■■■■□□□□□□□□]  63%
+NL     [■■■■■■■■■■■□□□□□□□□□]  59%
+SL     [■■■■■■■■■■□□□□□□□□□□]  50%
+TA     [■■■■■■■■□□□□□□□□□□□□]  44%
+EL     [■■■■■■□□□□□□□□□□□□□□]  34%
+NB-NO  [■■■■■■□□□□□□□□□□□□□□]  34%
+TR     [■■■■□□□□□□□□□□□□□□□□]  23%
+BG     [■□□□□□□□□□□□□□□□□□□□]   7%
+HE     [□□□□□□□□□□□□□□□□□□□□]   3%
 BN     [□□□□□□□□□□□□□□□□□□□□]   0%
 BRH    [□□□□□□□□□□□□□□□□□□□□]   0%
 FA     [□□□□□□□□□□□□□□□□□□□□]   0%
-NB-NO  [□□□□□□□□□□□□□□□□□□□□]   0%
+IS     [□□□□□□□□□□□□□□□□□□□□]   0%
 UK     [□□□□□□□□□□□□□□□□□□□□]   0%
 
 Locale Breakdown:
 ----------------------------------------
 
 EN (100% complete, 100% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■■■ 100%  (70/70)
-   TOTAL                 ■■■■■■■■■■ 100%  (260/260)
-   USED                  ■■■■■■■■■■ 100%  (135/135)
-
-AR (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
-
-   ----------------------------------------
-   Missing Keys:
-
-   WEB (9 keys):
-   • home.title
-   • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
-
+   thorium-shared.json   ■■■■■■■■■■ 100%  (300/300)
+   thorium-web.json      ■■■■■■■■■■ 100%  (81/81)
+   TOTAL                 ■■■■■■■■■■ 100%  (381/381)
+   USED                  ■■■■■■■■■■ 100%  (179/179)
 
 DA (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
+   thorium-shared.json   ■■■■■■■■■■ 100%  (300/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  97%  (370/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (9 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
-
-
-ES (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
-
-   ----------------------------------------
-   Missing Keys:
-
-   WEB (9 keys):
-   • home.title
-   • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
-
-
-ET (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
-
-   ----------------------------------------
-   Missing Keys:
-
-   WEB (9 keys):
-   • home.title
-   • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
-
-
-FI (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
-
-   ----------------------------------------
-   Missing Keys:
-
-   WEB (9 keys):
-   • home.title
-   • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
-
-
-FR (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
-
-   ----------------------------------------
-   Missing Keys:
-
-   WEB (9 keys):
-   • home.title
-   • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
 
 IT (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
+   thorium-shared.json   ■■■■■■■■■■ 100%  (300/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  97%  (370/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (9 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
 
 LT (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
+   thorium-shared.json   ■■■■■■■■■■ 100%  (300/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  97%  (370/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (9 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
 
 SV (97% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  97%  (251/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
+   thorium-shared.json   ■■■■■■■■■■ 100%  (300/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  97%  (370/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (9 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
 
-PL (93% complete, 93% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■□  95%  (180/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■■■■■■■■□  93%  (241/260)
-   USED                  ■■■■■■■■■□  93%  (126/135)
+FI (95% complete, 93% of inferred usage)
+   thorium-shared.json   ■■■■■■■■■□  97%  (292/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  95%  (362/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (9 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
 
-PT-PT (87% complete, 79% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■□  93%  (177/190)
-   thorium-web.json      ■■■■■■■□□□  70%  (49/70)
-   TOTAL                 ■■■■■■■■□□  87%  (226/260)
-   USED                  ■■■■■■■□□□  79%  (106/135)
+PT-BR (95% complete, 93% of inferred usage)
+   thorium-shared.json   ■■■■■■■■■□  97%  (292/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  95%  (362/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (12 keys):
+   • home.description
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+
+
+PL (94% complete, 93% of inferred usage)
+   thorium-shared.json   ■■■■■■■■■□  97%  (290/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■■□  94%  (360/381)
+   USED                  ■■■■■■■■■□  93%  (167/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (12 keys):
+   • home.description
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+
+
+ES (93% complete, 89% of inferred usage)
+   thorium-shared.json   ■■■■■■■■■□  97%  (292/300)
+   thorium-web.json      ■■■■■■■□□□  75%  (61/81)
+   TOTAL                 ■■■■■■■■■□  93%  (353/381)
+   USED                  ■■■■■■■■□□  89%  (159/179)
 
    ----------------------------------------
    Missing Keys:
@@ -289,17 +251,6 @@ PT-PT (87% complete, 79% of inferred usage)
    WEB (20 keys):
    • home.title
    • home.description
-   • audio.player.coverAlt
-   • audio.remotePlayback.connected
-   • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
-   • audio.player.controls
-   • audio.player.progress
    • reader.preferences.divinaQuality.auto
    • reader.preferences.divinaQuality.low
    • reader.preferences.divinaQuality.high
@@ -307,29 +258,118 @@ PT-PT (87% complete, 79% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
-   SHARED (9 keys):
-   • reader.playback.preferences.audio.title
-   • reader.playback.preferences.audio.skipBackwardInterval
-   • reader.playback.preferences.audio.skipForwardInterval
-   • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.sleepTimer.descriptive
-   • reader.preferences.ligatures.title
-   • reader.preferences.ligatures.label
-   • reader.preferences.noRuby.title
-   • reader.preferences.noRuby.label
 
-
-SL (73% complete, 55% of inferred usage)
-   thorium-shared.json   ■■■■■■■■■■ 100%  (190/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/72)
-   TOTAL                 ■■■■■■■□□□  73%  (190/262)
-   USED                  ■■■■■□□□□□  55%  (74/135)
+FR (82% complete, 81% of inferred usage)
+   thorium-shared.json   ■■■■■■■■□□  84%  (253/300)
+   thorium-web.json      ■■■■■■■□□□  75%  (61/81)
+   TOTAL                 ■■■■■■■■□□  82%  (314/381)
+   USED                  ■■■■■■■■□□  81%  (145/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (20 keys):
+   • home.title
+   • home.description
+   • reader.preferences.divinaQuality.auto
+   • reader.preferences.divinaQuality.low
+   • reader.preferences.divinaQuality.high
+   • reader.preferences.divinaQuality.max
+   • reader.preferences.divinaQuality.title
+   • reader.preferences.divinaSpreads.label
+   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+
+   SHARED (14 keys):
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+
+
+ET (81% complete, 85% of inferred usage)
+   thorium-shared.json   ■■■■■■■■□□  80%  (240/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■■■■■■■■□□  81%  (310/381)
+   USED                  ■■■■■■■■□□  85%  (152/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (12 keys):
+   • home.description
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+
+   SHARED (15 keys):
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+
+
+NL (76% complete, 59% of inferred usage)
+   thorium-shared.json   ■■■■■■■■■□  97%  (292/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/83)
+   TOTAL                 ■■■■■■■□□□  76%  (292/383)
+   USED                  ■■■■■□□□□□  59%  (106/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -341,16 +381,10 @@ SL (73% complete, 55% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -366,6 +400,7 @@ SL (73% complete, 55% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -378,6 +413,24 @@ SL (73% complete, 55% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -388,33 +441,95 @@ SL (73% complete, 55% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
 
-PT-BR (60% complete, 64% of inferred usage)
-   thorium-shared.json   ■■■■■■□□□□  61%  (116/190)
-   thorium-web.json      ■■■■■□□□□□  57%  (40/70)
-   TOTAL                 ■■■■■■□□□□  60%  (156/260)
-   USED                  ■■■■■■□□□□  64%  (86/135)
+AR (66% complete, 74% of inferred usage)
+   thorium-shared.json   ■■■■■■□□□□  63%  (190/300)
+   thorium-web.json      ■■■■■■■□□□  75%  (61/81)
+   TOTAL                 ■■■■■■□□□□  66%  (251/381)
+   USED                  ■■■■■■■□□□  74%  (133/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (28 keys):
+   WEB (20 keys):
    • home.title
    • home.description
+   • reader.preferences.divinaQuality.auto
+   • reader.preferences.divinaQuality.low
+   • reader.preferences.divinaQuality.high
+   • reader.preferences.divinaQuality.max
+   • reader.preferences.divinaQuality.title
+   • reader.preferences.divinaSpreads.label
+   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+
+   SHARED (26 keys):
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
+
+
+SL (61% complete, 50% of inferred usage)
+   thorium-shared.json   ■■■■■■■□□□  78%  (233/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/83)
+   TOTAL                 ■■■■■■□□□□  61%  (233/383)
+   USED                  ■■■■■□□□□□  50%  (89/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (73 keys):
+   • home.title
+   • home.description
+   • reader.fullscreen.close
+   • reader.fullscreen.trigger
+   • reader.fullscreen.tooltip
+   • reader.jumpToPosition.label
    • reader.jumpToPosition.error.notFound
-   • audio.player.coverAlt
+   • reader.jumpToPosition.go
+   • reader.overflowMenu.active.trigger
+   • reader.overflowMenu.active.tooltip
+   • reader.toc.entries
+   • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -424,6 +539,17 @@ PT-BR (60% complete, 64% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
+   • reader.app.publicationWrapper
+   • reader.app.docker.fullscreen.trigger
+   • reader.app.docker.fullscreen.tooltip
+   • reader.app.docker.popover.trigger
+   • reader.app.docker.popover.tooltip
+   • reader.app.docker.wrapper
+   • reader.app.resize
+   • reader.app.docking.dockingRight
+   • reader.app.docking.dockingLeft
+   • reader.app.docking.dockingClosed
+   • reader.app.docking.dockingEmpty
    • reader.app.errors.notFound
    • reader.app.errors.accessDenied
    • reader.app.errors.network
@@ -431,53 +557,155 @@ PT-BR (60% complete, 64% of inferred usage)
    • reader.app.errors.clientError
    • reader.app.errors.generic
    • reader.app.errors.title
+   • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
+   • reader.settings.spacing.advanced.trigger
+   • reader.settings.spacing.advanced.tooltip
+   • reader.settings.text.advanced.trigger
+   • reader.settings.text.advanced.tooltip
+   • reader.app.back.trigger
+   • reader.app.header.backLink.tooltip
+   • reader.app.header.backLink.trigger
+   • reader.app.footer.label
+   • reader.navigation.scroll.wrapper
+   • reader.app.header.label
+   • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (21 keys):
+   SHARED (17 keys):
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+
+
+PT-PT (59% complete, 63% of inferred usage)
+   thorium-shared.json   ■■■■■□□□□□  59%  (177/300)
+   thorium-web.json      ■■■■■■□□□□  60%  (49/81)
+   TOTAL                 ■■■■■□□□□□  59%  (226/381)
+   USED                  ■■■■■■□□□□  63%  (112/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (32 keys):
+   • home.title
+   • home.description
+   • audio.remotePlayback.connected
+   • audio.remotePlayback.trigger
+   • audio.player.mediaControls
+   • audio.player.controls
+   • audio.player.progress
+   • reader.preferences.divinaQuality.auto
+   • reader.preferences.divinaQuality.low
+   • reader.preferences.divinaQuality.high
+   • reader.preferences.divinaQuality.max
+   • reader.preferences.divinaQuality.title
+   • reader.preferences.divinaSpreads.label
+   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+
+   SHARED (35 keys):
    • reader.playback.preferences.audio.title
-   • reader.playback.preferences.autoPlay.title
-   • reader.playback.preferences.autoPlay.label
    • reader.playback.preferences.audio.skipBackwardInterval
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.playbackRate.value
    • reader.playback.preferences.sleepTimer.descriptive
-   • reader.playback.preferences.audio.volume
-   • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
-   • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
-   • reader.preferences.spread.title
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.ligatures.title
    • reader.preferences.ligatures.label
    • reader.preferences.noRuby.title
    • reader.preferences.noRuby.label
 
 
-TA (41% complete, 59% of inferred usage)
-   thorium-shared.json   ■■■□□□□□□□  35%  (66/190)
-   thorium-web.json      ■■■■■□□□□□  57%  (40/70)
-   TOTAL                 ■■■■□□□□□□  41%  (106/260)
-   USED                  ■■■■■□□□□□  59%  (79/135)
+TA (28% complete, 44% of inferred usage)
+   thorium-shared.json   ■■□□□□□□□□  22%  (66/300)
+   thorium-web.json      ■■■■□□□□□□  49%  (40/81)
+   TOTAL                 ■■□□□□□□□□  28%  (106/381)
+   USED                  ■■■■□□□□□□  44%  (79/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (28 keys):
+   WEB (40 keys):
    • home.title
    • home.description
    • reader.jumpToPosition.error.notFound
-   • audio.player.coverAlt
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -487,6 +715,7 @@ TA (41% complete, 59% of inferred usage)
    • reader.preferences.divinaQuality.title
    • reader.preferences.divinaSpreads.label
    • reader.preferences.divinaStripWidth
+   • reader.app.resize
    • reader.app.errors.notFound
    • reader.app.errors.accessDenied
    • reader.app.errors.network
@@ -494,28 +723,75 @@ TA (41% complete, 59% of inferred usage)
    • reader.app.errors.clientError
    • reader.app.errors.generic
    • reader.app.errors.title
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
-   SHARED (28 keys):
+   SHARED (60 keys):
    • reader.playback.preferences.audio.title
    • reader.playback.preferences.autoPlay.title
    • reader.playback.preferences.autoPlay.label
    • reader.playback.preferences.audio.skipBackwardInterval
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.spacing.presets.title
    • common.actions.reset
    • reader.preferences.fontWeight.normal
@@ -524,18 +800,20 @@ TA (41% complete, 59% of inferred usage)
    • reader.preferences.ligatures.label
    • reader.preferences.noRuby.title
    • reader.preferences.noRuby.label
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
-TR (39% complete, 27% of inferred usage)
-   thorium-shared.json   ■■■■■□□□□□  53%  (101/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/72)
-   TOTAL                 ■■■□□□□□□□  39%  (101/262)
-   USED                  ■■□□□□□□□□  27%  (37/135)
+TR (27% complete, 23% of inferred usage)
+   thorium-shared.json   ■■■□□□□□□□  34%  (102/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/83)
+   TOTAL                 ■■□□□□□□□□  27%  (102/383)
+   USED                  ■■□□□□□□□□  23%  (42/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -547,16 +825,10 @@ TR (39% complete, 27% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -572,6 +844,7 @@ TR (39% complete, 27% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -584,6 +857,24 @@ TR (39% complete, 27% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -594,16 +885,41 @@ TR (39% complete, 27% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (37 keys):
+   SHARED (64 keys):
    • reader.preferences.text
    • reader.preferences.spacing.title
    • reader.tableOfContents.title
    • reader.tableOfContents.emptyState.description
    • reader.preferences.spread.title
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -636,29 +952,33 @@ TR (39% complete, 27% of inferred usage)
    • reader.preferences.textAlign.title
    • reader.preferences.textNormalization.title
    • reader.preferences.textNormalization.label
+   • reader.progression.positionsLeft.compact
 
 
-EL (23% complete, 39% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      ■■■■■■■■□□  87%  (61/70)
-   TOTAL                 ■■□□□□□□□□  23%  (61/260)
-   USED                  ■■■□□□□□□□  39%  (52/135)
+EL (18% complete, 34% of inferred usage)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■□□□□□□□□□  18%  (70/381)
+   USED                  ■■■□□□□□□□  34%  (61/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (9 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -676,23 +996,53 @@ EL (23% complete, 39% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -733,69 +1083,34 @@ EL (23% complete, 39% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
-BG (5% complete, 9% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      ■□□□□□□□□□  19%  (13/70)
-   TOTAL                 □□□□□□□□□□   5%  (13/260)
-   USED                  □□□□□□□□□□   9%  (12/135)
+NB-NO (18% complete, 34% of inferred usage)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
+   TOTAL                 ■□□□□□□□□□  18%  (70/381)
+   USED                  ■■■□□□□□□□  34%  (61/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (49 keys):
-   • home.title
+   WEB (12 keys):
    • home.description
-   • reader.fullscreen.close
-   • reader.fullscreen.trigger
-   • reader.fullscreen.tooltip
-   • reader.jumpToPosition.label
-   • reader.jumpToPosition.error.notFound
-   • reader.jumpToPosition.go
-   • reader.overflowMenu.active.trigger
-   • reader.overflowMenu.active.tooltip
-   • reader.toc.entries
-   • audio.player.coverAlt
-   • reader.app.header.actions
-   • audio.remotePlayback.connected
-   • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
-   • audio.player.controls
-   • audio.player.progress
-   • reader.preferences.divinaQuality.auto
-   • reader.preferences.divinaQuality.low
-   • reader.preferences.divinaQuality.high
-   • reader.preferences.divinaQuality.max
-   • reader.preferences.divinaQuality.title
-   • reader.preferences.divinaSpreads.label
-   • reader.preferences.divinaStripWidth
-   • reader.app.docker.fullscreen.trigger
-   • reader.app.docker.fullscreen.tooltip
-   • reader.app.docker.popover.trigger
-   • reader.app.docker.popover.tooltip
-   • reader.app.docker.wrapper
-   • reader.app.docking.dockingClosed
-   • reader.settings.spacing.advanced.trigger
-   • reader.settings.spacing.advanced.tooltip
-   • reader.settings.text.advanced.trigger
-   • reader.settings.text.advanced.tooltip
-   • reader.app.back.trigger
-   • reader.app.header.backLink.tooltip
-   • reader.app.header.backLink.trigger
-   • reader.app.footer.label
-   • reader.navigation.scroll.wrapper
-   • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
-   • reader.app.header.runningHead
+   • reader.app.resize
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -813,23 +1128,53 @@ BG (5% complete, 9% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -870,18 +1215,20 @@ BG (5% complete, 9% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
-HE (3% complete, 4% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   2%  (4/190)
-   thorium-web.json      □□□□□□□□□□   4%  (3/70)
-   TOTAL                 □□□□□□□□□□   3%  (7/260)
-   USED                  □□□□□□□□□□   4%  (5/135)
+BG (3% complete, 7% of inferred usage)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      ■□□□□□□□□□  16%  (13/81)
+   TOTAL                 □□□□□□□□□□   3%  (13/381)
+   USED                  □□□□□□□□□□   7%  (12/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (59 keys):
+   WEB (61 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -893,16 +1240,10 @@ HE (3% complete, 4% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -917,6 +1258,188 @@ HE (3% complete, 4% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
+   • reader.app.docking.dockingClosed
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
+   • reader.settings.spacing.advanced.trigger
+   • reader.settings.spacing.advanced.tooltip
+   • reader.settings.text.advanced.trigger
+   • reader.settings.text.advanced.tooltip
+   • reader.app.back.trigger
+   • reader.app.header.backLink.tooltip
+   • reader.app.header.backLink.trigger
+   • reader.app.footer.label
+   • reader.navigation.scroll.wrapper
+   • reader.app.header.label
+   • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
+
+   SHARED (106 keys):
+   • reader.actions.goToPosition.descriptive
+   • reader.actions.goToPosition.compact
+   • reader.playback.preferences.audio.title
+   • reader.preferences.title
+   • reader.preferences.text
+   • reader.preferences.spacing.title
+   • reader.tableOfContents.title
+   • reader.tableOfContents.emptyState.description
+   • common.actions.search
+   • common.actions.clear
+   • reader.playback.preferences.autoPlay.title
+   • reader.playback.preferences.autoPlay.label
+   • reader.playback.preferences.audio.skipBackwardInterval
+   • common.actions.decrease
+   • common.actions.increase
+   • reader.playback.preferences.audio.skipForwardInterval
+   • reader.playback.preferences.audio.skipInterval
+   • reader.actions.goToNextResource.descriptive
+   • reader.actions.goToPreviousResource.descriptive
+   • reader.preferences.spread.title
+   • common.actions.close
+   • reader.preferences.columns.auto
+   • reader.preferences.columns.single.compact
+   • reader.preferences.columns.dual.compact
+   • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
+   • reader.preferences.letterSpacing
+   • reader.preferences.lineHeight.small
+   • reader.preferences.lineHeight.medium
+   • reader.preferences.lineHeight.large
+   • reader.preferences.lineHeight.default
+   • reader.preferences.lineHeight.title
+   • reader.preferences.paragraphIndent
+   • reader.preferences.paragraphSpacing
+   • reader.preferences.spacing.presets.title
+   • reader.preferences.wordSpacing
+   • reader.preferences.layout.paginated
+   • reader.preferences.layout.scrolled
+   • reader.preferences.layout.title
+   • common.actions.reset
+   • reader.preferences.publisherStyles.label
+   • reader.preferences.themes.title
+   • reader.preferences.zoom
+   • reader.preferences.fontSize
+   • reader.preferences.fontFamily.publisher
+   • reader.preferences.fontFamily.title
+   • reader.preferences.fontWeight.normal
+   • reader.preferences.fontWeight.bold
+   • reader.preferences.fontWeight.title
+   • reader.preferences.hyphens.title
+   • reader.preferences.hyphens.label
+   • reader.preferences.ligatures.title
+   • reader.preferences.ligatures.label
+   • reader.preferences.noRuby.title
+   • reader.preferences.noRuby.label
+   • reader.preferences.textAlign.default
+   • reader.preferences.textAlign.right
+   • reader.preferences.textAlign.left
+   • reader.preferences.textAlign.justify
+   • reader.preferences.textAlign.title
+   • reader.preferences.textNormalization.title
+   • reader.preferences.textNormalization.label
+   • reader.actions.goForward
+   • reader.actions.goBackward
+   • reader.progression.xOfY.compact
+   • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
+
+
+HE (2% complete, 3% of inferred usage)
+   thorium-shared.json   □□□□□□□□□□   1%  (4/300)
+   thorium-web.json      □□□□□□□□□□   4%  (3/81)
+   TOTAL                 □□□□□□□□□□   2%  (7/381)
+   USED                  □□□□□□□□□□   3%  (5/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (71 keys):
+   • home.title
+   • home.description
+   • reader.fullscreen.close
+   • reader.fullscreen.trigger
+   • reader.fullscreen.tooltip
+   • reader.jumpToPosition.label
+   • reader.jumpToPosition.error.notFound
+   • reader.jumpToPosition.go
+   • reader.overflowMenu.active.trigger
+   • reader.overflowMenu.active.tooltip
+   • reader.toc.entries
+   • reader.app.header.actions
+   • audio.remotePlayback.connected
+   • audio.remotePlayback.trigger
+   • audio.player.mediaControls
+   • audio.player.controls
+   • audio.player.progress
+   • reader.preferences.divinaQuality.auto
+   • reader.preferences.divinaQuality.low
+   • reader.preferences.divinaQuality.high
+   • reader.preferences.divinaQuality.max
+   • reader.preferences.divinaQuality.title
+   • reader.preferences.divinaSpreads.label
+   • reader.preferences.divinaStripWidth
+   • reader.app.docker.fullscreen.trigger
+   • reader.app.docker.fullscreen.tooltip
+   • reader.app.docker.popover.trigger
+   • reader.app.docker.popover.tooltip
+   • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -928,6 +1451,24 @@ HE (3% complete, 4% of inferred usage)
    • reader.app.errors.clientError
    • reader.app.errors.generic
    • reader.app.errors.title
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -938,11 +1479,10 @@ HE (3% complete, 4% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (71 keys):
+   SHARED (103 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -959,21 +1499,51 @@ HE (3% complete, 4% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -1014,18 +1584,20 @@ HE (3% complete, 4% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
 BN (0% complete, 0% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/72)
-   TOTAL                 □□□□□□□□□□   0%  (0/262)
-   USED                  □□□□□□□□□□   0%  (0/135)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/81)
+   TOTAL                 □□□□□□□□□□   0%  (0/381)
+   USED                  □□□□□□□□□□   0%  (0/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -1037,16 +1609,10 @@ BN (0% complete, 0% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -1062,6 +1628,7 @@ BN (0% complete, 0% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -1074,6 +1641,24 @@ BN (0% complete, 0% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -1084,11 +1669,10 @@ BN (0% complete, 0% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -1106,23 +1690,53 @@ BN (0% complete, 0% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -1163,18 +1777,20 @@ BN (0% complete, 0% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
 BRH (0% complete, 0% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/70)
-   TOTAL                 □□□□□□□□□□   0%  (0/260)
-   USED                  □□□□□□□□□□   0%  (0/135)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/81)
+   TOTAL                 □□□□□□□□□□   0%  (0/381)
+   USED                  □□□□□□□□□□   0%  (0/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -1186,16 +1802,10 @@ BRH (0% complete, 0% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -1211,6 +1821,7 @@ BRH (0% complete, 0% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -1223,6 +1834,24 @@ BRH (0% complete, 0% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -1233,11 +1862,10 @@ BRH (0% complete, 0% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -1255,23 +1883,53 @@ BRH (0% complete, 0% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -1312,18 +1970,20 @@ BRH (0% complete, 0% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
 FA (0% complete, 0% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/72)
-   TOTAL                 □□□□□□□□□□   0%  (0/262)
-   USED                  □□□□□□□□□□   0%  (0/135)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/81)
+   TOTAL                 □□□□□□□□□□   0%  (0/381)
+   USED                  □□□□□□□□□□   0%  (0/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -1335,16 +1995,10 @@ FA (0% complete, 0% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -1360,6 +2014,7 @@ FA (0% complete, 0% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -1372,6 +2027,24 @@ FA (0% complete, 0% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -1382,11 +2055,10 @@ FA (0% complete, 0% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -1404,23 +2076,53 @@ FA (0% complete, 0% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -1461,18 +2163,20 @@ FA (0% complete, 0% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
-NB-NO (0% complete, 0% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/72)
-   TOTAL                 □□□□□□□□□□   0%  (0/262)
-   USED                  □□□□□□□□□□   0%  (0/135)
+IS (0% complete, 0% of inferred usage)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/81)
+   TOTAL                 □□□□□□□□□□   0%  (0/381)
+   USED                  □□□□□□□□□□   0%  (0/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -1484,16 +2188,10 @@ NB-NO (0% complete, 0% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -1509,6 +2207,7 @@ NB-NO (0% complete, 0% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -1521,6 +2220,24 @@ NB-NO (0% complete, 0% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -1531,11 +2248,10 @@ NB-NO (0% complete, 0% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -1553,23 +2269,53 @@ NB-NO (0% complete, 0% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -1610,18 +2356,20 @@ NB-NO (0% complete, 0% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
 UK (0% complete, 0% of inferred usage)
-   thorium-shared.json   □□□□□□□□□□   0%  (0/190)
-   thorium-web.json      □□□□□□□□□□   0%  (0/70)
-   TOTAL                 □□□□□□□□□□   0%  (0/260)
-   USED                  □□□□□□□□□□   0%  (0/135)
+   thorium-shared.json   □□□□□□□□□□   0%  (0/300)
+   thorium-web.json      □□□□□□□□□□   0%  (0/81)
+   TOTAL                 □□□□□□□□□□   0%  (0/381)
+   USED                  □□□□□□□□□□   0%  (0/179)
 
    ----------------------------------------
    Missing Keys:
 
-   WEB (61 keys):
+   WEB (73 keys):
    • home.title
    • home.description
    • reader.fullscreen.close
@@ -1633,16 +2381,10 @@ UK (0% complete, 0% of inferred usage)
    • reader.overflowMenu.active.trigger
    • reader.overflowMenu.active.tooltip
    • reader.toc.entries
-   • audio.player.coverAlt
    • reader.app.header.actions
    • audio.remotePlayback.connected
    • audio.remotePlayback.trigger
-   • audio.settings.sleepTimer.minutes
-   • audio.settings.sleepTimer.seconds
-   • audio.settings.sleepTimer.hours
-   • audio.settings.sleepTimer.remaining
-   • audio.settings.sleepTimer.instruction
-   • audio.settings.sleepTimer.start
+   • audio.player.mediaControls
    • audio.player.controls
    • audio.player.progress
    • reader.preferences.divinaQuality.auto
@@ -1658,6 +2400,7 @@ UK (0% complete, 0% of inferred usage)
    • reader.app.docker.popover.trigger
    • reader.app.docker.popover.tooltip
    • reader.app.docker.wrapper
+   • reader.app.resize
    • reader.app.docking.dockingRight
    • reader.app.docking.dockingLeft
    • reader.app.docking.dockingClosed
@@ -1670,6 +2413,24 @@ UK (0% complete, 0% of inferred usage)
    • reader.app.errors.generic
    • reader.app.errors.title
    • reader.app.loading
+   • audio.player.coverAlt
+   • audio.settings.sleepTimer.minutes
+   • audio.settings.sleepTimer.seconds
+   • audio.settings.sleepTimer.hours
+   • audio.settings.sleepTimer.remaining
+   • audio.settings.sleepTimer.instruction
+   • audio.settings.sleepTimer.start
+   • reader.readAloud.settings.highlight.advanced.trigger
+   • reader.readAloud.settings.highlight.advanced.tooltip
+   • reader.readAloud.settings.prosody.advanced.trigger
+   • reader.readAloud.settings.prosody.advanced.tooltip
+   • reader.readAloud.settings.verbosity.advanced.trigger
+   • reader.readAloud.settings.verbosity.advanced.tooltip
+   • reader.readAloud.settings.voice.advanced.trigger
+   • reader.readAloud.settings.voice.advanced.tooltip
+   • reader.readAloud.player.mediaActions
+   • reader.readAloud.player.actions
+   • reader.app.progression.wrapper
    • reader.settings.spacing.advanced.trigger
    • reader.settings.spacing.advanced.tooltip
    • reader.settings.text.advanced.trigger
@@ -1680,11 +2441,10 @@ UK (0% complete, 0% of inferred usage)
    • reader.app.footer.label
    • reader.navigation.scroll.wrapper
    • reader.app.header.label
-   • reader.app.progression.referenceFallback
-   • reader.app.progression.wrapper
    • reader.app.header.runningHead
+   • reader.app.progression.referenceFallback
 
-   SHARED (74 keys):
+   SHARED (106 keys):
    • reader.actions.goToPosition.descriptive
    • reader.actions.goToPosition.compact
    • reader.playback.preferences.audio.title
@@ -1702,23 +2462,53 @@ UK (0% complete, 0% of inferred usage)
    • common.actions.increase
    • reader.playback.preferences.audio.skipForwardInterval
    • reader.playback.preferences.audio.skipInterval
-   • reader.playback.preferences.playbackRate.descriptive
-   • reader.playback.preferences.sleepTimer.presets.endOfResource
-   • reader.playback.preferences.sleepTimer.descriptive
-   • common.actions.cancel
-   • reader.playback.preferences.audio.volume
    • reader.actions.goToNextResource.descriptive
-   • reader.playback.actions.pause
-   • reader.playback.actions.play
    • reader.actions.goToPreviousResource.descriptive
-   • reader.playback.actions.skipBackward.descriptive
-   • reader.playback.actions.skipForward.descriptive
    • reader.preferences.spread.title
    • common.actions.close
    • reader.preferences.columns.auto
    • reader.preferences.columns.single.compact
    • reader.preferences.columns.dual.compact
    • reader.preferences.columns.title
+   • reader.playback.preferences.playbackRate.descriptive
+   • reader.playback.preferences.playbackRate.value
+   • reader.playback.preferences.sleepTimer.presets.endOfResource
+   • reader.playback.preferences.sleepTimer.presets.endOfChapter
+   • reader.playback.preferences.sleepTimer.descriptive
+   • common.actions.cancel
+   • reader.playback.preferences.audio.volume
+   • reader.playback.actions.pause
+   • reader.playback.actions.play
+   • reader.playback.actions.skipBackward.descriptive
+   • reader.actions.goToPreviousSentence.descriptive
+   • reader.playback.actions.skipForward.descriptive
+   • reader.actions.goToNextSentence.descriptive
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.autoPause.title
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.additionalLanguages
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+   • reader.playback.preferences.readAloud.pitch
+   • reader.playback.preferences.readAloud.voice.title
+   • reader.actions.readAloud.compact
+   • reader.actions.stopReadAloud.compact
+   • reader.playback.actions.collapsePlayer.descriptive
+   • reader.playback.actions.expandPlayer.descriptive
+   • reader.actions.goToReadAloudPosition.compact
+   • reader.actions.goToReadAloudPosition.descriptive
+   • reader.playback.preferences.readAloud.title
    • reader.preferences.letterSpacing
    • reader.preferences.lineHeight.small
    • reader.preferences.lineHeight.medium
@@ -1759,6 +2549,8 @@ UK (0% complete, 0% of inferred usage)
    • reader.actions.goBackward
    • reader.progression.xOfY.compact
    • reader.progression.xOfY.descriptive
+   • reader.progression.positionsLeft.compact
+   • reader.progression.positionsLeftInChapter.descriptive
 
 
 
@@ -1766,7 +2558,7 @@ UK (0% complete, 0% of inferred usage)
 DYNAMIC TEMPLATE LITERALS WARNING
 ==================================================
 
-⚠️  Found 7 dynamic template literal(s) that need manual checking:
+⚠️  Found 16 dynamic template literal(s) that need manual checking:
    📄 components/Docking/StatefulDockEnd.tsx:31
       t(`${ translationKey }.trigger`)
    📄 components/Docking/StatefulDockEnd.tsx:32
@@ -1775,8 +2567,26 @@ DYNAMIC TEMPLATE LITERALS WARNING
       t(`${ translationKey }.trigger`)
    📄 components/Docking/StatefulDockStart.tsx:32
       t(`${ translationKey }.tooltip`)
-   📄 components/Docking/StatefulDockingWrapper.tsx:111
+   📄 components/Docking/StatefulDockingWrapper.tsx:114
       t(`reader.${ actionKey }.heading`)
+   📄 components/ReadAloud/Settings/Highlight/StatefulReadAloudHighlightPresets.tsx:45
+      t(`reader.playback.preferences.readAloud.highlight.presets.${ key }`)
+   📄 components/ReadAloud/Settings/Highlight/StatefulReadAloudUtteranceStyle.tsx:39
+      t(`reader.playback.preferences.readAloud.highlight.styles.${ type }`)
+   📄 components/ReadAloud/Settings/Highlight/StatefulReadAloudWordStyle.tsx:46
+      t(`reader.playback.preferences.readAloud.highlight.styles.${ type }`)
+   📄 components/ReadAloud/Settings/Prosody/StatefulReadAloudAutoPause.tsx:36
+      t(`reader.playback.preferences.readAloud.autoPause.${ value }`)
+   📄 components/ReadAloud/Settings/Prosody/StatefulReadAloudProsodyPresets.tsx:42
+      t(`reader.playback.preferences.readAloud.prosody.presets.${ key }`)
+   📄 components/ReadAloud/Settings/Verbosity/StatefulReadAloudInterruption.tsx:31
+      t(`reader.playback.preferences.readAloud.${ settingKey }.${ value }`)
+   📄 components/ReadAloud/Settings/Verbosity/StatefulReadAloudInterruption.tsx:42
+      t(`reader.playback.preferences.readAloud.${ settingKey }.title`)
+   📄 components/ReadAloud/Settings/Verbosity/StatefulReadAloudVerbosity.tsx:37
+      t(`reader.playback.preferences.readAloud.verbosity.${ value }`)
+   📄 components/ReadAloud/Settings/Voice/StatefulReadAloudLanguage.tsx:34
+      t(`reader.playback.preferences.readAloud.language.${ value === "block-level" ? "blockLevel" : value }`)
    📄 components/Settings/Spacing/StatefulSpacingPresets.tsx:171
       t(`reader.preferences.spacing.presets.${ key === ThSpacingPresetKeys.publisher ? "default" : key }`)
    📄 components/Settings/StatefulTheme.tsx:184

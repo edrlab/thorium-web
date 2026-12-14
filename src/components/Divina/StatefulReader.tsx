@@ -50,7 +50,7 @@ import { useDivinaNavigator } from "@/core/Hooks/Divina/useDivinaNavigator";
 import { useFullscreen } from "@/core/Hooks/useFullscreen";
 import { usePrevious } from "@/core/Hooks/usePrevious";
 import { useI18n } from "@/i18n/useI18n";
-import { usePositionStorage } from "@/hooks";
+import { usePositionStorage, useSettingsStorage } from "@/hooks";
 
 import { toggleActionOpen, dockAction } from "@/lib/actionsReducer";
 import { setDivinaScrolled } from "@/lib/divinaSettingsReducer";
@@ -102,22 +102,29 @@ export const StatefulDivinaReader = ({
   localDataKey,
   plugins,
   positionStorage,
+  publicationKey,
+  settingsStorage,
   containerRefSetter
 }: StatefulReaderProps) => {
   const [pluginsRegistered, setPluginsRegistered] = useState(false);
+  const isSettingsHydrated = useSettingsStorage(publicationKey ?? null, "divina", settingsStorage);
 
   useLayoutEffect(() => {
-    if (plugins && plugins.length > 0) {
-      plugins.forEach(plugin => {
-        ThPluginRegistry.register(plugin);
-      });
-    } else {
-      ThPluginRegistry.register(createDefaultPlugin());
-    }
+    const registeredPlugins = plugins && plugins.length > 0 ? plugins : [createDefaultPlugin()];
+    registeredPlugins.forEach(plugin => {
+      ThPluginRegistry.register(plugin);
+    });
     setPluginsRegistered(true);
+
+    // The registry is shared, the next reader must not inherit this one's components
+    return () => {
+      registeredPlugins.forEach(plugin => {
+        ThPluginRegistry.unregister(plugin.id);
+      });
+    };
   }, [plugins]);
 
-  if (!pluginsRegistered) {
+  if (!pluginsRegistered || !isSettingsHydrated) {
     return null;
   }
 
@@ -512,7 +519,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, conta
     const theme = themeObject.fxl ?? "auto";
 
     // Protecting against re-applying on theme change
-    if (theme !== "auto" && previousTheme !== theme) return;
+    if (theme !== "auto" && previousTheme !== null && previousTheme !== theme) return;
 
     const applyCurrentTheme = async () => {
       const themeKey = fxlThemeKeys.includes(theme as any) ? theme : "auto";
