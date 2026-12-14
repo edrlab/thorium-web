@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { EPUB_TEST_MANIFESTS } from "@/config/publications";
 
 import "../reset.css";
@@ -13,7 +11,7 @@ export default function Testing() {
       <ul>
         { Object.keys(EPUB_TEST_MANIFESTS).map((identifier) => (
           <li key={ identifier }>
-            <Link href={ `/read/${ identifier }` }>{ identifier }</Link>
+            <a href={ `/read/${ identifier }` }>{ identifier }</a>
           </li>
         )) }
       </ul>
