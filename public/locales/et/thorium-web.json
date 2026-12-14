@@ -58,7 +58,8 @@
                 "serverError": "Serveri viga, palun proovi hiljem uuesti.",
                 "clientError": "Vigane päring.",
                 "generic": "Avaldatud sisu laadimine ei õnnestu."
-            }
+            },
+            "resize": "Muuda suurust"
         },
         "navigation": {
             "scroll": {
@@ -115,6 +116,38 @@
                 "low": "Madal",
                 "high": "Kõrge",
                 "max": "Maksimaalne"
+            }
+        },
+        "readAloud": {
+            "player": {
+                "actions": "Pleieri toimingud",
+                "mediaActions": "Valjult ettelugemisega seotud toimingud"
+            },
+            "settings": {
+                "voice": {
+                    "advanced": {
+                        "trigger": "Kohenda",
+                        "tooltip": "Kohenda häält, helivaljust ja helikõrgust"
+                    }
+                },
+                "highlight": {
+                    "advanced": {
+                        "trigger": "Kohenda",
+                        "tooltip": "Kohenda esiletõstmise viise ja värve"
+                    }
+                },
+                "prosody": {
+                    "advanced": {
+                        "trigger": "Kohenda",
+                        "tooltip": "Kohenda kiirusi ja pause"
+                    }
+                },
+                "verbosity": {
+                    "advanced": {
+                        "trigger": "Kohenda",
+                        "tooltip": "Kohenda teadaannete sisu ja ajastust"
+                    }
+                }
             }
         }
     },
