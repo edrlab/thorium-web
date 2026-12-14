@@ -14,3 +14,16 @@ export type SupportedLocale = typeof supportedLocales[number];
 export function isSupportedLocale(locale: string): locale is SupportedLocale {
   return supportedLocales.includes(locale as SupportedLocale);
 }
+
+/**
+ * Maps a BCP 47 tag to the closest supported locale:
+ * exact match first (pt-BR), then the base language (en-GB → en).
+ * Returns the tag unchanged when nothing matches, so i18next can still reject it.
+ * @param locale The locale string to map
+ * @returns The matching supported locale, or the original tag
+ */
+export function toSupportedLocale(locale: string): string {
+  if (isSupportedLocale(locale)) return locale;
+  const languageCode = locale.split("-")[0];
+  return isSupportedLocale(languageCode) ? languageCode : locale;
+}
