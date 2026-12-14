@@ -1,9 +1,18 @@
+import { connection } from "next/server";
+import { notFound } from "next/navigation";
+
 import { EPUB_TEST_MANIFESTS } from "@/config/publications";
+
+import { isDemoPagesEnabled } from "../DemoPagesEnabled";
 
 import "../reset.css";
 import "../home.css";
 
-export default function Testing() {
+const Testing = async () => {
+  await connection();
+
+  if (!isDemoPagesEnabled()) notFound();
+
   return (
     <main id="home">
       <h1>Testing</h1>
@@ -17,4 +26,6 @@ export default function Testing() {
       </ul>
     </main>
   );
-}
+};
+
+export default Testing;

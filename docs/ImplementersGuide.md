@@ -133,6 +133,8 @@ Thorium Web follows the [Readium Architecture](https://readium.org/architecture/
 - **Server with publications:** We need a server that can store and serve publications with a Readium Web Publication Manifest and a Positions List. The resources of the publication must be fetchable separately. This can be a simple file server or a more complex system like Google Cloud Storage.
 - **Deployment platform for Next.js app:** We need a platform to deploy the Next.js app to. This can be Cloudflare Pages, Vercel, or another platform that supports Next.js deployments. [See Next.js documentation for more information](https://nextjs.org/docs/app/building-your-application/deploying).
 
+The homepage only shows the name and version of Thorium Web unless `DEMO_PAGES_ENABLE=true` is set, in which case it lists the sample publications.
+
 The application supports two main routes for accessing publications:
 
 - `/read/[identifier]` - For accessing publications by their identifier (the list of publications is defined in `src/config/publications.ts`)

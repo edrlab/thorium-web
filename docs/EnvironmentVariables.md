@@ -4,6 +4,20 @@ The environment variables are used to configure the application. They can be set
 
 Remember that you have to rebuild and restart the app for the changes to take effect since environment variables in Next.js are embedded at build time.
 
+## Demo pages
+
+By default, the homepage only shows the name and version of Thorium Web, and the `/testing` route returns a 404. The demo homepage, with its sample publications, and the `/testing` list of test publications are shown only when this variable is set.
+
+### DEMO_PAGES_ENABLE
+
+Set to true to show the demo pages.
+
+```bash
+DEMO_PAGES_ENABLE=true
+```
+
+It is read at request time, so it doesn’t require a rebuild. `.env.development` sets it for `pnpm dev`.
+
 ## Manifest
 
 By default, the `/read/manifest/[base64url-encoded-manifest]` route is disabled in production for security reasons. Environment variables are therefore provided to enable it, as well as to configure the allowed domains for fetching the publication.
