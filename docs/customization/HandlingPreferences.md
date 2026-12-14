@@ -31,7 +31,7 @@ export default function App() {
 
 `createGlobalPreferences` is server-safe — it can be called in a Next.js `layout.tsx` Server Component without triggering a `"use client"` boundary error.
 
-Unsupported locales are silently discarded and the UI falls back to browser language detection.
+The locale is matched to a supported one: exact tag first (`pt-BR`), then its base language (`en-GB` → `en`), then the first regional variant of that language (`pt` → `pt-BR`). A locale whose language isn't supported is discarded with a console warning, and the UI falls back to browser language detection.
 
 ### Redux persistence
 
