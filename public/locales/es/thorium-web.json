@@ -58,7 +58,8 @@
             },
             "back": {
                 "trigger": "Atrás"
-            }
+            },
+            "resize": "Cambiar el tamaño"
         },
         "navigation": {
             "scroll": {
@@ -103,6 +104,51 @@
                     "trigger": "Más opciones de espaciado de texto"
                 }
             }
+        },
+        "preferences": {
+            "divinaSpreads": {
+                "label": "Mostrar dos páginas una junto a otra"
+            },
+            "divinaStripWidth": "Ancho de la tira",
+            "divinaQuality": {
+                "title": "Calidad de imagen",
+                "auto": "Automático",
+                "low": "Baja",
+                "high": "Alta",
+                "max": "Máx"
+            }
+        },
+        "readAloud": {
+            "player": {
+                "actions": "Acciones del reproductor",
+                "mediaActions": "Acciones de lectura en voz alta"
+            },
+            "settings": {
+                "voice": {
+                    "advanced": {
+                        "trigger": "Personalizar",
+                        "tooltip": "Personalizar la voz, el volumen y el tono"
+                    }
+                },
+                "highlight": {
+                    "advanced": {
+                        "trigger": "Personalizar",
+                        "tooltip": "Personalizar los estilos y colores de resaltado"
+                    }
+                },
+                "prosody": {
+                    "advanced": {
+                        "trigger": "Personalizar",
+                        "tooltip": "Personalizar la velocidad y las pausas"
+                    }
+                },
+                "verbosity": {
+                    "advanced": {
+                        "trigger": "Personalizar",
+                        "tooltip": "Personalizar qué se anuncia y cuándo"
+                    }
+                }
+            }
         }
     },
     "audio": {
@@ -126,5 +172,13 @@
                 "remaining": "Pausando en {{ remaining }}"
             }
         }
+    },
+    "home": {
+        "title": "Te damos la bienvenida a Thorium Web",
+        "description": [
+            "Thorium Web es un lector web de código abierto para libros electrónicos, audiolibros y cómics que cualquiera puede desplegar.",
+            "Esta instancia está pensada para facilitar la lectura en la web de publicaciones de dominio público y de acceso abierto, y en el futuro ofrecerá una API específica para ellas.",
+            "Mientras tanto, ofrecemos una selección de publicaciones de prueba para explorar sus posibilidades."
+        ]
     }
 }
