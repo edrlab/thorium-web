@@ -47,6 +47,13 @@ const books = [
     rendition: "Reflowable EPUB"
   },
   {
+    title: "The Island of Doctor Moreau (Listen)",
+    author: "H. G. Wells",
+    cover: "/images/TheIslandOfDoctorMoreau.jpg",
+    url: "/read/the-island-of-doctor-moreau?listen",
+    rendition: "Audiobook from Media Overlays"
+  },
+  {
     title: "Bella the Dragon",
     author: "Barbara Nick, Elaine Steckler",
     cover: "/images/Bella.jpg",

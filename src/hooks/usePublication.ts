@@ -26,7 +26,7 @@ import {
   setHasMediaOverlayActiveClass,
   resetPublication,
 } from "@/lib/publicationReducer";
-import { getScriptMode } from "@readium/navigator";
+import { getScriptMode, MediaOverlays } from "@readium/navigator";
 import { setReaderProfile, ReaderProfile } from "@/lib/readerReducer";
 import { serializePositions, SerializedLocator } from "@/helpers/serializePositions";
 import { ErrorHandler, ProcessedError } from "@/helpers/errorHandler";
@@ -36,6 +36,7 @@ export interface UsePublicationOptions {
   url: string;
   onError?: (error: ProcessedError) => void;
   fetcher?: Fetcher;
+  listen?: boolean;
 }
 
 export interface UsePublicationReturn {
@@ -97,7 +98,8 @@ const detectProfile = (manifest: Manifest): ReaderProfile => {
 export const usePublication = ({
   url,
   onError,
-  fetcher: customFetcher
+  fetcher: customFetcher,
+  listen = false
 }: UsePublicationOptions): UsePublicationReturn => {
   const dispatch = useAppDispatch();
 
@@ -180,19 +182,28 @@ export const usePublication = ({
         // Fields are only set by the profiles that use them, the others keep the previous publication's
         dispatch(resetPublication());
 
-        // Detect profile from parsed manifest
-        const detectedProfile = detectProfile(manifestObj);
+        let pub = new Publication({
+          manifest: manifestObj,
+          fetcher: manifestFetcher
+        });
+        let detectedProfile = detectProfile(manifestObj);
+        let isMediaOverlaysAudio = false;
+
+        if (listen && hasMediaOverlays(pub)) {
+          const mediaOverlays = await MediaOverlays.load(pub);
+          if (cancelled) return;
+          if (mediaOverlays) {
+            pub = mediaOverlays.audioPublication();
+            detectedProfile = "audio";
+            isMediaOverlaysAudio = true;
+          }
+        }
+
         dispatch(setReaderProfile(detectedProfile));
         if (detectedProfile) {
           // Heal persisted action state that predates this profile
           dispatch(ensureProfileActions({ profile: detectedProfile }));
         }
-
-        // Create publication
-        const pub = new Publication({
-          manifest: manifestObj,
-          fetcher: manifestFetcher
-        });
 
         // Script mode and RTL detection
         dispatch(setScriptMode(getScriptMode(pub.metadata)));
@@ -253,7 +264,10 @@ export const usePublication = ({
         // Rendered together, so the reader never gets a key, profile or metadata
         // from another publication than the one it mounts with
         setSelfLink(selfHref);
-        setLocalDataKey(`${ selfHref }-current-location`);
+        // Audio locators can't be restored as text locators, so listening keeps its own position
+        setLocalDataKey(isMediaOverlaysAudio
+          ? `${ selfHref }-listen-current-location`
+          : `${ selfHref }-current-location`);
         setManifest(manifestData as object);
         setProfile(detectedProfile);
         setIsRTL(rtl);
@@ -274,7 +288,7 @@ export const usePublication = ({
     return () => {
       cancelled = true;
     };
-  }, [url, dispatch]);
+  }, [url, listen, dispatch]);
 
   // Call onError callback when error changes
   useEffect(() => {
