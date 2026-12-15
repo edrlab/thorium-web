@@ -82,6 +82,7 @@ import { createDefaultPlugin } from "../Plugins/helpers/createDefaultPlugin";
 import { getReaderClassNames } from "../Helpers/getReaderClassNames";
 import { resolveContentProtectionConfig } from "@/preferences/models/protection";
 import { NavPeripheralType, PlaybackPeripheralType, fromActionPeripheralType, fromDockingPeripheralType } from "@/helpers/peripherals";
+import { withVisibleElement } from "@/helpers/withVisibleElement";
 
 export const ExperimentalWebPubStatefulReader = ({
   publication,
@@ -159,6 +160,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   const isReadAloudActive = useAppSelector(state => state.readAloudPlayer.isActive);
   const isReadAloudPlaying = useAppSelector(state => state.readAloudPlayer.status === "playing");
   const isReadAloudDetached = useAppSelector(state => state.readAloudPlayer.isDetached);
+  const hasMediaOverlays = useAppSelector(state => state.publication.hasMediaOverlays);
   const breakpoint = useAppSelector(state => state.theming.breakpoint);
   const containerBreakpoint = useAppSelector(state => state.theming.containerBreakpoint);
 
@@ -179,7 +181,8 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     zoom,
     isReadAloudActive,
     isReadAloudPlaying,
-    isReadAloudDetached
+    isReadAloudDetached,
+    hasMediaOverlays
   );
 
   const layoutUI = preferences.theming.layout.ui?.webPub || ThLayoutUI.stacked;
@@ -217,6 +220,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     currentPositions,
     canGoBackward,
     canGoForward,
+    firstVisibleElementLocator,
     timeline: getNavigatorTimeline
   } = webPubNavigator;
 
@@ -275,7 +279,8 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
       updateCurrentTocEntry(item);
     },
     positionChanged: async function (locator: Locator): Promise<void> {
-      setLocalData(locator);
+      const visible = cache.current.hasMediaOverlays ? await firstVisibleElementLocator() : undefined;
+      setLocalData(withVisibleElement(locator, visible));
 
       if (canGoBackward()) {
         dispatch(setPublicationStart(false));
@@ -360,7 +365,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
         }
       }
     },
-  }), [setLocalData, canGoBackward, canGoForward, dispatch, handlePointer, toggleIsImmersive, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
+  }), [setLocalData, firstVisibleElementLocator, cache, canGoBackward, canGoForward, dispatch, handlePointer, toggleIsImmersive, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
 
   // getLocalData() returns a plain JSON.parse()'d object on cold load (not yet a real
   // Locator instance) — the navigator calls Timeline.locate() on this at startup, which

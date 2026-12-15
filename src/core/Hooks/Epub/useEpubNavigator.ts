@@ -122,6 +122,10 @@ export const useEpubNavigator = () => {
     return navigatorInstance?.currentLocator;
   }, []);
 
+  const firstVisibleElementLocator = useCallback(async () => {
+    return navigatorInstance?.firstVisibleElementLocator();
+  }, []);
+
   const currentPositions = useCallback(() => {
     return navigatorInstance?.viewport?.positions;
   }, []);
@@ -173,6 +177,7 @@ export const useEpubNavigator = () => {
     go, 
     navLayout, 
     currentLocator,
+    firstVisibleElementLocator,
     currentPositions,
     canGoBackward,
     canGoForward,

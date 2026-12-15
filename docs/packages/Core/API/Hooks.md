@@ -111,6 +111,7 @@ function useEpubNavigator(): {
   go: (locator: Locator, animated: boolean, callback: (ok: boolean) => void) => void;
   navLayout: () => EPUBLayout | undefined;
   currentLocator: () => Locator | undefined;
+  firstVisibleElementLocator: () => Promise<Locator | undefined>; // The first block element on screen, with its CSS selector and text, in reflowable resources
   previousLocator: () => Locator | null;
   nextLocator: () => Locator | null;
   currentPositions: () => number[] | undefined;
@@ -195,6 +196,7 @@ function useWebPubNavigator(): {
   goLink: (link: Link, animated: boolean, callback: (ok: boolean) => void) => void;
   go: (locator: Locator, animated: boolean, callback: (ok: boolean) => void) => void;
   currentLocator: () => Locator | undefined;
+  firstVisibleElementLocator: () => Promise<Locator | undefined>; // The first block element on screen, with its CSS selector and text, in reflowable resources
   previousLocator: () => Locator | null;
   nextLocator: () => Locator | null;
   currentPositions: () => number[] | undefined;

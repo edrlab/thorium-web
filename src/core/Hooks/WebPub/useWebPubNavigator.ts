@@ -114,6 +114,10 @@ export const useWebPubNavigator = () => {
     return navigatorInstance?.currentLocator;
   }, []);
 
+  const firstVisibleElementLocator = useCallback(async () => {
+    return navigatorInstance?.firstVisibleElementLocator();
+  }, []);
+
   const currentPositions = useCallback(() => {
     return navigatorInstance?.viewport?.positions;
   }, []);
@@ -162,6 +166,7 @@ export const useWebPubNavigator = () => {
     goLink, 
     go, 
     currentLocator,
+    firstVisibleElementLocator,
     currentPositions,
     canGoBackward,
     canGoForward,

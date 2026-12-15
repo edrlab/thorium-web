@@ -20,6 +20,7 @@ export interface EPubStatelessCache {
   isNavigationLocked: boolean;
   isReadAloudPlaying: boolean;
   isReadAloudDetached: boolean;
+  hasMediaOverlays: boolean;
 }
 
 export const useEpubStatelessCache = (
@@ -51,7 +52,8 @@ export const useEpubStatelessCache = (
   isReadAloudActive: boolean,
   isNavigationLocked: boolean,
   isReadAloudPlaying: boolean,
-  isReadAloudDetached: boolean
+  isReadAloudDetached: boolean,
+  hasMediaOverlays: boolean
 ) => {
   const settingsCache = useEpubSettingsCache(
     textAlign,
@@ -86,7 +88,8 @@ export const useEpubStatelessCache = (
     isReadAloudActive,
     isNavigationLocked,
     isReadAloudPlaying,
-    isReadAloudDetached
+    isReadAloudDetached,
+    hasMediaOverlays
   });
 
   // Update cache synchronously on every render to ensure fresh values
@@ -102,6 +105,7 @@ export const useEpubStatelessCache = (
   cache.current.isNavigationLocked = isNavigationLocked;
   cache.current.isReadAloudPlaying = isReadAloudPlaying;
   cache.current.isReadAloudDetached = isReadAloudDetached;
+  cache.current.hasMediaOverlays = hasMediaOverlays;
 
   return cache;
 };
