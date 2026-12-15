@@ -1,6 +1,6 @@
 Locale Completion Status
 Reference language: en
-Generated: 2026-12-14T09:24:27.722Z
+Generated: 2026-12-15T08:44:13.783Z
 
 
 Locale Completion Summary:
@@ -14,8 +14,8 @@ FI     [■■■■■■■■■■■■■■■■■■■□]  95%
 PT-BR  [■■■■■■■■■■■■■■■■■■■□]  95%
 PL     [■■■■■■■■■■■■■■■■■■□□]  94%
 ES     [■■■■■■■■■■■■■■■■■■□□]  93%
+ET     [■■■■■■■■■■■■■■■■□□□□]  84%
 FR     [■■■■■■■■■■■■■■■■□□□□]  82%
-ET     [■■■■■■■■■■■■■■■■□□□□]  81%
 NL     [■■■■■■■■■■■■■■■□□□□□]  76%
 AR     [■■■■■■■■■■■■■□□□□□□□]  66%
 SL     [■■■■■■■■■■■■□□□□□□□□]  61%
@@ -43,8 +43,8 @@ SV     [■■■■■■■■■■■■■■■■■■□□]  93%
 FI     [■■■■■■■■■■■■■■■■■■□□]  93%
 PT-BR  [■■■■■■■■■■■■■■■■■■□□]  93%
 PL     [■■■■■■■■■■■■■■■■■■□□]  93%
+ET     [■■■■■■■■■■■■■■■■■■□□]  91%
 ES     [■■■■■■■■■■■■■■■■■□□□]  89%
-ET     [■■■■■■■■■■■■■■■■■□□□]  85%
 FR     [■■■■■■■■■■■■■■■■□□□□]  81%
 AR     [■■■■■■■■■■■■■■□□□□□□]  74%
 PT-PT  [■■■■■■■■■■■■□□□□□□□□]  63%
@@ -271,6 +271,36 @@ ES (93% complete, 89% of inferred usage)
    • reader.readAloud.player.actions
 
 
+ET (84% complete, 91% of inferred usage)
+   thorium-shared.json   ■■■■■■■■□□  80%  (240/300)
+   thorium-web.json      ■■■■■■■■■■ 100%  (81/81)
+   TOTAL                 ■■■■■■■■□□  84%  (321/381)
+   USED                  ■■■■■■■■■□  91%  (163/179)
+
+   ----------------------------------------
+   Missing Keys:
+
+   WEB (1 keys):
+   • home.description
+
+   SHARED (15 keys):
+   • reader.playback.preferences.readAloud.highlight.title
+   • reader.playback.preferences.readAloud.highlight.presets.title
+   • reader.playback.preferences.readAloud.keepCentered.title
+   • reader.playback.preferences.readAloud.keepCentered.label
+   • reader.playback.preferences.readAloud.highlight.styles.none
+   • reader.playback.preferences.readAloud.highlight.sentenceStyle
+   • reader.playback.preferences.readAloud.highlight.wordStyle
+   • reader.playback.preferences.readAloud.pauseDuration
+   • reader.playback.preferences.readAloud.prosody.title
+   • reader.playback.preferences.readAloud.prosody.presets.title
+   • reader.playback.preferences.readAloud.verbosity.title
+   • reader.playback.preferences.readAloud.language.title
+   • reader.playback.preferences.readAloud.languageOverride.declared
+   • reader.playback.preferences.readAloud.languageOverride.undeclared
+   • reader.playback.preferences.readAloud.languageOverride.title
+
+
 FR (82% complete, 81% of inferred usage)
    thorium-shared.json   ■■■■■■■■□□  84%  (253/300)
    thorium-web.json      ■■■■■■■□□□  75%  (61/81)
@@ -317,47 +347,6 @@ FR (82% complete, 81% of inferred usage)
    • reader.playback.preferences.readAloud.language.title
    • reader.playback.preferences.readAloud.languageOverride.declared
    • reader.playback.preferences.readAloud.languageOverride.undeclared
-
-
-ET (81% complete, 85% of inferred usage)
-   thorium-shared.json   ■■■■■■■■□□  80%  (240/300)
-   thorium-web.json      ■■■■■■■■□□  86%  (70/81)
-   TOTAL                 ■■■■■■■■□□  81%  (310/381)
-   USED                  ■■■■■■■■□□  85%  (152/179)
-
-   ----------------------------------------
-   Missing Keys:
-
-   WEB (12 keys):
-   • home.description
-   • reader.app.resize
-   • reader.readAloud.settings.highlight.advanced.trigger
-   • reader.readAloud.settings.highlight.advanced.tooltip
-   • reader.readAloud.settings.prosody.advanced.trigger
-   • reader.readAloud.settings.prosody.advanced.tooltip
-   • reader.readAloud.settings.verbosity.advanced.trigger
-   • reader.readAloud.settings.verbosity.advanced.tooltip
-   • reader.readAloud.settings.voice.advanced.trigger
-   • reader.readAloud.settings.voice.advanced.tooltip
-   • reader.readAloud.player.mediaActions
-   • reader.readAloud.player.actions
-
-   SHARED (15 keys):
-   • reader.playback.preferences.readAloud.highlight.title
-   • reader.playback.preferences.readAloud.highlight.presets.title
-   • reader.playback.preferences.readAloud.keepCentered.title
-   • reader.playback.preferences.readAloud.keepCentered.label
-   • reader.playback.preferences.readAloud.highlight.styles.none
-   • reader.playback.preferences.readAloud.highlight.sentenceStyle
-   • reader.playback.preferences.readAloud.highlight.wordStyle
-   • reader.playback.preferences.readAloud.pauseDuration
-   • reader.playback.preferences.readAloud.prosody.title
-   • reader.playback.preferences.readAloud.prosody.presets.title
-   • reader.playback.preferences.readAloud.verbosity.title
-   • reader.playback.preferences.readAloud.language.title
-   • reader.playback.preferences.readAloud.languageOverride.declared
-   • reader.playback.preferences.readAloud.languageOverride.undeclared
-   • reader.playback.preferences.readAloud.languageOverride.title
 
 
 NL (76% complete, 59% of inferred usage)
