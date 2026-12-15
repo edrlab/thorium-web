@@ -20,7 +20,7 @@ The simplest way to render a Divina publication is the `StatefulReaderWrapper` f
 ```tsx
 import { StatefulReaderWrapper, ThStoreProvider, usePublication } from "@edrlab/thorium-web/reader";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, profile, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -30,15 +30,19 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <StatefulReaderWrapper
-        profile={ profile }
-        publication={ publication }
-        localDataKey={ localDataKey }
-      />
-    </ThStoreProvider>
+    <StatefulReaderWrapper
+      profile={ profile }
+      publication={ publication }
+      localDataKey={ localDataKey }
+    />
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 ### Standalone
@@ -106,7 +110,7 @@ const DivinaWithTheming = ({ publication, localDataKey }) => {
   );
 };
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -116,18 +120,22 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <ThPreferencesProvider>
-        <ThI18nProvider>
-          <DivinaWithTheming
-            publication={ publication }
-            localDataKey={ localDataKey }
-          />
-        </ThI18nProvider>
-      </ThPreferencesProvider>
-    </ThStoreProvider>
+    <ThPreferencesProvider>
+      <ThI18nProvider>
+        <DivinaWithTheming
+          publication={ publication }
+          localDataKey={ localDataKey }
+        />
+      </ThI18nProvider>
+    </ThPreferencesProvider>
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 The `StatefulDivinaReader` accepts the same props as the other visual readers:

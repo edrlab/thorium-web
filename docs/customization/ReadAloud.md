@@ -12,14 +12,14 @@ It is configured in three places:
 
 ## What Is Read
 
-By default, read aloud reads each resource from the publication’s [Guided Navigation](https://github.com/readium/guided-navigation) document when it has one, and from the resource’s markup otherwise.
+By default, read aloud reads each resource from its markup, ignoring the publication’s [Guided Navigation](https://github.com/readium/guided-navigation) document.
 
-Set `readAloud.generateFromMarkup` to `true` to always read from the markup, ignoring the Guided Navigation document.
+Set `readAloud.generateFromMarkup` to `false` to read from the Guided Navigation document when the publication has one and its text can be found in the resource, and from the markup otherwise.
 
 ```typescript
 readAloud: {
   ...defaultReadAloudPreferences,
-  generateFromMarkup: true
+  generateFromMarkup: false
 }
 ```
 
@@ -254,6 +254,8 @@ The rate action is disabled when the current voice can’t change its rate. The 
 
 Each key accepts the tokens of reader actions or of audio primary actions, so a key can use either `popover` or `compactPopover` (see [`fallbackSheet`](./Docking.md#fallbacksheet)). By default, volume and rate use `compactPopover`, while the settings use `popover`, as its header holds the back button of the voice, highlight, prosody and verbosity subpanels.
 
+An action opened from the expanded player can’t use `bottomSheet` at a breakpoint where the player itself is a popover, modal or fullscreen sheet: these make everything outside them inert, including the bottom sheet. Use `bottomSheet` only where the player is docked or a bottom sheet too.
+
 ## Settings
 
 `readAloud.settings` configures the settings. Use enum `ThReadAloudKeys` to reference them.
@@ -293,7 +295,7 @@ The `keys` object configures some of the settings.
 
 The range is limited to what the TS-Toolkit supports. `pauseDuration` is in milliseconds.
 
-`sleepTimer` configures the sleep timer action, like the [audio sleep timer](./audio/Settings.md#sleep-timer), with durations only.
+`sleepTimer` configures the sleep timer action, like the [audio sleep timer](./audio/Settings.md#sleep-timer), with durations only: `"endOfResource"` and `"endOfFragment"` presets are ignored.
 
 For instance:
 
@@ -544,7 +546,7 @@ The presets are only applied when `prosodyGroup` is in `order` and `prosodyPrese
 
 `readAloud.settings.verbosity` configures the verbosity group, like the voice group. Use enum `ThReadAloudVerbosityKeys` to reference its components:
 
-- `verbosity`: how much is announced besides the text, such as images, figures or tables. Its values are the TS-Toolkit’s verbosity presets, and aren’t configurable. It is kept separately for reflowable and fixed-layout publications, like the reading theme. It defaults to `none`, and the TS-Toolkit’s `custom` isn’t offered;
+- `verbosity`: what is read, e.g. whether asides, figures, images or tables are, and how content is announced from its role, such as figures, chapters or headings. Its values are the TS-Toolkit’s verbosity presets, and aren’t configurable. It is kept separately for reflowable and fixed-layout publications, like the reading theme. It defaults to `none`, and the TS-Toolkit’s `custom` isn’t offered;
 - `notes`: whether notes are read never, where they are referenced, or after the sentence referencing them, after by default;
 - `pageBreaks`: whether page breaks are read never, where they appear, or after the sentence they appear in, never by default;
 - `abbreviations`: whether abbreviations are read as written, replaced with their expansion, or followed by it, followed by default;

@@ -73,7 +73,7 @@ Features:
 A React hook that manages docking state and behavior for a component. This hook handles the complex logic of determining whether and how a component can be docked based on preferences, breakpoints, and current state.
 
 ```typescript
-const useDocking = <T extends string>(key: T, { canReserve = true }: { canReserve?: boolean } = {}) => {
+const useDocking = <T extends string>(key: T, { canDock = true }: { canDock?: boolean } = {}) => {
   return {
     getDocker: () => ThDockingKeys[],  // Returns available docking positions
     sheetType: ThSheetTypes            // Current sheet display type
@@ -83,7 +83,7 @@ const useDocking = <T extends string>(key: T, { canReserve = true }: { canReserv
 
 **Parameters:**
 - `key`: A unique identifier for the dockable component
-- `canReserve`: whether a [reserved](../../../customization/Docking.md#reserved-actions) action holds its dock slot right now. The read-aloud player only reserves its slot while read-aloud is active
+- `canDock`: whether the action can hold a dock slot right now. While `false`, it gives up its slot, so the slot’s resize handle can’t open an empty panel, and isn’t [reserved](../../../customization/Docking.md#reserved-actions). It takes the slot back once `true` again. The read-aloud player can only dock while read aloud is active and the player is expanded
 
 **Returns:**
 - `getDocker`: Function that returns an array of available docking positions based on:

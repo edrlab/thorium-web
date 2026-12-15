@@ -104,7 +104,7 @@ Additional layout configuration options:
 Configure progress bar appearance using the `progressBar` property:
 
 ```typescript
-import { ThAudioProgressBarVariant } from "@edrlab/thorium-web/audio";
+import { ThAudioProgressBarVariant } from "@edrlab/thorium-web/core/preferences";
 
 theming: {
   layout: {
@@ -162,7 +162,7 @@ When using `timeline` or `toc` affordances, the player supports fragment-based n
 Example configuration with fragment-based sleep timer:
 
 ```typescript
-import { createAudioPreferences, ThSettingsTimerVariant } from "@edrlab/thorium-web/audio";
+import { createAudioPreferences, ThSettingsTimerVariant } from "@edrlab/thorium-web/core/preferences";
 
 const preferences = createAudioPreferences({
   affordances: {

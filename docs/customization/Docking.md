@@ -67,7 +67,7 @@ Each action with a sheet/container can have an optional `docked` configuration w
 For instance, if you want the Table of Contents to be dockable in both panels, with a drag handle, and make it resizable, you would configure:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   docked: {
     dockable: ThDockingTypes.both,
@@ -92,7 +92,7 @@ You can set the action’s container as docked using `ThSheetTypes.dockedStart` 
 For instance, if you want to have the Table of Contents docked by default on larger screens but as a popover otherwise:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   sheet: {
     defaultSheet: ThSheetTypes.popover,
@@ -106,7 +106,7 @@ For instance, if you want to have the Table of Contents docked by default on lar
 Or, if you want it docked by default at every breakpoint where a dock slot is available:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   sheet: {
     defaultSheet: ThSheetTypes.dockedStart,
@@ -144,7 +144,7 @@ With that satisfied, setting `docked.reserved` to `true` reserves the action’s
 - it still falls back to breakpoints, then `fallbackSheet` (or modal if undefined) when the user opens it and no dock slot is available at all.
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   docked: {
     dockable: ThDockingTypes.both,
@@ -171,7 +171,7 @@ Once the user opens or closes the action themselves, that choice is what persist
 If you want a GitBook-style Table of Contents that's open the first time it's docked:
 
 ```
-[ThActionKeys.toc]: {
+[ThActionsKeys.toc]: {
   ...
   docked: {
     dockable: ThDockingTypes.both,

@@ -16,7 +16,7 @@ export const PUBLICATION_MANIFESTS = {
   "Accessibility-Tests-Extended-Descriptions-v1.1.1": "https://publication-server.readium.org/webpub/aHR0cHM6Ly9naXRodWIuY29tL2RhaXN5L2VwdWItYWNjZXNzaWJpbGl0eS10ZXN0cy9yZWxlYXNlcy9kb3dubG9hZC9tYXRoLWV4dGRlc2MtMS4xLjEvQWNjZXNzaWJpbGl0eS1UZXN0cy1FeHRlbmRlZC1EZXNjcmlwdGlvbnMtdjEuMS4xLmVwdWI/manifest.json",
   // Accessible comics experiments
   "level0": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9sZXZlbDAtdGV4dC1hbmQtYXVkaW8uZXB1Yg/manifest.json",
-  "level1": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9sZXZlbDEuZXB1Yg/manifest.json",
+  "level1": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9sZXZlbDEtcGFuZWxzLWFuZC1idWJibGVzLmVwdWI/manifest.json",
   "pepper-carrot-01": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDEtbGV2ZWwxLmVwdWI/manifest.json",
   "pepper-carrot-02": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDItbGV2ZWwxLmVwdWI/manifest.json",
   "pepper-carrot-03": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDMtbGV2ZWwxLmVwdWI/manifest.json",

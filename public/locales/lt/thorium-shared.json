@@ -23,6 +23,16 @@
             "showAll": "Rodyti visus",
             "sortBy": "Rikiuoti pagal",
             "toggle": "Perjungti"
+        },
+        "colors": {
+            "blue": "Mėlyna",
+            "gray": "Pilka",
+            "green": "Žalia",
+            "orange": "Oranžinė",
+            "pink": "Rožinė",
+            "purple": "Purpurinė",
+            "red": "Raudona",
+            "yellow": "Geltona"
         }
     },
     "reader": {
@@ -48,6 +58,10 @@
                 "compact": "Kitas",
                 "descriptive": "Kitas sakinys"
             },
+            "goToNextTrack": {
+                "compact": "Kitas",
+                "descriptive": "Kitas takelis"
+            },
             "goToPosition": {
                 "compact": "Peršokti į…",
                 "descriptive": "Peršokti į poziciją"
@@ -68,8 +82,22 @@
                 "compact": "Ankstesnis",
                 "descriptive": "Ankstesnis sakinys"
             },
+            "goToPreviousTrack": {
+                "compact": "Ankstesnis",
+                "descriptive": "Ankstesnis takelis"
+            },
+            "goToReadAloudPosition": {
+                "compact": "Grįžti prie dabartinio sakinio",
+                "descriptive": "Grįžti prie skaitomo sakinio"
+            },
             "readAloud": {
                 "compact": "Skaityti garsiai"
+            },
+            "rotateImage": {
+                "compact": "Pasukti"
+            },
+            "stopReadAloud": {
+                "compact": "Sustabdyti skaitymą garsiai"
             }
         },
         "annotations": {
@@ -92,6 +120,9 @@
                     "description": "Šiame sąraše bus rodomi nauji skirtukai, pridėti skaitant.",
                     "title": "Skirtukų nėra"
                 },
+                "events": {
+                    "added": "Skirtukas pridėtas"
+                },
                 "title": "Skirtukai"
             },
             "note": {
@@ -111,23 +142,40 @@
         },
         "playback": {
             "actions": {
+                "collapsePlayer": {
+                    "descriptive": "Suskleisti grotuvą"
+                },
+                "expandPlayer": {
+                    "descriptive": "Išskleisti grotuvą"
+                },
+                "next": "Kitas",
                 "pause": "Pristabdyti",
                 "play": "Atkurti",
+                "previous": "Ankstesnis",
                 "skipBackward": {
                     "compact": "Atgal",
                     "descriptive": "Atsukti atgal"
                 },
+                "skipBackwardBy": {
+                    "descriptive": "Peršokti atgal {{ duration }}"
+                },
                 "skipForward": {
                     "compact": "Pirmyn",
                     "descriptive": "Prasukti pirmyn"
+                },
+                "skipForwardBy": {
+                    "descriptive": "Peršokti į priekį {{ duration }}"
                 }
+            },
+            "errors": {
+                "ttsLanguageNotSupported": "Ši kalba nepalaikoma balso sintezės balso."
             },
             "preferences": {
                 "audio": {
                     "skipBackwardInterval": "Atsukimo atgal intervalas",
                     "skipForwardInterval": "Prasukimo į priekį intervalas",
                     "skipInterval": "Prasukimo intervalas",
-                    "title": "Garso nuostatos",
+                    "title": "Grotuvo parinktys",
                     "volume": "Garsis"
                 },
                 "autoPlay": {
@@ -136,17 +184,133 @@
                 },
                 "playbackRate": {
                     "compact": "Sparta",
-                    "descriptive": "Atkūrimo sparta"
+                    "descriptive": "Atkūrimo sparta",
+                    "value": "{{ rate }}×"
+                },
+                "readAloud": {
+                    "abbreviations": {
+                        "after": "Su jų išplėtimu",
+                        "inline": "Išplėstos",
+                        "never": "Taip, kaip parašyta",
+                        "title": "Santrumpos"
+                    },
+                    "additionalLanguages": "Papildomos kalbos",
+                    "autoPause": {
+                        "block": "Po kiekvienos pastraipos",
+                        "none": "Išjungta",
+                        "page": "Po kiekvieno puslapio",
+                        "spread": "Po kiekvieno atvarto",
+                        "title": "Automatiškai pristabdyti",
+                        "utterance": "Po kiekvieno sakinio"
+                    },
+                    "bibliography": {
+                        "after": "Po sakinio",
+                        "inline": "Nuorodos vietoje",
+                        "never": "Niekada",
+                        "title": "Bibliografinės nuorodos"
+                    },
+                    "glossary": {
+                        "after": "Po sakinio",
+                        "inline": "Nuorodos vietoje",
+                        "never": "Niekada",
+                        "title": "Žodynėlio apibrėžimai"
+                    },
+                    "highlight": {
+                        "presets": {
+                            "authored": "Autorinis",
+                            "custom": "Tinkintas",
+                            "mask": "Fokusas",
+                            "none": "Joks",
+                            "sentence": "Sakinys",
+                            "sentenceAndWord": "Sakinys ir žodis",
+                            "title": "Paryškinimo nuostatos",
+                            "word": "Žodis"
+                        },
+                        "sentenceStyle": "Sakinio paryškinimas",
+                        "styles": {
+                            "highlight": "Paryškinimas",
+                            "highlightUnderline": "Paryškinimas ir pabraukimas",
+                            "mask": "Pritemdyti visa kita",
+                            "none": "Jokio",
+                            "outline": "Kontūras",
+                            "textColor": "Teksto spalva",
+                            "underline": "Pabraukimas"
+                        },
+                        "title": "Paryškinimas",
+                        "wordStyle": "Žodžio paryškinimas"
+                    },
+                    "keepCentered": {
+                        "label": "Slenkant išlaikyti skaitomą sakinį ekrano viduryje",
+                        "title": "Išlaikyti centre"
+                    },
+                    "language": {
+                        "always": "Visada, įskaitant frazėms teksto viduje",
+                        "blockLevel": "Ištraukoms kita kalba",
+                        "none": "Niekada",
+                        "title": "Pakeisti balsą kitoms kalboms"
+                    },
+                    "languageOverride": {
+                        "declared": "Kaip deklaruota ({{ language }})",
+                        "title": "Leidinio kalba",
+                        "undeclared": "Nedeklaruota"
+                    },
+                    "notes": {
+                        "after": "Po sakinio",
+                        "inline": "Pastabos vietoje",
+                        "never": "Niekada",
+                        "title": "Pastabos"
+                    },
+                    "pageBreaks": {
+                        "after": "Po sakinio",
+                        "inline": "Kur jie pasirodo",
+                        "never": "Niekada",
+                        "title": "Puslapių lūžiai"
+                    },
+                    "pauseDuration": "Pauzė tarp sakinių",
+                    "pitch": "Garso aukštis",
+                    "prosody": {
+                        "presets": {
+                            "autoPause": "Automatinis pristabdymas",
+                            "custom": "Tinkintas",
+                            "default": "Numatytasis",
+                            "fast": "Greitas",
+                            "slow": "Lėtas",
+                            "title": "Išankstiniai ritmo nustatymai"
+                        },
+                        "title": "Ritmas"
+                    },
+                    "title": "Skaitymo garsiai nuostatos",
+                    "verbosity": {
+                        "few": "Nedaug",
+                        "most": "Daug",
+                        "none": "Jokių",
+                        "some": "Šiek tiek",
+                        "title": "Skelbimai"
+                    },
+                    "voice": {
+                        "prerecorded": "Iš anksto įrašytas balsas",
+                        "system": "Sistemos numatytasis",
+                        "title": "Balsas"
+                    }
                 },
                 "sleepTimer": {
                     "compact": "Laikmatis",
+                    "custom": {
+                        "duration": "Trukmė",
+                        "endTime": "Pabaigos laikas",
+                        "until": "Iki {{ time }}"
+                    },
                     "descriptive": "Miego laikmatis",
+                    "off": "Išjungta",
                     "presets": {
+                        "custom": "Tinkintas",
                         "endOfChapter": "Skyriaus pabaiga",
+                        "endOfNextChapter": "Kito skyriaus pabaiga",
                         "endOfResource": "Ištekliaus pabaiga"
                     }
                 }
-            }
+            },
+            "trackN": "Takelis {{ index }}"
         },
         "preferences": {
             "brightness": "Ryškumas",
@@ -190,6 +354,8 @@
                 },
                 "publisher": "Leidėjo šriftas",
                 "sans": "Be užraitų",
+                "serif": "Su užraitais",
+                "specialized": "Specializuotas",
                 "title": "Šriftų šeima"
             },
             "fontSize": "Šrifto dydis",
@@ -298,6 +464,9 @@
             "zoom": "Mastelis"
         },
         "progression": {
+            "page": {
+                "descriptive": "Puslapis {{ index }}"
+            },
             "pagesLeft": {
                 "descriptive_few": "Liko {{ count }} puslapiai",
                 "descriptive_one": "Liko {{ count }} puslapis",
@@ -314,6 +483,9 @@
                 "descriptive_other": "Leidinyje liko {{ count }} puslapių"
             },
             "percentage": "{{ percentage }}%",
+            "position": {
+                "descriptive": "Pozicija {{ index }}"
+            },
             "positionsLeft": {
                 "compact_few": "Liko {{ count }}",
                 "compact_one": "Liko {{ count }}",
@@ -339,6 +511,10 @@
                 "descriptive_other": "Leidinyje liko {{ count }} pozicijų"
             },
             "range": "{{ start }}–{{ end }}",
+            "timeLeftInPublication": {
+                "compact": "Liko {{ duration }}",
+                "descriptive": "Leidinyje liko {{ duration }}"
+            },
             "xOfY": {
                 "compact": "{{ x }} iš {{ y }}",
                 "descriptive": "{{ x }} iš {{ y }} ({{ z }})"

@@ -23,6 +23,7 @@ You can use it like this:
 ```jsx
 import { 
   usePublication, 
+  usePreferences, 
   StatefulReader, 
   ThStoreProvider, 
   ThPreferencesProvider, 
@@ -74,10 +75,10 @@ const ReaderWithTheming = ({ publication, localDataKey }) => {
     onReducedTransparencyChange: (reducedTransparency) => dispatch(setReducedTransparency(reducedTransparency))
   });
 
-  return <StatefulReader ref={ setContainerRef } publication={ publication } localDataKey={ localDataKey } />;
+  return <StatefulReader containerRefSetter={ setContainerRef } publication={ publication } localDataKey={ localDataKey } />;
 };
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -87,18 +88,22 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <ThPreferencesProvider>
-        <ThI18nProvider>
-          <ReaderWithTheming 
-            publication={ publication } 
-            localDataKey={ localDataKey } 
-          />
-        </ThI18nProvider>
-      </ThPreferencesProvider>
-    </ThStoreProvider>
+    <ThPreferencesProvider>
+      <ThI18nProvider>
+        <ReaderWithTheming 
+          publication={ publication } 
+          localDataKey={ localDataKey } 
+        />
+      </ThI18nProvider>
+    </ThPreferencesProvider>
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 The Reader expects the following props:
@@ -250,6 +255,7 @@ import {
   createDefaultPlugin, 
   StatefulReader, 
   StatefulReaderProps, 
+  usePreferences, 
   useAppSelector, 
   useAppDispatch,
   setBreakpoint,
@@ -305,7 +311,7 @@ const ReaderWithCustomPlugins = ({
     
   return (
     <StatefulReader 
-      ref={ setContainerRef }
+      containerRefSetter={ setContainerRef }
       publication={ publication } 
       localDataKey={ localDataKey } 
       plugins={ plugins }
@@ -356,9 +362,9 @@ Then in your app:
 
 ```tsx
 import { MyCustomReader } from "./MyCustomReader";
-import { usePublication } from "@edrlab/thorium-web/epub";
+import { usePublication, ThStoreProvider, ThPreferencesProvider, ThI18nProvider } from "@edrlab/thorium-web/epub";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -368,13 +374,22 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <MyCustomReader 
-      publication={ publication } 
-      localDataKey={ localDataKey }
-      plugins={ customPlugins }
-    />
+    <ThPreferencesProvider>
+      <ThI18nProvider>
+        <MyCustomReader 
+          publication={ publication } 
+          localDataKey={ localDataKey }
+        />
+      </ThI18nProvider>
+    </ThPreferencesProvider>
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 Of course you could also cherry-pick from the default components and only add the ones you need instead of using the `createDefaultPlugin` helper.

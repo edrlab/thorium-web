@@ -20,7 +20,7 @@ You can use it like this:
 ```tsx
 import { StatefulReaderWrapper, ThStoreProvider, usePublication } from "@edrlab/thorium-web/reader";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, profile, selfLink, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -30,20 +30,24 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <StatefulReaderWrapper
-        profile={ profile }
-        publication={ publication }
-        localDataKey={ localDataKey }
-        publicationKey={ selfLink }
-        positionStorage={{
-          get: () => getStoredPosition(localDataKey),
-          set: (locator) => storePosition(localDataKey, locator)
-        }}
-      />
-    </ThStoreProvider>
+    <StatefulReaderWrapper
+      profile={ profile }
+      publication={ publication }
+      localDataKey={ localDataKey }
+      publicationKey={ selfLink }
+      positionStorage={{
+        get: () => getStoredPosition(localDataKey),
+        set: (locator) => storePosition(localDataKey, locator)
+      }}
+    />
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 `StatefulReaderWrapper` manages `ThPreferencesProvider` (or `ThAudioPreferencesProvider` for audio) and `ThI18nProvider` internally. Do not add them as outer wrappers — only `ThStoreProvider` needs to wrap the component.
@@ -67,8 +71,7 @@ The Reader expects the following props:
   - For `"epub"` / `"webPub"` / `"divina"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter }`
 
 ```tsx
-import { createAudioPreferences } from "@edrlab/thorium-web/audio";
-import { createPreferences } from "@edrlab/thorium-web/reader";
+import { createAudioPreferences, createPreferences } from "@edrlab/thorium-web/core/preferences";
 
 // Audio
 <StatefulReaderWrapper
@@ -230,7 +233,7 @@ interface StoredSettings {
 }
 ```
 
-Only the reader’s profile settings that aren’t global are stored. The reading theme and verbosity are stored for the publication’s format only, e.g. `theme.fxl` for a fixed-layout EPUB. `readAloudPlayer` is never stored globally: a publication without its own starts with read aloud off. `get` is read once, when the reader mounts, which waits for it. `set` is called once on the first opening, and after each change, with all the publication’s glocal and local settings.
+Only the reader’s profile settings that aren’t global are stored. The reading theme and verbosity are stored for the publication’s format only, e.g. `theme.fxl` for a fixed-layout EPUB. `readAloudPlayer` is never stored globally: a publication without its own starts with read aloud off. `get` is read once per `publicationKey`, when the reader mounts, which waits for it: a new `publicationKey` remounts the reader with that publication’s settings. The storage object can be created inline: the latest one is used. `set` is called once on the first opening, and after each change, with all the publication’s glocal and local settings.
 
 ### Supported Profiles
 

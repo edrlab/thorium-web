@@ -37,6 +37,8 @@ const DockHandle = ({
 }) => {
   const handleID = `${ flow }-resize-handle`;
 
+  const { t } = useI18n();
+
   const direction = useAppSelector(state => state.reader.direction);
 
   const classFromFlow = useCallback(() => {
@@ -51,6 +53,7 @@ const DockHandle = ({
     <>
     <Separator
       id={ handleID }
+      aria-label={ t("reader.app.resize") }
       className={ dockingStyles.resizeHandle }
       disabled={ !isResizable }
     >

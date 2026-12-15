@@ -24,7 +24,7 @@ import {
   usePublication
 } from "@edrlab/thorium-web/audio";
 
-const App = ({ manifestUrl }) => {
+const PublicationReader = ({ manifestUrl }) => {
   const { publication, selfLink, localDataKey, isLoading, error } = usePublication({
     url: manifestUrl,
     onError: (error) => console.error("Publication loading error:", error)
@@ -34,23 +34,27 @@ const App = ({ manifestUrl }) => {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <ThStoreProvider>
-      <ThAudioPreferencesProvider>
-        <ThI18nProvider>
-          <StatefulPlayer
-            publication={ publication }
-            localDataKey={ localDataKey }
-            publicationKey={ selfLink }
-            positionStorage={{
-              get: () => getStoredPosition(localDataKey),
-              set: (locator) => storePosition(localDataKey, locator)
-            }}
-          />
-        </ThI18nProvider>
-      </ThAudioPreferencesProvider>
-    </ThStoreProvider>
+    <ThAudioPreferencesProvider>
+      <ThI18nProvider>
+        <StatefulPlayer
+          publication={ publication }
+          localDataKey={ localDataKey }
+          publicationKey={ selfLink }
+          positionStorage={{
+            get: () => getStoredPosition(localDataKey),
+            set: (locator) => storePosition(localDataKey, locator)
+          }}
+        />
+      </ThI18nProvider>
+    </ThAudioPreferencesProvider>
   );
 };
+
+const App = ({ manifestUrl }) => (
+  <ThStoreProvider>
+    <PublicationReader manifestUrl={ manifestUrl } />
+  </ThStoreProvider>
+);
 ```
 
 The `StatefulPlayer` accepts the following props:
@@ -117,29 +121,18 @@ For example, building a custom progress bar using `ThAudioProgress` from `@edrla
 
 ```tsx
 import { ThAudioProgress } from "@edrlab/thorium-web/core/components";
-import {
-  useAudioNavigator,
-  useAppSelector,
-  useAppDispatch,
-  setCurrentTime
-} from "@edrlab/thorium-web/audio";
+import { useAudioNavigator, useAppSelector } from "@edrlab/thorium-web/audio";
 
 const MyProgressBar = () => {
-  const currentTime = useAppSelector(state => state.player.currentTime);
-  const duration = useAppSelector(state => state.player.duration);
-  const currentChapter = useAppSelector(state => state.player.currentChapter);
-  const dispatch = useAppDispatch();
-  const { seek } = useAudioNavigator();
+  const currentChapter = useAppSelector(state => state.publication.toc?.currentEntry?.title);
+  const { currentTime, duration, seek } = useAudioNavigator();
 
   return (
     <ThAudioProgress
-      currentTime={ currentTime }
-      duration={ duration }
+      currentTime={ currentTime() }
+      duration={ duration() }
       currentChapter={ currentChapter }
-      onSeek={ (time) => {
-        seek(time);
-        dispatch(setCurrentTime(time));
-      }}
+      onSeek={ seek }
     />
   );
 };
@@ -159,10 +152,10 @@ For audio, actions are split into two zones:
 
 ### Customizing Preferences
 
-Use `createAudioPreferences` from `@edrlab/thorium-web/audio` to create type-safe preferences:
+Use `createAudioPreferences` from `@edrlab/thorium-web/core/preferences` to create type-safe preferences:
 
 ```tsx
-import { createAudioPreferences } from "@edrlab/thorium-web/audio";
+import { createAudioPreferences } from "@edrlab/thorium-web/core/preferences";
 
 const myPreferences = createAudioPreferences({
   // ... your audio preferences

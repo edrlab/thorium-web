@@ -5,6 +5,7 @@ import { ThReadAloudSettingsContainerKeys } from "@/preferences/models";
 
 export interface ReadAloudSleepTimerState {
   remainingSeconds: number | null;
+  duration: number | null;
 }
 
 export interface ReadAloudMetadata {
@@ -50,7 +51,7 @@ const initialState: ReadAloudPlayerReducerState = {
   voiceControls: { boundary: true, speed: true, pitch: true },
   navigatorVoice: null,
   anyVoiceHasBoundaries: null,
-  sleepTimer: { remainingSeconds: null },
+  sleepTimer: { remainingSeconds: null, duration: null },
   settingsContainer: ThReadAloudSettingsContainerKeys.initial
 };
 

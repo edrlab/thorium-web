@@ -200,7 +200,7 @@ interface ReadAloudPlayerReducerState {
   voiceControls: ReadAloudVoiceControls;
   navigatorVoice: ReadAloudSettings["voice"]; // The navigator's voice for each language, picked when none is stored
   anyVoiceHasBoundaries: boolean | null; // Any voice for the publication's language reports word boundaries, null until known
-  sleepTimer: { remainingSeconds: number | null };
+  sleepTimer: { remainingSeconds: number | null; duration: number | null };
   settingsContainer: ThReadAloudSettingsContainerKeys;
 }
 ```
@@ -259,7 +259,8 @@ interface DockStateObject {
 
 **Actions:**
 - `ensureProfileActions`: Create the `dock` and `keys` buckets of a profile if missing. `usePublication` dispatches it for the detected profile, to heal persisted states that predate a profile
-- `dockAction`: Dock/undock an action. Takes the requester’s `reserved` flag, and arbitrates on it: a reserved occupant can’t be evicted by a non-reserved action
+- `dockAction`: Dock/undock an action. Takes the requester’s `reserved` flag, and arbitrates on it: a reserved occupant can’t be evicted by a non-reserved action. Only the slot’s occupant is evicted: an action that released the slot keeps its `docking`
+- `releaseDockSlot`: Empty the dock slot holding an action, keeping its `docking` so it docks back there when it claims a slot again
 - `setActionOpen`: Set action state open/closed
 - `toggleActionOpen`: Toggle action state
 - `setOverflow`: Set overflow state open/closed
@@ -311,6 +312,7 @@ interface PublicationReducerState {
 - `setTocEntry`: Set current TOC entry
 - `setAdjacentTimelineItems`: Set adjacent timeline items (previous/next), sourced from the real Timeline's `adjacentTo()`
 - `setCoverTheme`: Set the cover-extracted theme tokens (runtime only, not persisted)
+- `resetPublication`: Reset all fields to their initial values
 
 > [!IMPORTANT]
 > `isRTL` reflects the **publication content direction** (set from the manifest). For UI direction (driven by the user's locale preference), use `useLocale().direction` from `react-aria` instead.

@@ -53,7 +53,7 @@ For instance:
 This would be the configuration for settings as a bottom sheet on the smaller breakpoint (and popover otherwise)
 
 ```
-[ThActionKeys.settings]: {
+[ThActionsKeys.settings]: {
   ...
   sheet: {
     defaultSheet: ThSheetTypes.popover,
@@ -76,7 +76,7 @@ In this case, we apply the default scrim, and percentages for each snap point. T
 If you’d like a bottom sheet with no snap point for the Jump to Position Action container with no scrim, then:
 
 ```
-[ThActionKeys.jumpToPosition]: {
+[ThActionsKeys.jumpToPosition]: {
   ...
   sheet: {
     defaultSheet: ThSheetTypes.popover,

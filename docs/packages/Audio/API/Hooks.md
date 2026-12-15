@@ -42,14 +42,15 @@ State and setters of the volume, playback rate and sleep timer actions, used by 
 const { actionKey, config, range, volume, isDisabled, updateVolume } = useVolumeAction();
 const { actionKey, config, range, presets, playbackRate, isDisabled, updatePlaybackRate } = usePlaybackRateAction();
 const {
-  actionKey, config, remainingSeconds, onTrackEnd, onFragmentEnd, isPlaying, isDisabled,
-  setRemainingSeconds, setOnTrackEnd, setOnFragmentEnd
+  actionKey, config, remainingSeconds, duration, onTrackEnd, onFragmentEnd, isPlaying, isDisabled,
+  setRemainingSeconds, setDuration, setOnTrackEnd, setOnFragmentEnd
 } = useSleepTimerAction();
 ```
 
 - `actionKey`: the action key of the current profile, e.g. `ThAudioActionKeys.volume` or `ThReadAloudActionKeys.volume`
-- `config`: the action’s preferences
+- `config`: the action’s preferences. The read-aloud sleep timer’s has no `"endOfResource"` and `"endOfFragment"` presets
 - `range`: the configured range, narrowed to the range the navigator supports
+- `duration`: the seconds the running sleep timer started with, to tell which preset is selected
 - `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
 
 ### useSleepTimerCountdown

@@ -84,7 +84,10 @@ export const useReadAloudNavigator = () => {
     const token = ++loadToken;
 
     await destroyInstance();
-    if (token !== loadToken) return;
+    if (token !== loadToken) {
+      await config.engine?.destroy().catch(warn);
+      return;
+    }
 
     try {
       navigatorInstance = new ReadAloudNavigator(
@@ -105,6 +108,7 @@ export const useReadAloudNavigator = () => {
       );
     } catch (error) {
       warn(error);
+      await config.engine?.destroy().catch(warn);
       return;
     }
 

@@ -52,6 +52,8 @@ const isInViewport = (element: Element, container: Element | null = null): boole
   );
 };
 
+const MAX_ATTEMPTS = 10;
+
 // WARNING: This hook is not a general purpose hook, 
 // it is specifically designed to be used with React Aria Components
 // It is not recommended to use it with other libraries or components
@@ -148,12 +150,13 @@ export const useFirstFocusable = (props?: UseFirstFocusableProps) => {
         }
       };
 
-      if (firstFocusable) {
+      // focus() is a no-op while hidden, e.g. while a content-height bottom sheet measures its content
+      if (firstFocusable && getComputedStyle(firstFocusable).visibility !== "hidden") {
         handleElement(firstFocusable);
         focusableElement.current = firstFocusable;
       } else {
         attemptsRef.current++;
-        if (attemptsRef.current < 3) {
+        if (attemptsRef.current < MAX_ATTEMPTS) {
           timeoutRef.current = window.setTimeout(tryFindAndHandle, 50);
         } else if (fallbackRef?.current) {
           // Handle fallback based on action type

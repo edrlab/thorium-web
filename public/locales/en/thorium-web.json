@@ -65,7 +65,8 @@
       },
       "back": {
         "trigger": "Back"
-      }
+      },
+      "resize": "Resize"
     },
     "navigation": {
       "scroll": {
@@ -176,20 +177,6 @@
         "start": "Start",
         "instruction": "Playback will pause after the set duration.",
         "remaining": "Pausing in {{ remaining }}"
-      }
-    }
-  },
-  "_pendingThoriumLocales": {
-    "reader": {
-      "playback": {
-        "preferences": {
-          "playbackRateAt": {
-            "descriptive": "Playback rate {{ rate }}"
-          },
-          "sleepTimerAt": {
-            "descriptive": "Sleep timer {{ time }}"
-          }
-        }
       }
     }
   }

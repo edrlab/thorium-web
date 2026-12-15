@@ -23,6 +23,16 @@
             "showAll": "Näita kõiki",
             "sortBy": "Järjestus",
             "toggle": "Lülita sisse/välja"
+        },
+        "colors": {
+            "blue": "Sinine",
+            "gray": "Hall",
+            "green": "Roheline",
+            "orange": "Oranž",
+            "pink": "Roosa",
+            "purple": "Lilla",
+            "red": "Punane",
+            "yellow": "Kollane"
         }
     },
     "reader": {
@@ -48,6 +58,10 @@
                 "compact": "Järgmine",
                 "descriptive": "Järgmine lause"
             },
+            "goToNextTrack": {
+                "compact": "Järgmine",
+                "descriptive": "Järgmine lugu"
+            },
             "goToPosition": {
                 "compact": "Mine…",
                 "descriptive": "Mine asukohta"
@@ -68,8 +82,22 @@
                 "compact": "Tagasi",
                 "descriptive": "Eelmine lause"
             },
+            "goToPreviousTrack": {
+                "compact": "Eelmine",
+                "descriptive": "Eelmine lugu"
+            },
+            "goToReadAloudPosition": {
+                "compact": "Tagasi praeguse lause juurde",
+                "descriptive": "Mine tagasi ettelugemisel lause juurde"
+            },
             "readAloud": {
                 "compact": "Loe valjult ette"
+            },
+            "rotateImage": {
+                "compact": "Pööra"
+            },
+            "stopReadAloud": {
+                "compact": "Lõpeta valjult ettelugemine"
             }
         },
         "annotations": {
@@ -92,6 +120,9 @@
                     "description": "Lugemise ajal lisatud järjehoidjad saavad olema nähtavad siin.",
                     "title": "Järjehoidjaid pole"
                 },
+                "events": {
+                    "added": "Järjehoidja on lisatud"
+                },
                 "title": "Järjehoidjad"
             },
             "note": {
@@ -111,23 +142,40 @@
         },
         "playback": {
             "actions": {
+                "collapsePlayer": {
+                    "descriptive": "Lappa pleier kokku"
+                },
+                "expandPlayer": {
+                    "descriptive": "Lappa pleier lahti"
+                },
+                "next": "Järgmine",
                 "pause": "Peata",
                 "play": "Esita",
+                "previous": "Eelmine",
                 "skipBackward": {
                     "compact": "Keri tagasi",
                     "descriptive": "Keri tagasi"
                 },
+                "skipBackwardBy": {
+                    "descriptive": "Keri tagasi {{ duration }}"
+                },
                 "skipForward": {
                     "compact": "Edasi",
                     "descriptive": "Keri edasi"
+                },
+                "skipForwardBy": {
+                    "descriptive": "Keri edasi {{ duration }}"
                 }
+            },
+            "errors": {
+                "ttsLanguageNotSupported": "See keel pole kõnesünteesi hääle poolt toetataud."
             },
             "preferences": {
                 "audio": {
                     "skipBackwardInterval": "Tagasikerimise samm",
                     "skipForwardInterval": "Edasikerimise välp",
                     "skipInterval": "Vahelejätmise välp",
-                    "title": "Heliseadistused",
+                    "title": "Pleieri eelistused",
                     "volume": "Helivaljus"
                 },
                 "autoPlay": {
@@ -136,17 +184,47 @@
                 },
                 "playbackRate": {
                     "compact": "Kiirus",
-                    "descriptive": "Taasesituse kiirus"
+                    "descriptive": "Taasesituse kiirus",
+                    "value": "{{ rate }}×"
+                },
+                "readAloud": {
+                    "additionalLanguages": "Täiendavad keeled",
+                    "autoPause": {
+                        "block": "Iga lõigu järel",
+                        "none": "Pole kasutusel",
+                        "page": "Iga lehe järel",
+                        "spread": "Iga avanemise järel",
+                        "title": "Peata automaatselt",
+                        "utterance": "Iga lause järel"
+                    },
+                    "bibliography": {
+                        "after": "Lause järel"
+                    },
+                    "pitch": "Helikõrgus",
+                    "title": "Ettelugemise seadistused",
+                    "voice": {
+                        "system": "Süsteemi vaikehääl",
+                        "title": "Hääl"
+                    }
                 },
                 "sleepTimer": {
                     "compact": "Taimer",
+                    "custom": {
+                        "duration": "Kestus",
+                        "endTime": "Lõpuaeg",
+                        "until": "Kuni {{time}}"
+                    },
                     "descriptive": "Unetaimer",
+                    "off": "Pole kasutusel",
                     "presets": {
+                        "custom": "Sinu valik",
                         "endOfChapter": "Peatüki lõpp",
+                        "endOfNextChapter": "Järgmise peatüki lõpp",
                         "endOfResource": "Ressursi lõpp"
                     }
                 }
-            }
+            },
+            "trackN": "Lugu {{ index }}"
         },
         "preferences": {
             "brightness": "Eredus",
@@ -189,7 +267,9 @@
                     "descriptive": "Vanamoodne seriifidega"
                 },
                 "publisher": "Kirjastaja määratud kirjatüüp",
-                "sans": "Seriifideta",
+                "sans": "Seriifideta kirjatüüp",
+                "serif": "Seriifidega kirjatüüp",
+                "specialized": "Spetsiifiline kirjatüüp",
                 "title": "Kirjatüübi perekond"
             },
             "fontSize": "Kirjatüübi suurus",
@@ -298,6 +378,9 @@
             "zoom": "Suumimine"
         },
         "progression": {
+            "page": {
+                "descriptive": "{{ index }}. leht"
+            },
             "pagesLeft": {
                 "descriptive_one": "Jäänud on {{ count }} leht",
                 "descriptive_other": "Jäänud on {{ count }} lehte"
@@ -311,6 +394,9 @@
                 "descriptive_other": "Köites on jäänud {{ count }} lehte"
             },
             "percentage": "{{ percentage }}%",
+            "position": {
+                "descriptive": "Asukoht {{ index }}"
+            },
             "positionsLeft": {
                 "compact_one": "Jäänud on {{ count }}",
                 "compact_other": "Jäänud on {{ count }}",
@@ -330,6 +416,10 @@
                 "descriptive_other": "Väljaandes on jäänud {{ count }} asukohta"
             },
             "range": "{{ start }}-{{ end }}",
+            "timeLeftInPublication": {
+                "compact": "Jäänud on {{ duration }}",
+                "descriptive": "Väljaandes on jäänud {{ duration }}"
+            },
             "xOfY": {
                 "compact": "{{ x }} / {{ y }}",
                 "descriptive": "{{ x }} / {{ y }} ({{ z }})"
