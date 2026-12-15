@@ -22,6 +22,11 @@ export const PUBLICATION_MANIFESTS = {
   "pepper-carrot-03": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDMtbGV2ZWwxLmVwdWI/manifest.json",
   "pepper-carrot-04": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDQtbGV2ZWwxLmVwdWI/manifest.json",
   "pepper-carrot-05": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDUtbGV2ZWwxLmVwdWI/manifest.json",
+  "pepper-carrot-06": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDYtbGV2ZWwxLmVwdWI/manifest.json",
+  "pepper-carrot-07": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDctbGV2ZWwxLmVwdWI/manifest.json",
+  "pepper-carrot-08": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDgtbGV2ZWwxLmVwdWI/manifest.json",
+  "pepper-carrot-09": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMDktbGV2ZWwxLmVwdWI/manifest.json",
+  "pepper-carrot-10": "https://publication-server.readium.org/webpub/Z3M6Ly9yZWFkaXVtLXBsYXlncm91bmQtZmlsZXMvZGVtby9wZXBwZXItY2Fycm90LWVwMTAtbGV2ZWwxLmVwdWI/manifest.json",
   // Additional experimental web publications
   "readium-css": "https://readium.org/css/docs/manifest.json",
   "moby-dick-webpub": "https://readium.org/webpub-manifest/examples/MobyDick/manifest.json",
