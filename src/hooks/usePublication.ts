@@ -49,6 +49,8 @@ export interface UsePublicationReturn {
   manifest: object | null;
   selfLink: string | null;
   localDataKey: string | null;
+  // With `listen`, the media overlays the audiobook comes from
+  mediaOverlays: MediaOverlays | null;
 
   // Profile detection
   profile: ReaderProfile | null;
@@ -109,6 +111,7 @@ export const usePublication = ({
   const [manifest, setManifest] = useState<object | null>(null);
   const [selfLink, setSelfLink] = useState<string | null>(null);
   const [localDataKey, setLocalDataKey] = useState<string | null>(null);
+  const [mediaOverlays, setMediaOverlays] = useState<MediaOverlays | null>(null);
 
   // Publication states
   const [publication, setPublication] = useState<Publication | null>(null);
@@ -144,6 +147,7 @@ export const usePublication = ({
     setPublication(null);
     setSelfLink(null);
     setLocalDataKey(null);
+    setMediaOverlays(null);
     setManifest(null);
     setProfile(null);
     setIsRTL(false);
@@ -187,7 +191,7 @@ export const usePublication = ({
           fetcher: manifestFetcher
         });
         let detectedProfile = detectProfile(manifestObj);
-        let isMediaOverlaysAudio = false;
+        let loadedMediaOverlays: MediaOverlays | undefined;
 
         if (listen && hasMediaOverlays(pub)) {
           const mediaOverlays = await MediaOverlays.load(pub);
@@ -195,7 +199,7 @@ export const usePublication = ({
           if (mediaOverlays) {
             pub = mediaOverlays.audioPublication();
             detectedProfile = "audio";
-            isMediaOverlaysAudio = true;
+            loadedMediaOverlays = mediaOverlays;
           }
         }
 
@@ -264,10 +268,8 @@ export const usePublication = ({
         // Rendered together, so the reader never gets a key, profile or metadata
         // from another publication than the one it mounts with
         setSelfLink(selfHref);
-        // Audio locators can't be restored as text locators, so listening keeps its own position
-        setLocalDataKey(isMediaOverlaysAudio
-          ? `${ selfHref }-listen-current-location`
-          : `${ selfHref }-current-location`);
+        setLocalDataKey(`${ selfHref }-current-location`);
+        setMediaOverlays(loadedMediaOverlays ?? null);
         setManifest(manifestData as object);
         setProfile(detectedProfile);
         setIsRTL(rtl);
@@ -304,6 +306,7 @@ export const usePublication = ({
     manifest,
     selfLink,
     localDataKey,
+    mediaOverlays,
     profile,
     isRTL,
     isFXL,

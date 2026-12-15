@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, useEffect } from "react";
 
 import { Publication, Locator } from "@readium/shared";
-import { AudioMediaElementSetup, AudioMseLoaderFactory, ContextualizationOverrides, getScriptMode, GuidedNavigationProvider, ReadFromPointerRule, ReadiumSpeechPlaybackEngine, SegmentationOverrides, SubstitutionTable } from "@readium/navigator";
+import { AudioMediaElementSetup, AudioMseLoaderFactory, ContextualizationOverrides, MediaOverlays, getScriptMode, GuidedNavigationProvider, ReadFromPointerRule, ReadiumSpeechPlaybackEngine, SegmentationOverrides, SubstitutionTable } from "@readium/navigator";
 import { ThThemeKeys, ThemeKeyType, useTheming } from "@/preferences";
 
 import { usePreferences } from "@/preferences/hooks/usePreferences";
@@ -32,6 +32,7 @@ import { ThemeStateObject } from "@/lib/themeReducer";
 import { propsToCSSVars } from "@/core/Helpers/propsToCSSVars";
 import { prefixString } from "@/core/Helpers/prefixString";
 import { useCoverBlobUrl } from "@/hooks/useCoverBlobUrl";
+import { useMediaOverlayPositionStorage } from "@/hooks/useMediaOverlayPositionStorage";
 import { ThCoverUrlResolver, ThCoverUrlResolverContext } from "@/core/Hooks/useCoverUrlResolver";
 import { ThPlugin } from "../Plugins";
 import { StatefulLoader } from "@/components/Misc";
@@ -118,6 +119,12 @@ export interface ReaderComponentProps<
    */
   mediaElementSetup?: AudioMediaElementSetup;
   /**
+   * Audio profile only: the media overlays the audiobook comes from, e.g.
+   * `usePublication`'s with `listen`. Positions are then stored as the text
+   * of their clips, which the EPUB and WebPub readers restore too.
+   */
+  mediaOverlays?: MediaOverlays;
+  /**
    * Audio profile only: when provided, media bytes reach the playback element
    * through Media Source Extensions — the navigator creates one loader per
    * track via this factory and the loader owns all fetching. Supply one for
@@ -141,7 +148,7 @@ export interface ReaderComponentProps<
 
 // ─── Outer wrapper — selects provider based on profile ────────────────────────
 
-export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences, i18n: i18nOptions, mediaElementSetup, audioMseLoaderFactory, resolveCoverUrl, ...props }: ReaderComponentProps<any, any>) => {
+export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences, i18n: i18nOptions, mediaElementSetup, audioMseLoaderFactory, mediaOverlays, resolveCoverUrl, ...props }: ReaderComponentProps<any, any>) => {
   const [resolvedPlugins, setResolvedPlugins] = useState<ThPlugin[] | undefined>(undefined);
 
   const pendingFactory = profile === "epub" ? plugins?.epub
@@ -173,7 +180,7 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
           adapter={ preferences?.adapter as ThAudioPreferencesAdapter<any> | undefined }
         >
           <ThI18nProvider { ...i18nOptions }>
-            <StatefulAudioContent { ...props } coverUrl={ coverUrl } externalLoading={ isLoading ?? false } mediaElementSetup={ mediaElementSetup } audioMseLoaderFactory={ audioMseLoaderFactory } />
+            <StatefulAudioContent { ...props } coverUrl={ coverUrl } externalLoading={ isLoading ?? false } mediaElementSetup={ mediaElementSetup } audioMseLoaderFactory={ audioMseLoaderFactory } mediaOverlays={ mediaOverlays } />
           </ThI18nProvider>
         </ThAudioPreferencesProvider>
       </ThCoverUrlResolverContext.Provider>
@@ -200,6 +207,7 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
 // ─── Audio inner content ──────────────────────────────────────────────────────
 
 interface AudioContentProps {
+  mediaOverlays?: MediaOverlays;
   publication: Publication;
   localDataKey: string | null;
   positionStorage?: PositionStorage;
@@ -215,7 +223,8 @@ interface AudioContentProps {
   audioMseLoaderFactory?: AudioMseLoaderFactory;
 }
 
-const StatefulAudioContent = ({ publication, localDataKey, positionStorage, publicationKey, settingsStorage, coverUrl, externalLoading, mediaElementSetup, audioMseLoaderFactory }: AudioContentProps) => {
+const StatefulAudioContent = ({ publication, localDataKey, positionStorage, publicationKey, settingsStorage, coverUrl, externalLoading, mediaElementSetup, audioMseLoaderFactory, mediaOverlays }: AudioContentProps) => {
+  const { ready: positionReady, positionStorage: audioPositionStorage } = useMediaOverlayPositionStorage(mediaOverlays, localDataKey, positionStorage);
   const { preferences } = useAudioPreferences();
   const themeObject = useAppSelector(state => state.theming.theme);
   const dispatch = useAppDispatch();
@@ -248,9 +257,9 @@ const StatefulAudioContent = ({ publication, localDataKey, positionStorage, publ
   });
 
   return (
-    <StatefulLoader isLoading={ externalLoading || !themeResolved || !coverReady }>
+    <StatefulLoader isLoading={ externalLoading || !themeResolved || !coverReady || !positionReady }>
       <Suspense>
-        <StatefulPlayer publication={ publication } localDataKey={ localDataKey } positionStorage={ positionStorage } publicationKey={ publicationKey } settingsStorage={ settingsStorage } coverUrl={ coverBlobUrl } containerRefSetter={ setContainerRef } mediaElementSetup={ mediaElementSetup } audioMseLoaderFactory={ audioMseLoaderFactory } />
+        { positionReady && <StatefulPlayer publication={ publication } localDataKey={ localDataKey } positionStorage={ audioPositionStorage } publicationKey={ publicationKey } settingsStorage={ settingsStorage } coverUrl={ coverBlobUrl } containerRefSetter={ setContainerRef } mediaElementSetup={ mediaElementSetup } audioMseLoaderFactory={ audioMseLoaderFactory } /> }
       </Suspense>
     </StatefulLoader>
   );

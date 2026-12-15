@@ -55,7 +55,8 @@ export default function BookPage({ params, searchParams }: Props) {
     publication, 
     profile,
     selfLink,
-    localDataKey
+    localDataKey,
+    mediaOverlays
   } = usePublication({
     url: manifestUrl,
     listen,
@@ -81,6 +82,7 @@ export default function BookPage({ params, searchParams }: Props) {
           profile={ profile }
           publication={ publication }
           localDataKey={ localDataKey }
+          mediaOverlays={ mediaOverlays ?? undefined }
           publicationKey={ selfLink }
           isLoading={ isLoading || publicationLoading }
           resolveCoverUrl={ proxyCoverUrl }
