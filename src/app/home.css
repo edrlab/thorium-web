@@ -44,3 +44,21 @@
 .dev-books {
   margin-top: 3rem;
 }
+.minimal-home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.minimal-home h1 {
+  font-size: 2rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--th-color-text);
+}
+
+.version {
+  color: var(--th-color-text-secondary);
+  margin: 0;
+}
