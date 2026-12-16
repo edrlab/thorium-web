@@ -49,13 +49,21 @@ interface PublicationGridProps {
 }
 
 interface Publication {
-  title: string;      // Title of the publication
-  author: string;     // Author of the publication
-  cover: string;      // URL to the cover image
-  url: string;        // URL to the publication
-  rendition?: string; // Optional rendition information
+  title: string;                 // Title of the publication
+  author: string;                // Author of the publication
+  cover: string;                 // URL to the cover image
+  url: string;                   // URL to the publication
+  rendition?: string;            // Optional rendition information
+  actions?: PublicationAction[]; // Optional links, e.g. to read or listen
+}
+
+interface PublicationAction {
+  label: string; // Text of the link
+  url: string;   // URL it opens
 }
 ```
+
+Without `actions`, the whole card links to `url`. With them, the card shows their links instead, each described by the publication’s title.
 
 Features:
 - Responsive grid layout that adapts to different screen sizes

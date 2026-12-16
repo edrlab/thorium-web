@@ -430,13 +430,15 @@ In both the mini and expanded players.
 ### Publication Grid
 
 - `.thorium_web_publicationGrid_wrapper` - Main container for the publication grid
-- `.thorium_web_publicationGrid_card` - Individual publication card with hover effects
+- `.thorium_web_publicationGrid_card` - Individual publication card, with hover effects when it is a link
 - `.thorium_web_publicationGrid_cover` - Container for publication cover image
 - `.thorium_web_publicationGrid_image` - Publication cover image element
 - `.thorium_web_publicationGrid_info` - Container for publication metadata
 - `.thorium_web_publicationGrid_title` - Publication title text
 - `.thorium_web_publicationGrid_author` - Publication author text
 - `.thorium_web_publicationGrid_rendition` - Rendition information badge
+- `.thorium_web_publicationGrid_actions` - Container of the publication’s action links
+- `.thorium_web_publicationGrid_action` - Action link
 
 ### Loader
 
