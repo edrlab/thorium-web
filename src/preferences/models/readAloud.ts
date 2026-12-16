@@ -1,8 +1,8 @@
 import { ThCollapsibilityVisibility } from "@/core/Components/Actions/hooks/useCollapsibility";
 import { BreakpointsMap } from "@/core/Hooks/useBreakpoints";
-import { ThActionsTokens, ThAudioActionsTokens, ThDockingTypes, ThSheetHeaderVariant, ThSheetTypes, TEXT_INPUT_SELECTORS } from "./actions";
+import { ThActionsKeys, ThActionsTokens, ThAudioActionsTokens, ThDockingTypes, defaultFullscreenAction, ThSheetHeaderVariant, ThSheetTypes, TEXT_INPUT_SELECTORS } from "./actions";
 import { ThSettingsTimerPref, ThSettingsTimerVariant } from "./audio";
-import { ThBreakpoints } from "./ui";
+import { ThBreakpoints, ThReadAloudStandaloneComponent } from "./ui";
 import { ThThemeKeys } from "./theme";
 import { ThSettingsRangePrefRequired, ThSettingsRangeVariant, ThSettingsRangePlaceholder } from "./settings";
 import { CSSColor } from "./CSSValues";
@@ -14,7 +14,8 @@ export enum ThReadAloudActionKeys {
   rate = "readAloud.rate",
   sleepTimer = "readAloud.sleepTimer",
   settings = "readAloud.settings",
-  reattach = "readAloud.reattach"
+  reattach = "readAloud.reattach",
+  toc = "readAloud.toc"
 }
 
 export enum ThReadAloudKeys {
@@ -220,6 +221,25 @@ export const defaultReadAloudSleepTimerAction: ThAudioActionsTokens = {
     minHeight: "content-height"
   },
   docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudTocAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.partially,
+  shortcut: null,
+  sheet: {
+    defaultSheet: ThSheetTypes.modal,
+    breakpoints: {
+      [ThBreakpoints.compact]: ThSheetTypes.fullscreen,
+      [ThBreakpoints.medium]: ThSheetTypes.fullscreen
+    }
+  },
+  docked: {
+    dockable: ThDockingTypes.both,
+    dragIndicator: false,
+    width: 360,
+    minWidth: 320,
+    maxWidth: 450
+  }
 };
 
 // Popover rather than compact popover, its header holds the back button of the submenus
@@ -475,7 +495,52 @@ export const defaultReadAloudPreferences = {
       [ThReadAloudActionKeys.rate]: defaultReadAloudRateAction,
       [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
       [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
-      [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction
+      [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction,
+      [ThReadAloudActionKeys.toc]: defaultReadAloudTocAction
+    }
+  },
+  standalone: {
+    actions: {
+      primary: {
+        displayOrder: [
+          ThReadAloudActionKeys.volume,
+          ThReadAloudActionKeys.rate,
+          ThReadAloudActionKeys.toc,
+          ThReadAloudActionKeys.sleepTimer,
+          ThReadAloudActionKeys.settings
+        ]
+      },
+      secondary: {
+        displayOrder: [
+          ThActionsKeys.fullscreen
+        ],
+        collapse: true,
+        keys: {
+          [ThActionsKeys.fullscreen]: defaultFullscreenAction
+        }
+      }
+    },
+    theming: {
+      layout: {
+        compact: {
+          order: [
+            ThReadAloudStandaloneComponent.cover,
+            ThReadAloudStandaloneComponent.metadata,
+            ThReadAloudStandaloneComponent.playbackControls,
+            ThReadAloudStandaloneComponent.mediaActions
+          ]
+        },
+        expanded: {
+          start: [
+            ThReadAloudStandaloneComponent.cover,
+            ThReadAloudStandaloneComponent.metadata
+          ],
+          end: [
+            ThReadAloudStandaloneComponent.playbackControls,
+            ThReadAloudStandaloneComponent.mediaActions
+          ]
+        }
+      }
     }
   },
   settings: {

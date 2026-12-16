@@ -217,6 +217,7 @@ Must be used within a `<ThReadAloudPreferencesProvider>`.
 
 Helper to create a validated `ThReadAloudPref` object. Validates at runtime:
 - Keys in the players’ display orders are present in `actions.keys`
+- Keys in `standalone.actions.secondary.displayOrder` are present in its `keys`
 - `settings.highlight.themes.default` is present in its `keys`
 - Highlight and prosody presets in their `order` are present in their `keys`
 - Slider presets are reachable given the configured `range` and `step`

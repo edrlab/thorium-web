@@ -118,6 +118,13 @@ export enum ThAudioPlayerComponent {
   mediaActions = "mediaActions"
 }
 
+export enum ThReadAloudStandaloneComponent {
+  cover = "cover",
+  metadata = "metadata",
+  playbackControls = "playbackControls",
+  mediaActions = "mediaActions"
+}
+
 export enum ThAudioProgressBarVariant {
   normal = "normal",
   segmented = "segmented"

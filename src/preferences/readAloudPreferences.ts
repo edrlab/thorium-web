@@ -3,11 +3,13 @@ import {
   ThAudioActionsTokens,
   ThReadAloudHighlightPresetKeys,
   ThReadAloudProsodyPresetKeys,
+  ThReadAloudStandaloneComponent,
   ThSettingsGroupPref,
   ThSettingsRangePrefRequired
 } from "./models";
 import { ThCollapsibility } from "@/core/Components/Actions/hooks/useCollapsibility";
 import {
+  ActionKey,
   CustomizableKeys,
   DefaultKeys,
   ReadAloudActionKey,
@@ -42,6 +44,32 @@ export interface ThReadAloudPref<K extends CustomizableKeys = DefaultKeys> {
     };
     keys: Record<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>;
   };
+  standalone: {
+    actions: {
+      primary: {
+        displayOrder: Array<ReadAloudActionKey<K>>;
+      };
+      secondary: {
+        displayOrder: Array<ActionKey<K> | ReadAloudActionKey<K>>;
+        collapse: ThCollapsibility;
+        keys: Record<string, ThActionsTokens>;
+      };
+    };
+    theming: {
+      layout: {
+        compact: {
+          /** Ordered list of standalone components in the single-column layout. */
+          order: Array<ThReadAloudStandaloneComponent>;
+        };
+        expanded: {
+          /** Components in the inline-start column of the two-column layout. */
+          start: Array<ThReadAloudStandaloneComponent>;
+          /** Components in the inline-end column of the two-column layout. */
+          end: Array<ThReadAloudStandaloneComponent>;
+        };
+      };
+    };
+  };
   settings: {
     order: Array<ReadAloudSettingsKey<K>>;
     keys: ThReadAloudSettingsKeyTypes<K>;
@@ -65,10 +93,20 @@ export const createReadAloudPreferences = <K extends CustomizableKeys = {}>(
     validateObjectKeys<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>(
       [
         params.actions.miniPlayer.displayOrder,
-        params.actions.expanded.displayOrder
+        params.actions.expanded.displayOrder,
+        params.standalone.actions.primary.displayOrder
       ],
       params.actions.keys as Record<string, ThAudioActionsTokens | ThActionsTokens>,
       "actions"
+    );
+  }
+
+  // Validate standalone secondary action keys
+  if (params.standalone?.actions?.secondary) {
+    validateObjectKeys<string, ThActionsTokens>(
+      [params.standalone.actions.secondary.displayOrder as string[]],
+      params.standalone.actions.secondary.keys,
+      "standalone.actions.secondary"
     );
   }
 

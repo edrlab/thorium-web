@@ -235,9 +235,9 @@ The full player is docked at the end by default, and its slot is [reserved](./Do
 
 ## Player Actions
 
-`actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings` and `reattach`.
+`actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings`, `reattach` and `toc`.
 
-The mini player and the expanded player each have their own display order, and share the same `keys`:
+The mini player, the expanded player and the [standalone](#standalone) media actions each have their own display order, and share the same `keys`:
 
 ```typescript
 actions: {
@@ -261,7 +261,8 @@ actions: {
     [ThReadAloudActionKeys.rate]: defaultReadAloudRateAction,
     [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
     [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
-    [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction
+    [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction,
+    [ThReadAloudActionKeys.toc]: defaultReadAloudTocAction
   }
 }
 ```
@@ -273,6 +274,77 @@ The rate action is disabled when the current voice can’t change its rate. The 
 Each key accepts the tokens of reader actions or of audio primary actions, so a key can use either `popover` or `compactPopover` (see [`fallbackSheet`](./Docking.md#fallbacksheet)). By default, volume and rate use `compactPopover`, while the settings use `popover`, as its header holds the back button of the voice, highlight, prosody and verbosity subpanels.
 
 An action opened from the expanded player can’t use `bottomSheet` at a breakpoint where the player itself is a popover, modal or fullscreen sheet: these make everything outside them inert, including the bottom sheet. Use `bottomSheet` only where the player is docked or a bottom sheet too.
+
+## Standalone
+
+Standalone is read aloud without the publication on screen (see [`listen`](../packages/Reader/ReadMe.md)). `standalone` configures its actions and layout, while its back link, docking, themes and breakpoints are the reader’s.
+
+### Actions
+
+Like the audio player, `standalone.actions` splits its actions between the media actions (`primary`), whose tokens are in `actions.keys`, and its header (`secondary`), which works like reader actions, with its own `displayOrder`, `collapse` and `keys`. By default, the header shows fullscreen:
+
+```typescript
+standalone: {
+  actions: {
+    primary: {
+      displayOrder: [
+        ThReadAloudActionKeys.volume,
+        ThReadAloudActionKeys.rate,
+        ThReadAloudActionKeys.toc,
+        ThReadAloudActionKeys.sleepTimer,
+        ThReadAloudActionKeys.settings
+      ]
+    },
+    secondary: {
+      displayOrder: [
+        ThActionsKeys.fullscreen
+      ],
+      collapse: true,
+      keys: {
+        [ThActionsKeys.fullscreen]: defaultFullscreenAction
+      }
+    }
+  }
+}
+```
+
+### Layout
+
+`standalone.theming.layout` orders the components of the single-column (`compact`) and two-column (`expanded`) layouts, using enum `ThReadAloudStandaloneComponent`:
+
+- `cover`: cover image
+- `metadata`: title and authors
+- `playbackControls`: previous, play/pause and next
+- `mediaActions`: the actions in `standalone.actions.primary.displayOrder`
+
+```typescript
+standalone: {
+  theming: {
+    layout: {
+      compact: {
+        order: [
+          ThReadAloudStandaloneComponent.cover,
+          ThReadAloudStandaloneComponent.metadata,
+          ThReadAloudStandaloneComponent.playbackControls,
+          ThReadAloudStandaloneComponent.mediaActions
+        ]
+      },
+      expanded: {
+        start: [
+          ThReadAloudStandaloneComponent.cover,
+          ThReadAloudStandaloneComponent.metadata
+        ],
+        end: [
+          ThReadAloudStandaloneComponent.playbackControls,
+          ThReadAloudStandaloneComponent.mediaActions
+        ]
+      }
+    }
+  }
+}
+```
+
+The layout is `compact` while it fits the screen, and `expanded` otherwise, as in the [audio player](./audio/Customization.md#layout).
 
 ## Settings
 
@@ -588,7 +660,8 @@ settings: {
 
 `createReadAloudPreferences` warns, without throwing, when:
 
-- a key in either `displayOrder` has no entry in `actions.keys`;
+- a key in a player’s `displayOrder` has no entry in `actions.keys`;
+- a key in `standalone.actions.secondary.displayOrder` has no entry in its `keys`;
 - a preset in `highlight.presets.order` has no entry in its `keys`, except `none` and `custom`;
 - a preset in `prosody.presets.order` has no entry in its `keys`, except `default` and `custom`;
 - `highlight.themes.default` has no entry in `highlight.themes.keys`;
