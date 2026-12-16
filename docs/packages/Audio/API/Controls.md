@@ -200,19 +200,22 @@ interface StatefulSleepTimerContainerProps extends StatefulActionContainerProps 
 }
 ```
 
-### StatefulAudioTocAction
+### StatefulAudioTocTrigger, StatefulAudioTocContainer
 
-Table of contents button. Opens a popover with a filterable, expandable TOC tree. Navigates to the selected section and enables immersive mode on selection. Supports RTL.
+Trigger and container of the `ThAudioActionKeys.toc` action. They render the shared `StatefulPlaybackTocTrigger` and `StatefulPlaybackTocContainer` with the audio class (`.thorium_web_audioToc_button`).
 
-```typescript
-interface StatefulAudioTocActionProps {
-  isDisabled: boolean;
-}
-```
+### StatefulPlaybackTocTrigger, StatefulPlaybackTocContainer
+
+The table of contents button, and its sheet with a filterable, expandable TOC tree. Selecting an entry goes there and enables immersive mode. Supports RTL. The trigger requires a `className`.
+
+**Features:**
+- Through `usePlaybackTocAction`, the action key, disabled state and navigation of the current profile
+- In audio, goes to the selected entry, disabled while the track is not ready or stalled
+- In read aloud, reads from the selected entry, disabled until read aloud has loaded
 
 ## Shared with Read Aloud
 
-The volume, playback rate and sleep timer actions also make up the read-aloud player’s actions, and the playback buttons its controls, styled with read-aloud classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
+The volume, playback rate, sleep timer and TOC actions also make up the read-aloud player’s actions, and the playback buttons its controls, styled with read-aloud classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
 
 - **In the audio player** (`ThAudioPreferencesProvider`): audio preferences, the audio navigator and the `audioSettings` / `player` state, as described above.
 - **With read aloud** (`ThReadAloudPreferencesProvider`): its preferences, the read-aloud navigator and the `readAloudSettings` / `readAloudPlayer` state. They are disabled until read-aloud has loaded, and the playback rate also when the current voice can’t change its rate.

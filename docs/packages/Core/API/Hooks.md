@@ -375,10 +375,10 @@ function useReadAloudSettingsCache(
 The EPUB and WebPub readers provide their visual navigator and the read-aloud navigator to Stateful Components, which read them with `useNavigator`.
 
 ```typescript
-const { visual, media, readAloud, playback, unified } = useNavigator();
+const { visual, media, hasVisual, hasMedia, readAloud, playback, unified } = useNavigator();
 ```
 
-- `visual` and `media` throw when their navigator isn’t provided.
+- `visual` and `media` throw when their navigator isn’t provided. `hasVisual` and `hasMedia` tell whether it is, e.g. for a component shared with read aloud standalone, which has neither.
 - `readAloud` returns `null` until the read-aloud navigator is loaded, as it loads after the reader. Disable controls depending on it rather than expecting it.
 - `playback` exposes `play`, `pause`, `skipBackward` and `skipForward` of the read-aloud navigator once it is loaded, otherwise of the media navigator. With neither, they do nothing. Playback controls such as `StatefulPlayPauseButton` use it, so they work in both the audio and read-aloud players.
 

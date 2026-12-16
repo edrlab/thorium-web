@@ -7,14 +7,10 @@ import { PlaybackActionPair } from "../Playback/actions/PlaybackActionPair";
 import { usePlugins } from "@/components/Plugins/PluginProvider";
 
 import { useI18n } from "@/i18n/useI18n";
-import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 
-export const StatefulReadAloudMediaActions = () => {
+export const StatefulReadAloudMediaActions = ({ displayOrder }: { displayOrder: string[] }) => {
   const { t } = useI18n();
-  const { preferences } = useReadAloudPreferences();
   const { readAloudActionsMap } = usePlugins();
-
-  const displayOrder = preferences.actions.expanded.displayOrder;
 
   return (
     <ThActionsBar className={ readAloudStyles.readAloudExpandedActions } aria-label={ t("reader.readAloud.player.mediaActions") }>

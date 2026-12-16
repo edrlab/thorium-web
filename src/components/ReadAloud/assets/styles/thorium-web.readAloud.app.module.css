@@ -14,3 +14,12 @@
   max-height: 100%;
   background-color: var(--th-theme-background);
 }
+
+.topBar {
+  flex: 0 0 calc(var(--th-icon-size, 24px) * 2.5);
+  height: calc(var(--th-icon-size, 24px) * 2.5);
+  box-sizing: border-box;
+  gap: 2px;
+  touch-action: manipulation;
+  background-color: var(--th-theme-background);
+}

@@ -1,6 +1,9 @@
 "use client";
 
 export * from "./StatefulReadAloudContainer";
+export * from "./StatefulReadAloudCover";
+export * from "./StatefulReadAloudMetadata";
+export * from "./StatefulReadAloudPlaybackControls";
 export * from "./StatefulReadAloudStandalone";
 export * from "./StatefulReadAloudMediaActions";
 export * from "./StatefulReadAloudMiniPlayer";

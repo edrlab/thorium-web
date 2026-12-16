@@ -315,6 +315,14 @@ This document outlines the available styling classes and custom properties for t
 
 - `.thorium_web_readAloud_app_main` - Root container of read aloud standalone. Applied to the `<main>` element
 - `.thorium_web_readAloud_app_shell` - Inner shell container
+- `.thorium_web_readAloud_app_topBar` - Header bar
+- `.thorium_web_readAloudStandalone_wrapper` - Layout root in the compact (single-column) layout
+- `.thorium_web_readAloudStandalone_wrapperExpanded` - Layout root in the expanded (two-column) layout, activated when compact overflows
+- `.thorium_web_readAloudStandalone_expandedStart` - Inline-start column of the expanded layout
+- `.thorium_web_readAloudStandalone_expandedEnd` - Inline-end column of the expanded layout
+- `.thorium_web_readAloudStandalone_coverMetadataGroup` - Group wrapping cover and metadata when they are adjacent in the compact order
+
+The cover, metadata, playback controls and actions use the expanded player’s classes.
 
 ### Mini Player
 
@@ -379,6 +387,10 @@ In both the mini and expanded players.
 - `.thorium_web_readAloud_readAloudDialogSheet` - That sheet’s dialog, in modal and fullscreen sheets
 - `.thorium_web_readAloud_pinnedBottomBar` - Reader’s bottom bar while it holds the mini player
 - `.thorium_web_readAloud_pinnedBottomBarOffset` - Fixed-layout publication wrapper while the mini player is pinned in the layered UI
+
+### TOC Action
+
+- `.thorium_web_readAloudToc_button` - Table of contents button
 
 ### Volume Action
 

@@ -162,6 +162,8 @@ export const useNavigator = () => {
   }, [readAloudMemo, mediaMemo]);
 
   return useMemo(() => ({
+    hasVisual: !!visualMemo,
+    hasMedia: !!mediaMemo,
     get visual() {
       if (!visualMemo) throw new Error("Visual navigator not available");
       return visualMemo;

@@ -56,11 +56,17 @@ The reader’s progression, shown in the space the mini player leaves after its 
 
 ### StatefulReadAloudPlayer
 
-The expanded player: cover, title, authors, current chapter, playback controls and the expanded player’s actions (`StatefulReadAloudMediaActions`).
+The expanded player: `StatefulReadAloudCover`, `StatefulReadAloudMetadata`, `StatefulReadAloudPlaybackControls` and `StatefulReadAloudMediaActions` with `actions.expanded.displayOrder`.
+
+### StatefulReadAloudCover, StatefulReadAloudMetadata, StatefulReadAloudPlaybackControls
+
+The pieces of the expanded player and of standalone: the cover, the title, authors and current chapter, and the previous, play/pause and next buttons. They read the read aloud state themselves, so they take no props but the cover’s `ref`.
 
 ### StatefulReadAloudStandalone
 
 Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, and stores the position of each utterance read. Its settings are stored with the reader’s.
+
+It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry follows the position read.
 
 ```typescript
 interface StatefulReadAloudStandaloneProps {
@@ -78,7 +84,13 @@ interface StatefulReadAloudStandaloneProps {
 
 ### StatefulReadAloudMediaActions
 
-The expanded player’s actions bar. Renders the actions in `actions.expanded.displayOrder` from the plugin `readAloudActions` map. Keys without a component are skipped.
+A player’s actions bar. Renders the actions in `displayOrder` from the plugin `readAloudActions` map. Keys without a component are skipped.
+
+```typescript
+interface StatefulReadAloudMediaActionsProps {
+  displayOrder: string[];   // e.g. actions.expanded.displayOrder
+}
+```
 
 ## Volume Action
 
@@ -113,6 +125,16 @@ Trigger and container of the `ThReadAloudActionKeys.sleepTimer` action. They ren
 - Render a preset list or duration fields based on `settings.keys.sleepTimer.variant`
 - Show the remaining time as a badge on the button while the timer runs
 - Pause read aloud when the timer expires; the countdown runs only while it is playing
+- Disabled until read aloud has loaded, and while it is loading
+
+## TOC Action
+
+### StatefulReadAloudTocTrigger, StatefulReadAloudTocContainer
+
+Trigger and container of the `ThReadAloudActionKeys.toc` action. They render the shared [`StatefulPlaybackTocTrigger` and `StatefulPlaybackTocContainer`](../../Audio/API/Controls.md#statefulplaybacktoctrigger-statefulplaybacktoccontainer) with the read-aloud class (`.thorium_web_readAloudToc_button`).
+
+**Features:**
+- Reads from the selected entry
 - Disabled until read aloud has loaded, and while it is loading
 
 ## Reattach Action
@@ -206,7 +228,7 @@ The verbosity group: the components in `settings.verbosity.main`, and an advance
 
 ### StatefulReadAloudHighlightGroup
 
-The highlight group: the components in `settings.highlight.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
+The highlight group: the components in `settings.highlight.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`. It renders nothing without a visual navigator, as in standalone.
 
 `StatefulReadAloudHighlightGroupContainer` renders the subpanel’s components, from `subPanel`.
 

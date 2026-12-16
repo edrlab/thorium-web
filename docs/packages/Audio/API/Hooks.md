@@ -53,6 +53,16 @@ const {
 - `duration`: the seconds the running sleep timer started with, to tell which preset is selected
 - `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
 
+### usePlaybackTocAction
+
+```typescript
+const { actionKey, isDisabled, goToEntry } = usePlaybackTocAction();
+```
+
+- `actionKey`: `ThAudioActionKeys.toc` or `ThReadAloudActionKeys.toc`
+- `isDisabled`: in audio, the track is not ready or stalled; in read aloud, it has not loaded or is loading
+- `goToEntry(href, cb)`: in audio, goes to `href`; in read aloud, reads from it. Calls `cb` once there
+
 ### usePlayerLayout
 
 ```typescript

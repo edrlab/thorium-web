@@ -13,6 +13,7 @@ import { StatefulGroupWrapper } from "../../../Settings/StatefulGroupWrapper";
 
 import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { usePlugins } from "../../../Plugins/PluginProvider";
+import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
 
 import { useAppDispatch } from "@/lib/hooks";
@@ -22,6 +23,7 @@ export const StatefulReadAloudHighlightGroup = () => {
   const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { readAloudHighlightSettingsComponentsMap } = usePlugins();
+  const { hasVisual } = useNavigator();
 
   const highlightPrefs = preferences.settings.highlight;
 
@@ -30,6 +32,9 @@ export const StatefulReadAloudHighlightGroup = () => {
   const setHighlightContainer = useCallback(() => {
     dispatch(setReadAloudSettingsContainer(ThReadAloudSettingsContainerKeys.highlight));
   }, [dispatch]);
+
+  // Nothing is highlighted without the publication on screen
+  if (!hasVisual) return null;
 
   return (
     <>

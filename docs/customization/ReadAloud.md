@@ -277,7 +277,7 @@ An action opened from the expanded player can’t use `bottomSheet` at a breakpo
 
 ## Standalone
 
-Standalone is read aloud without the publication on screen (see [`listen`](../packages/Reader/ReadMe.md)). `standalone` configures its actions and layout, while its back link, docking, themes and breakpoints are the reader’s.
+Standalone is read aloud without the publication on screen (see [`listen`](../packages/Reader/ReadMe.md)). `standalone` configures its actions and layout, while its back link, docking, themes and breakpoints are the reader’s. Its settings leave out the highlight group, as nothing is highlighted.
 
 ### Actions
 

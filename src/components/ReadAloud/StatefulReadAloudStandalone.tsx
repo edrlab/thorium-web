@@ -1,28 +1,44 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import readAloudAppStyles from "./assets/styles/thorium-web.readAloud.app.module.css";
+import readAloudStandaloneStyles from "./assets/styles/thorium-web.readAloudStandalone.module.css";
+import readerHeaderStyles from "../assets/styles/thorium-web.reader.header.module.css";
+import overflowMenuStyles from "../Actions/assets/styles/thorium-web.overflow.module.css";
 
 import { Locator, Publication } from "@readium/shared";
 import { HeadlessNavigator } from "@readium/navigator";
 import { PositionStorage, ReadAloudConfig, SettingsStorage } from "../Reader/StatefulReaderWrapper";
+import { ThReadAloudStandaloneComponent } from "@/preferences/models";
 
 import { ThPlugin, ThPluginRegistry } from "../Plugins/PluginRegistry";
 import { ThPluginProvider } from "../Plugins/PluginProvider";
 import { NavigatorProvider } from "@/core/Navigator";
-import { StatefulReadAloudPlayer } from "./StatefulReadAloudPlayer";
+import { StatefulDockingWrapper } from "../Docking/StatefulDockingWrapper";
+import { StatefulPlayerHeader } from "../Playback/StatefulPlayerHeader";
+import { StatefulPlayerLayout } from "../Playback/StatefulPlayerLayout";
+import { StatefulReadAloudCover } from "./StatefulReadAloudCover";
+import { StatefulReadAloudMetadata } from "./StatefulReadAloudMetadata";
+import { StatefulReadAloudPlaybackControls } from "./StatefulReadAloudPlaybackControls";
+import { StatefulReadAloudMediaActions } from "./StatefulReadAloudMediaActions";
 
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud";
 import { useReadAloudInit, useReadAloudMetadata, useReadAloudState } from "./Hooks";
 import { usePositionStorage } from "@/hooks/usePositionStorage";
 import { useSettingsStorage } from "@/hooks/useSettingsStorage";
 import { useDocumentTitle } from "@/core/Hooks/useDocumentTitle";
+import { useTocTreeBuilder } from "@/core/Hooks/useTocTreeBuilder";
+import { useTocEntryTracking } from "../Actions/Toc/useTocEntryTracking";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 
-import { useAppDispatch } from "@/lib/hooks";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setLoading } from "@/lib/readerReducer";
 
 import { createDefaultPlugin } from "../Plugins/helpers/createDefaultPlugin";
+import classNames from "classnames";
+
+const coverMetadataGroup: [ThReadAloudStandaloneComponent, ThReadAloudStandaloneComponent] = [ThReadAloudStandaloneComponent.cover, ThReadAloudStandaloneComponent.metadata];
 
 export interface StatefulReadAloudStandaloneProps {
   profile: "epub" | "webPub";
@@ -78,6 +94,7 @@ export const StatefulReadAloudStandalone = ({
 
 const StatefulReadAloudStandaloneInner = ({ publication, localDataKey, positionStorage, readAloud, containerRefSetter }: { publication: Publication; localDataKey: string | null; positionStorage?: PositionStorage; readAloud?: ReadAloudConfig; containerRefSetter?: (el: Element | null) => void }) => {
   const dispatch = useAppDispatch();
+  const { preferences } = useReadAloudPreferences();
   const { setActive } = useReadAloudState();
   const readAloudNavigator = useReadAloudNavigator();
 
@@ -89,6 +106,22 @@ const StatefulReadAloudStandaloneInner = ({ publication, localDataKey, positionS
     return new HeadlessNavigator(publication, (stored && Locator.deserialize(stored)) ?? undefined);
   });
   const getNavigator = useCallback(() => navigator, [navigator]);
+  const getNavigatorTimeline = useCallback(() => navigator.timeline, [navigator]);
+
+  const coverRef = useRef<HTMLElement>(null);
+
+  const tocTree = useAppSelector(state => state.publication.toc?.tree);
+  const { updateCurrentTocEntry, clearCurrentTocEntry } = useTocEntryTracking(getNavigatorTimeline, tocTree);
+
+  const positionChanged = useCallback((locator: Locator) => {
+    setLocalData(locator);
+    const item = navigator.timeline.locate(locator);
+    if (item) {
+      updateCurrentTocEntry(item);
+    } else {
+      clearCurrentTocEntry();
+    }
+  }, [setLocalData, updateCurrentTocEntry, clearCurrentTocEntry, navigator]);
 
   useDocumentTitle(publication.metadata.title.getTranslation("en"));
 
@@ -97,15 +130,58 @@ const StatefulReadAloudStandaloneInner = ({ publication, localDataKey, positionS
     dispatch(setLoading(false));
   }, [setActive, dispatch]);
 
-  useReadAloudInit({ navigatorReady: true, config: readAloud, getNavigator, positionChanged: setLocalData });
+  useReadAloudInit({ navigatorReady: true, config: readAloud, getNavigator, positionChanged });
   useReadAloudMetadata(publication);
+  useTocTreeBuilder(publication, true, getNavigatorTimeline);
+
+  const { secondary } = preferences.standalone.actions;
+  const { layout } = preferences.standalone.theming;
+
+  const renderComponent = useCallback((component: ThReadAloudStandaloneComponent) => {
+    switch (component) {
+      case ThReadAloudStandaloneComponent.cover:
+        return <StatefulReadAloudCover key={ component } ref={ coverRef } />;
+      case ThReadAloudStandaloneComponent.metadata:
+        return <StatefulReadAloudMetadata key={ component } />;
+      case ThReadAloudStandaloneComponent.playbackControls:
+        return <StatefulReadAloudPlaybackControls key={ component } />;
+      case ThReadAloudStandaloneComponent.mediaActions:
+        return <StatefulReadAloudMediaActions key={ component } displayOrder={ preferences.standalone.actions.primary.displayOrder } />;
+    }
+  }, [preferences.standalone.actions.primary.displayOrder]);
 
   return (
     <NavigatorProvider readAloudNavigator={ readAloudNavigator }>
       <main className={ readAloudAppStyles.main }>
-        <div ref={ containerRefSetter } className={ readAloudAppStyles.shell }>
-          <StatefulReadAloudPlayer />
-        </div>
+        <StatefulDockingWrapper>
+          <div ref={ containerRefSetter } className={ readAloudAppStyles.shell }>
+            <StatefulPlayerHeader
+              actionKeys={ secondary.displayOrder as string[] }
+              prefs={{ ...secondary, displayOrder: secondary.displayOrder as string[] }}
+              className={ classNames(readAloudAppStyles.topBar, readerHeaderStyles.header) }
+              compounds={{
+                backLink: { className: readerHeaderStyles.backlinkWrapper },
+                actions: { className: readerHeaderStyles.actionsWrapper },
+                overflowMenu: { className: overflowMenuStyles.hint }
+              }}
+            />
+
+            <StatefulPlayerLayout
+              compact={ layout.compact.order }
+              expanded={ layout.expanded }
+              group={ coverMetadataGroup }
+              coverRef={ coverRef }
+              renderComponent={ renderComponent }
+              className={ readAloudStandaloneStyles.wrapper }
+              compounds={{
+                expanded: { className: readAloudStandaloneStyles.wrapperExpanded },
+                expandedStart: { className: readAloudStandaloneStyles.expandedStart },
+                expandedEnd: { className: readAloudStandaloneStyles.expandedEnd },
+                group: { className: readAloudStandaloneStyles.coverMetadataGroup }
+              }}
+            />
+          </div>
+        </StatefulDockingWrapper>
       </main>
     </NavigatorProvider>
   );

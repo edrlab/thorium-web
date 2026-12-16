@@ -50,6 +50,7 @@ export const useActionsPreferences = (): ActionsPreferences => {
       docking: readerCtx.preferences.docking,
       actionsKeys: {
         ...readAloudCtx?.preferences.actions.keys,
+        ...readAloudCtx?.preferences.standalone.actions.secondary.keys,
         ...readerCtx.preferences.actions.keys
       } as Record<string, ThActionsTokens | ThAudioActionsTokens>,
     };

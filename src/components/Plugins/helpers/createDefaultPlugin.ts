@@ -19,6 +19,8 @@ import { StatefulReadAloudSleepTimerContainer } from "../../ReadAloud/actions/Sl
 import { StatefulReadAloudSettingsTrigger } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsTrigger";
 import { StatefulReadAloudSettingsContainer } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsContainer";
 import { StatefulReadAloudReattachTrigger } from "../../ReadAloud/actions/Reattach/StatefulReadAloudReattachTrigger";
+import { StatefulReadAloudTocTrigger } from "../../ReadAloud/actions/Toc/StatefulReadAloudTocTrigger";
+import { StatefulReadAloudTocContainer } from "../../ReadAloud/actions/Toc/StatefulReadAloudTocContainer";
 
 import { StatefulColumns } from "../../Epub/Settings/StatefulColumns";
 import { StatefulDivinaQuality } from "../../Divina/Settings/StatefulDivinaQuality";
@@ -115,6 +117,10 @@ export const createDefaultPlugin = (): ThPlugin => {
         },
         [ThReadAloudActionKeys.reattach]: {
           Trigger: StatefulReadAloudReattachTrigger
+        },
+        [ThReadAloudActionKeys.toc]: {
+          Trigger: StatefulReadAloudTocTrigger,
+          Target: StatefulReadAloudTocContainer
         }
       },
       settings: {
