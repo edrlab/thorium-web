@@ -133,14 +133,16 @@ Thorium Web follows the [Readium Architecture](https://readium.org/architecture/
 - **Server with publications:** We need a server that can store and serve publications with a Readium Web Publication Manifest and a Positions List. The resources of the publication must be fetchable separately. This can be a simple file server or a more complex system like Google Cloud Storage.
 - **Deployment platform for Next.js app:** We need a platform to deploy the Next.js app to. This can be Cloudflare Pages, Vercel, or another platform that supports Next.js deployments. [See Next.js documentation for more information](https://nextjs.org/docs/app/building-your-application/deploying).
 
+The homepage only shows the name and version of Thorium Web unless `DEMO_PAGES_ENABLE=true` is set, in which case it lists the sample publications.
+
 The application supports two main routes for accessing publications:
 
 - `/read/[identifier]` - For accessing publications by their identifier (the list of publications is defined in `src/config/publications.ts`)
-- `/read/manifest/[manifest]` - For accessing publications via their manifest URL (must be URL-encoded). Note: This route is disabled in production by default for security reasons.
+- `/read/manifest/[manifest]` - For accessing publications via their manifest URL (must be URL-encoded). Note: This route is disabled by default for security reasons.
 
 Manifest URLs are validated against the allowed domains configured in `.env`. You can configure the allowed domains by setting `MANIFEST_ALLOWED_DOMAINS` in your environment variables.
 
-To enable the `read/manifest/[manifest]` route in production, set `MANIFEST_ROUTE_FORCE_ENABLE=true` in your environment variables.
+To enable the `read/manifest/[manifest]` route, set `MANIFEST_ROUTE_FORCE_ENABLE=true` in your environment variables.
 
 For CDN or subdirectory support, you can set `ASSET_PREFIX` to your CDN URL or subdirectory path (e.g., `https://cdn.example.com` or `/subdirectory`). This will be used as the base path for all static assets.
 
