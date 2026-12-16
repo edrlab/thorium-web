@@ -53,6 +53,14 @@ const {
 - `duration`: the seconds the running sleep timer started with, to tell which preset is selected
 - `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
 
+### usePlayerLayout
+
+```typescript
+const { isExpanded } = usePlayerLayout(wrapperRef, coverRef);
+```
+
+Whether the player switches to its expanded layout, as `StatefulPlayerLayout` does: when the content of `wrapperRef` overflows once the element in `coverRef` has shrunk down to its `min-height`. It switches back when the wrapper is taller than the compact layout needed.
+
 ### useSleepTimerCountdown
 
 Runs the sleep timer’s countdown, and pauses playback when it ends. Call it where the player is always mounted, as the sleep timer’s container is not.

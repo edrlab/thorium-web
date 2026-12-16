@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState, useMemo, useCallback, useRef, useEffect } from "react";
+import { useLayoutEffect, useState, useMemo, useCallback, useRef } from "react";
 
 import audioLayoutStyles from "./assets/styles/thorium-web.audio.app.module.css";
 import audioStyles from "./assets/styles/thorium-web.audioPlayer.module.css";
@@ -18,7 +18,8 @@ import { PositionStorage, SettingsStorage } from "../Reader/StatefulReaderWrappe
 import { ThAudioPlayerComponent } from "@/preferences/models";
 
 import { StatefulDockingWrapper } from "../Docking/StatefulDockingWrapper";
-import { StatefulPlayerHeader } from "./StatefulPlayerHeader";
+import { StatefulAudioPlayerHeader } from "./StatefulAudioPlayerHeader";
+import { StatefulPlayerLayout } from "../Playback/StatefulPlayerLayout";
 
 import { StatefulAudioCover } from "./StatefulAudioCover";
 import { StatefulAudioMetadata } from "./StatefulAudioMetadata";
@@ -66,7 +67,8 @@ import {
 } from "@/lib/playerReducer";
 
 import { createAudioDefaultPlugin } from "../Plugins/helpers/createAudioDefaultPlugin";
-import debounce from "debounce";
+
+const coverMetadataGroup: [ThAudioPlayerComponent, ThAudioPlayerComponent] = [ThAudioPlayerComponent.cover, ThAudioPlayerComponent.metadata];
 
 export interface StatefulPlayerProps {
   publication: Publication;
@@ -128,10 +130,7 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
   const profile = useAppSelector(state => state.reader.profile);
   const keyboardPeripherals = useAudioKeyboardPeripherals();
 
-  const wrapperRef = useRef<HTMLElement>(null);
   const coverSectionRef = useRef<HTMLElement>(null);
-  const compactMinHeight = useRef<number>(0);
-  const [isExpanded, setIsExpanded] = useState(false);
 
   const sleepOnTrackEnd = useAppSelector(state => state.player.sleepTimer.onTrackEnd);
   const sleepOnFragmentEnd = useAppSelector(state => state.player.sleepTimer.onFragmentEnd);
@@ -350,98 +349,31 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
     }
   }, [coverUrl, publication]);
 
-  const renderCompactComponents = useCallback(() => {
-    const coverIdx = compact.order.indexOf(ThAudioPlayerComponent.cover);
-    const metaIdx = compact.order.indexOf(ThAudioPlayerComponent.metadata);
-    const adjacent = coverIdx !== -1 && metaIdx !== -1 && Math.abs(coverIdx - metaIdx) === 1;
-
-    if (!adjacent) {
-      return compact.order.map(renderPlayerComponent);
-    }
-
-    const groupStart = Math.min(coverIdx, metaIdx);
-    const nodes: React.ReactNode[] = [];
-    for (let i = 0; i < compact.order.length; i++) {
-      if (i === groupStart) {
-        nodes.push(
-          <div key="cover-metadata-group" className={ audioStyles.coverMetadataGroup }>
-            { renderPlayerComponent(compact.order[i]) }
-            { renderPlayerComponent(compact.order[i + 1]) }
-          </div>
-        );
-        i++;
-      } else {
-        nodes.push(renderPlayerComponent(compact.order[i]));
-      }
-    }
-    return nodes;
-  }, [compact.order, renderPlayerComponent]);
-
-  useEffect(() => {
-    const el = wrapperRef.current;
-    if (!el) return;
-
-    const check = debounce(() => {
-      if (!isExpanded) {
-        const overflow = el.scrollHeight - el.clientHeight;
-        if (overflow > 0) {
-          const coverEl = coverSectionRef.current;
-          if (coverEl) {
-            const minHeight = parseFloat(getComputedStyle(coverEl).minHeight) || 0;
-            const newMaxHeight = coverEl.clientHeight - overflow;
-            if (newMaxHeight >= minHeight) {
-              el.style.setProperty("--th-layout-constraints-cover", `${ newMaxHeight }px`);
-              return;
-            }
-          }
-          el.style.removeProperty("--th-layout-constraints-cover");
-          compactMinHeight.current = el.scrollHeight;
-          setIsExpanded(true);
-        } else {
-          el.style.removeProperty("--th-layout-constraints-cover");
-        }
-      } else {
-        if (el.clientHeight > compactMinHeight.current) {
-          setIsExpanded(false);
-        }
-      }
-    }, 100);
-
-    const observer = new ResizeObserver(check);
-
-    observer.observe(el);
-    return () => {
-      check.clear();
-      observer.disconnect();
-    };
-  }, [isExpanded]);
-
   return (
     <>
     <NavigatorProvider mediaNavigator={ audioNavigator }>
       <main className={ audioLayoutStyles.main }>
         <StatefulDockingWrapper>
           <div ref={ containerRefSetter } className={ audioLayoutStyles.shell }>
-            <StatefulPlayerHeader
+            <StatefulAudioPlayerHeader
               actionKeys={ preferences.actions.secondary.displayOrder as string[] }
               actionsOrder={ preferences.actions.secondary.displayOrder as string[] }
             />
 
-            <article
-              ref={ wrapperRef }
-              className={ isExpanded ? audioStyles.audioPlayerWrapperExpanded : audioStyles.audioPlayerWrapper }
-            >
-              { isExpanded ? (
-                <>
-                  <div className={ audioStyles.audioPlayerExpandedStart }>
-                    { expanded.start.map(renderPlayerComponent) }
-                  </div>
-                  <div className={ audioStyles.audioPlayerExpandedEnd }>
-                    { expanded.end.map(renderPlayerComponent) }
-                  </div>
-                </>
-              ) : renderCompactComponents() }
-            </article>
+            <StatefulPlayerLayout
+              compact={ compact.order }
+              expanded={ expanded }
+              group={ coverMetadataGroup }
+              coverRef={ coverSectionRef }
+              renderComponent={ renderPlayerComponent }
+              className={ audioStyles.audioPlayerWrapper }
+              compounds={{
+                expanded: { className: audioStyles.audioPlayerWrapperExpanded },
+                expandedStart: { className: audioStyles.audioPlayerExpandedStart },
+                expandedEnd: { className: audioStyles.audioPlayerExpandedEnd },
+                group: { className: audioStyles.coverMetadataGroup }
+              }}
+            />
           </div>
         </StatefulDockingWrapper>
       </main>

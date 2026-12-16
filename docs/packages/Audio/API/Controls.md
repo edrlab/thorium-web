@@ -219,4 +219,42 @@ The volume, playback rate and sleep timer actions also make up the read-aloud pl
 
 In read-aloud, the sleep timer only supports durations: the end of resource and end of fragment presets have no effect there, and its default presets don’t include them.
 
+### StatefulPlayerLayout
+
+The player’s compact and expanded layouts. It renders the components of `compact` in a single column while they fit, then those of `expanded.start` and `expanded.end` in two columns. Before switching, it shrinks the element in `coverRef` down to its `min-height`, through `--th-layout-constraints-cover`.
+
+```typescript
+interface StatefulPlayerLayoutProps<T extends string> {
+  compact: T[];
+  expanded: { start: T[]; end: T[] };
+  group: [T, T];                 // Wrapped together in the compact layout when adjacent
+  coverRef: RefObject<HTMLElement | null>;
+  renderComponent: (component: T) => React.ReactNode;
+  className: string;             // The compact layout
+  compounds: {
+    expanded: { className: string };
+    expandedStart: { className: string };
+    expandedEnd: { className: string };
+    group: { className: string };
+  };
+}
+```
+
+### StatefulPlayerHeader
+
+The player’s header: the back link when `theming.header.backLink` is set, then the collapsible actions in `prefs`.
+
+```typescript
+interface StatefulPlayerHeaderProps {
+  actionKeys: string[];
+  prefs: CollapsiblePref;        // displayOrder, collapse and keys
+  className: string;
+  compounds: {
+    backLink: { className: string };
+    actions: { className: string };
+    overflowMenu: { className: string };
+  };
+}
+```
+
 See [Read Aloud](../../../customization/ReadAloud.md) for configuring them.
