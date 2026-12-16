@@ -9,7 +9,6 @@ export interface WebPubReaderStatelessCache extends WebPubStatelessCache {
   isReadAloudActive: boolean;
   isReadAloudPlaying: boolean;
   isReadAloudDetached: boolean;
-  hasMediaOverlays: boolean;
 }
 
 export const useWebPubStatelessCache = (
@@ -29,8 +28,7 @@ export const useWebPubStatelessCache = (
   zoom: number,
   isReadAloudActive: boolean,
   isReadAloudPlaying: boolean,
-  isReadAloudDetached: boolean,
-  hasMediaOverlays: boolean
+  isReadAloudDetached: boolean
 ) => {
   const settingsCache = useWebPubSettingsCache(
     fontFamily,
@@ -53,8 +51,7 @@ export const useWebPubStatelessCache = (
     settings: settingsCache.current.settings,
     isReadAloudActive,
     isReadAloudPlaying,
-    isReadAloudDetached,
-    hasMediaOverlays
+    isReadAloudDetached
   });
 
   // Update cache synchronously on every render to ensure fresh values
@@ -62,7 +59,6 @@ export const useWebPubStatelessCache = (
   cache.current.isReadAloudActive = isReadAloudActive;
   cache.current.isReadAloudPlaying = isReadAloudPlaying;
   cache.current.isReadAloudDetached = isReadAloudDetached;
-  cache.current.hasMediaOverlays = hasMediaOverlays;
 
   return cache;
 };

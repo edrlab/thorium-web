@@ -58,7 +58,7 @@ The Reader expects the following props:
 - `publication`: `Publication` — the Readium Publication object
 - `localDataKey`: `string | null` — a unique key for storing local reading data (bookmarks, positions, etc.)
 - `publicationKey`: `string | null` (optional) — the publication’s key for its settings in IndexedDB, e.g. `usePublication`’s `selfLink`
-- `positionStorage`: `PositionStorage` (optional) — an interface for persisting reading positions. In publications with media overlays, EPUB and WebPub positions also carry the CSS selector and text of the first element on screen, so listening can start from it
+- `positionStorage`: `PositionStorage` (optional) — an interface for persisting reading positions. EPUB and WebPub positions also carry the CSS selector and text of the first element on screen, so listening can start from it
 - `settingsStorage`: `SettingsStorage` (optional) — an interface for persisting each publication’s settings, instead of IndexedDB (see [SettingsStorage Interface](#settingsstorage-interface))
 - `readAloud`: `ReadAloudConfig` (optional) — factories for read aloud’s Guided Navigation provider and speech engine, and the read-aloud navigator’s configuration, for `"epub"` and `"webPub"` (see [Read Aloud](../../customization/ReadAloud.md#provider-and-engine))
 - `plugins`: `ReaderPlugins` (optional) — per-profile plugin factories (see [Plugins](#plugins))

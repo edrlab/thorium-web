@@ -203,7 +203,6 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   const isNavigationLocked = useAppSelector(state => state.readAloudPlayer.isNavigationLocked);
   const isReadAloudPlaying = useAppSelector(state => state.readAloudPlayer.status === "playing");
   const isReadAloudDetached = useAppSelector(state => state.readAloudPlayer.isDetached);
-  const hasMediaOverlays = useAppSelector(state => state.publication.hasMediaOverlays);
 
   const layoutUI = isFXL 
     ? preferences.theming.layout.ui?.fxl || ThLayoutUI.layered 
@@ -240,8 +239,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     isReadAloudActive,
     isNavigationLocked,
     isReadAloudPlaying,
-    isReadAloudDetached,
-    hasMediaOverlays
+    isReadAloudDetached
   );
 
   const atPublicationStart = useAppSelector(state => state.publication.atPublicationStart);
@@ -448,7 +446,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     positionChanged: async function (locator: Locator): Promise<void> {
       const debouncedHandleProgression = debounce(
         async () => {
-          const visible = cache.current.hasMediaOverlays ? await firstVisibleElementLocator() : undefined;
+          const visible = await firstVisibleElementLocator();
           setLocalData(withVisibleElement(locator, visible));
           updatePublicationNavigationState();
         }, 250);
