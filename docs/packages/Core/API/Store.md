@@ -145,6 +145,7 @@ interface ReadAloudSettingsReducerState {
   languageOverride: string | null;    // Local to the publication
   mediaOverlay: boolean | null;       // Local to the publication, whether its media overlays are read in place of speech
   classNames: boolean | null;         // Local to the publication, whether the authored highlight preset is picked
+  enableMediaSession: boolean | null; // Whether the browser’s media controls show and control read aloud, applied when it loads
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
@@ -160,7 +161,7 @@ interface ReadAloudSettingsReducerState {
 
 **Actions:**
 - `setReadAloudVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
-- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`: Set the matching preference
+- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudEnableMediaSession`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`: Set the matching preference
 - `setReadAloudVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
 - `setReadAloudRate`, `setReadAloudPauseDuration`, `setReadAloudAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
 - `setReadAloudUtteranceStyle`, `setReadAloudWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles

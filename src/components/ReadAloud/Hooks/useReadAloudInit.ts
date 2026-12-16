@@ -80,6 +80,7 @@ export const useReadAloudInit = ({
   const languageOverride = useAppSelector(state => state.readAloudSettings.languageOverride);
   const mediaOverlay = useAppSelector(state => state.readAloudSettings.mediaOverlay);
   const { classNames } = useReadAloudMediaOverlay();
+  const enableMediaSession = useAppSelector(state => state.readAloudSettings.enableMediaSession);
   const voiceControls = useAppSelector(state => state.readAloudPlayer.voiceControls);
   const publicationLanguage = useReadAloudLanguage();
   const voice = useMemo(() => toVoicePreference(getStoredVoices(storedVoices), publicationLanguage), [storedVoices, publicationLanguage]);
@@ -102,6 +103,7 @@ export const useReadAloudInit = ({
     languageOverride,
     mediaOverlay,
     classNames,
+    enableMediaSession,
     voiceControls,
     publicationLanguage
   );

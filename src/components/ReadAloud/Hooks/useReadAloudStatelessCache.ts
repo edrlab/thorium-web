@@ -30,6 +30,7 @@ export const useReadAloudStatelessCache = (
   languageOverride: string | null,
   mediaOverlay: boolean | null,
   classNames: boolean | null,
+  enableMediaSession: boolean | null,
   voiceControls: ReadAloudVoiceControls,
   publicationLanguage: string | undefined
 ) => {
@@ -50,7 +51,8 @@ export const useReadAloudStatelessCache = (
     voice,
     languageOverride,
     mediaOverlay,
-    classNames
+    classNames,
+    enableMediaSession
   );
 
   const cache = useRef<ReadAloudStatelessCache>({

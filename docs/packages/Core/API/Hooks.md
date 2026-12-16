@@ -367,7 +367,8 @@ function useReadAloudSettingsCache(
   voice: ReadAloudSettings["voice"] | null,
   languageOverride: string | null,
   mediaOverlay: boolean | null,
-  classNames: boolean | null
+  classNames: boolean | null,
+  enableMediaSession: boolean | null
 ): React.MutableRefObject<{ settings: ReadAloudSettingsObject }>
 ```
 
