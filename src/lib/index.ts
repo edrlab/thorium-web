@@ -3,6 +3,7 @@
 export { ThStoreProvider } from "./ThStoreProvider";
 export * from "./ThReduxPreferencesAdapter";
 export * from "./ThReduxGlobalPreferencesAdapter";
+export * from "./ThReduxReadAloudPreferencesAdapter";
 export * from "./store";
 export * from "./settingsStorageStrategies";
 export * from "./hooks";
@@ -12,6 +13,7 @@ export * from "./settingsReducer";
 export * from "./themeReducer";
 export * from "./preferencesReducer";
 export * from "./globalPreferencesReducer";
+export * from "./readAloudPreferencesReducer";
 export * from "./readerReducer";
 export * from "./webPubSettingsReducer";
 export * from "./divinaSettingsReducer";

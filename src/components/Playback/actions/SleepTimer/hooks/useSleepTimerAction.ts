@@ -4,7 +4,7 @@ import { useCallback, useContext } from "react";
 
 import { ThAudioActionKeys, ThAudioKeys, ThReadAloudActionKeys, ThReadAloudKeys, ThSettingsTimerPref, ThSettingsTimerVariant, defaultReadAloudSleepTimer } from "@/preferences/models";
 import { ThAudioPreferencesContext } from "@/preferences/ThAudioPreferencesContext";
-import { ThPreferencesContext } from "@/preferences/ThPreferencesContext";
+import { ThReadAloudPreferencesContext } from "@/preferences/ThReadAloudPreferencesContext";
 
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud/useReadAloudNavigator";
 import { usePlaybackStatus } from "../../../hooks/usePlaybackStatus";
@@ -13,11 +13,10 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setSleepTimerDuration, setSleepTimerOnFragmentEnd, setSleepTimerOnTrackEnd, setSleepTimerRemainingSeconds } from "@/lib/playerReducer";
 import { setReadAloudSleepTimer } from "@/lib/readAloudPlayerReducer";
 
-// Read aloud has no audio preferences provider, the reader's one holds its preferences instead.
 // Its sleep timer has no end of track or fragment, so those stay false and their presets are dropped.
 export const useSleepTimerAction = () => {
   const audioContext = useContext(ThAudioPreferencesContext);
-  const readerContext = useContext(ThPreferencesContext);
+  const readAloudContext = useContext(ThReadAloudPreferencesContext);
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
 
   const { isLoaded: isReadAloudLoaded } = useReadAloudNavigator();
@@ -39,7 +38,7 @@ export const useSleepTimerAction = () => {
 
   const profileConfig: ThSettingsTimerPref = isAudio && audioContext
     ? audioContext.preferences.settings.keys[ThAudioKeys.sleepTimer]
-    : readerContext?.preferences.readAloud?.settings.keys[ThReadAloudKeys.sleepTimer] ?? defaultReadAloudSleepTimer;
+    : readAloudContext?.preferences.settings.keys[ThReadAloudKeys.sleepTimer] ?? defaultReadAloudSleepTimer;
 
   const config: ThSettingsTimerPref = !isAudio && profileConfig.variant === ThSettingsTimerVariant.presetList
     ? { ...profileConfig, presets: profileConfig.presets.filter(preset => typeof preset === "number") }

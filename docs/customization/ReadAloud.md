@@ -6,18 +6,38 @@ Playback is by utterance, not by time: there is no duration, seek bar or time-ba
 
 It is configured in three places:
 
-- `actions.keys.readAloud`: the reader action that starts read aloud, and where its players show;
-- `readAloud`: the players’ own actions and the read-aloud settings;
+- `actions.keys.readAloud`, in the reader preferences: the reader action that starts read aloud, and where its players show;
+- the read aloud preferences: the players’ own actions and the read-aloud settings, see [Read Aloud Preferences](#read-aloud-preferences);
 - the reader’s `readAloud` prop: the Guided Navigation provider and speech engine, see [Provider and Engine](#provider-and-engine), and the navigator’s configuration, see [Navigator Configuration](#navigator-configuration).
+
+## Read Aloud Preferences
+
+Read aloud has its own preferences, apart from the reader’s, so that it works the same in a reader and standalone (see [`listen`](../packages/Reader/ReadMe.md)). They are a `ThReadAloudPref` object, `defaultReadAloudPreferences` by default, given to the reader in `preferences.readAloud`, or to a `ThReadAloudPreferencesProvider`. `createReadAloudPreferences` validates them (see [Validation](#validation)):
+
+```tsx
+<StatefulReaderWrapper
+  { ...props }
+  preferences={{
+    readAloud: {
+      initialPreferences: createReadAloudPreferences({
+        ...defaultReadAloudPreferences,
+        generateFromMarkup: false
+      })
+    }
+  }}
+/>
+```
+
+The paths and examples below are those of the read aloud preferences.
 
 ## What Is Read
 
 By default, read aloud reads each resource from its markup, ignoring the publication’s [Guided Navigation](https://github.com/readium/guided-navigation) document.
 
-Set `readAloud.generateFromMarkup` to `false` to read from the Guided Navigation document when the publication has one and its text can be found in the resource, and from the markup otherwise.
+Set `generateFromMarkup` to `false` to read from the Guided Navigation document when the publication has one and its text can be found in the resource, and from the markup otherwise.
 
 ```typescript
-readAloud: {
+{
   ...defaultReadAloudPreferences,
   generateFromMarkup: false
 }
@@ -29,10 +49,10 @@ It applies when read aloud starts.
 
 While read aloud is active, clicking or tapping content (text, an image…) reads from there, including in another resource than the one being read, for instance after pausing and turning pages. Presses on empty space, links and other interactive elements, or content that isn’t read, are handled as usual, so turning pages keeps working.
 
-Set `readAloud.readFromPointer` to `false` to turn this off.
+Set `readFromPointer` to `false` to turn this off.
 
 ```typescript
-readAloud: {
+{
   ...defaultReadAloudPreferences,
   readFromPointer: false
 }
@@ -44,10 +64,10 @@ It applies when read aloud starts.
 
 By default, read aloud starts from the beginning of the current resource.
 
-Set `readAloud.startInViewport` to `true` to start from the first sentence starting on screen instead, or the one going on at the top when none does. It has no effect in fixed layout.
+Set `startInViewport` to `true` to start from the first sentence starting on screen instead, or the one going on at the top when none does. It has no effect in fixed layout.
 
 ```typescript
-readAloud: {
+{
   ...defaultReadAloudPreferences,
   startInViewport: true
 }
@@ -63,10 +83,10 @@ While read aloud is active, Space pauses and resumes it instead of turning pages
 
 By default, users can scroll, turn pages and navigate while read aloud is playing. It then stops following what is read until they are back on it, or play, skip, or read from a press. Meanwhile, the reattach action shows in the players to go back to what is read.
 
-Set `readAloud.detachable` to `false` to lock navigation while read aloud is playing or loading: scrolling, swiping and links in the content, as well as page turns, the table of contents, go to position, and previous/next links in the reader. Read aloud still turns pages as it goes, and pressing content still reads from there. Everything is unlocked when read aloud is paused or stopped.
+Set `detachable` to `false` to lock navigation while read aloud is playing or loading: scrolling, swiping and links in the content, as well as page turns, the table of contents, go to position, and previous/next links in the reader. Read aloud still turns pages as it goes, and pressing content still reads from there. Everything is unlocked when read aloud is paused or stopped.
 
 ```typescript
-readAloud: {
+{
   ...defaultReadAloudPreferences,
   detachable: false
 }
@@ -78,10 +98,10 @@ It applies when read aloud starts.
 
 By default, the screen is kept awake while read aloud is playing in a reader, where the browser grants a screen wake lock. `StatefulReadAloudStandalone` displays no text, so it lets the screen turn off.
 
-Set `readAloud.keepAwake` to `false` to let the screen turn off as usual:
+Set `keepAwake` to `false` to let the screen turn off as usual:
 
 ```typescript
-readAloud: {
+{
   ...defaultReadAloudPreferences,
   keepAwake: false
 }
@@ -215,35 +235,33 @@ The full player is docked at the end by default, and its slot is [reserved](./Do
 
 ## Player Actions
 
-`readAloud.actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings` and `reattach`.
+`actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings` and `reattach`.
 
 The mini player and the expanded player each have their own display order, and share the same `keys`:
 
 ```typescript
-readAloud: {
-  actions: {
-    miniPlayer: {
-      displayOrder: [
-        ThReadAloudActionKeys.reattach,
-        ThReadAloudActionKeys.settings
-      ],
-      collapse: true
-    },
-    expanded: {
-      displayOrder: [
-        ThReadAloudActionKeys.reattach,
-        ThReadAloudActionKeys.volume,
-        ThReadAloudActionKeys.sleepTimer,
-        ThReadAloudActionKeys.settings
-      ]
-    },
-    keys: {
-      [ThReadAloudActionKeys.volume]: defaultReadAloudVolumeAction,
-      [ThReadAloudActionKeys.rate]: defaultReadAloudRateAction,
-      [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
-      [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
-      [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction
-    }
+actions: {
+  miniPlayer: {
+    displayOrder: [
+      ThReadAloudActionKeys.reattach,
+      ThReadAloudActionKeys.settings
+    ],
+    collapse: true
+  },
+  expanded: {
+    displayOrder: [
+      ThReadAloudActionKeys.reattach,
+      ThReadAloudActionKeys.volume,
+      ThReadAloudActionKeys.sleepTimer,
+      ThReadAloudActionKeys.settings
+    ]
+  },
+  keys: {
+    [ThReadAloudActionKeys.volume]: defaultReadAloudVolumeAction,
+    [ThReadAloudActionKeys.rate]: defaultReadAloudRateAction,
+    [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
+    [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
+    [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction
   }
 }
 ```
@@ -258,22 +276,20 @@ An action opened from the expanded player can’t use `bottomSheet` at a breakpo
 
 ## Settings
 
-`readAloud.settings` configures the settings. Use enum `ThReadAloudKeys` to reference them.
+`settings` configures the settings. Use enum `ThReadAloudKeys` to reference them.
 
 ### Display Order
 
 The `order` array controls which settings are shown, and in what order:
 
 ```typescript
-readAloud: {
-  settings: {
-    order: [
-      ThReadAloudKeys.voiceGroup,
-      ThReadAloudKeys.prosodyGroup,
-      ThReadAloudKeys.highlightGroup,
-      ThReadAloudKeys.verbosityGroup
-    ]
-  }
+settings: {
+  order: [
+    ThReadAloudKeys.voiceGroup,
+    ThReadAloudKeys.prosodyGroup,
+    ThReadAloudKeys.highlightGroup,
+    ThReadAloudKeys.verbosityGroup
+  ]
 }
 ```
 
@@ -300,20 +316,18 @@ The range is limited to what the TS-Toolkit supports. `pauseDuration` is in mill
 For instance:
 
 ```typescript
-readAloud: {
-  settings: {
-    keys: {
-      [ThReadAloudKeys.rate]: {
-        variant: ThSettingsRangeVariant.sliderWithPresets,
-        range: [0.5, 3],
-        step: 0.05,
-        placeholder: ThSettingsRangePlaceholder.range,
-        presets: [0.75, 1, 1.25, 1.5, 2]
-      },
-      [ThReadAloudKeys.sleepTimer]: {
-        variant: ThSettingsTimerVariant.presetList,
-        presets: [15, 30, 45, 60, 90]
-      }
+settings: {
+  keys: {
+    [ThReadAloudKeys.rate]: {
+      variant: ThSettingsRangeVariant.sliderWithPresets,
+      range: [0.5, 3],
+      step: 0.05,
+      placeholder: ThSettingsRangePlaceholder.range,
+      presets: [0.75, 1, 1.25, 1.5, 2]
+    },
+    [ThReadAloudKeys.sleepTimer]: {
+      variant: ThSettingsTimerVariant.presetList,
+      presets: [15, 30, 45, 60, 90]
     }
   }
 }
@@ -321,7 +335,7 @@ readAloud: {
 
 ### Voice
 
-`readAloud.settings.voice` configures the voice group, like the [text group](./Settings.md#text-optional). Use enum `ThReadAloudVoiceKeys` to reference its components:
+`settings.voice` configures the voice group, like the [text group](./Settings.md#text-optional). Use enum `ThReadAloudVoiceKeys` to reference its components:
 
 - `voice`: a list of the voices for the publication’s main language, sorted by the TS-Toolkit. When the publication has media overlays, it starts with “Prerecorded voice”, picked by default, which reads them in place of speech. The choice is stored for the publication only;
 - `additionalVoices`: a collapsed “Additional languages” section with a list of voices for each other language of the publication, rendered only when its metadata declares several. Content in a language without a voice chosen is spoken with one the navigator picks;
@@ -336,27 +350,25 @@ Its options are the same as the highlight group’s, without presets:
 - `header`: the header of the subpanel, from enum `ThSheetHeaderVariant`. Defaults to `previous`, a back button.
 
 ```typescript
-readAloud: {
-  settings: {
-    voice: {
-      header: ThSheetHeaderVariant.previous,
-      main: [ThReadAloudVoiceKeys.voice],
-      subPanel: [
-        ThReadAloudVoiceKeys.languageOverride,
-        ThReadAloudVoiceKeys.voice,
-        ThReadAloudVoiceKeys.additionalVoices,
-        ThReadAloudVoiceKeys.volume,
-        ThReadAloudVoiceKeys.pitch,
-        ThReadAloudVoiceKeys.language
-      ]
-    }
+settings: {
+  voice: {
+    header: ThSheetHeaderVariant.previous,
+    main: [ThReadAloudVoiceKeys.voice],
+    subPanel: [
+      ThReadAloudVoiceKeys.languageOverride,
+      ThReadAloudVoiceKeys.voice,
+      ThReadAloudVoiceKeys.additionalVoices,
+      ThReadAloudVoiceKeys.volume,
+      ThReadAloudVoiceKeys.pitch,
+      ThReadAloudVoiceKeys.language
+    ]
   }
 }
 ```
 
 ### Highlight
 
-`readAloud.settings.highlight` configures the highlight group, like the [spacing group](./Settings.md#spacing-optional). Use enum `ThReadAloudHighlightKeys` to reference its components: `highlightPresets`, `utteranceStyle`, `wordStyle` and `keepCentered`.
+`settings.highlight` configures the highlight group, like the [spacing group](./Settings.md#spacing-optional). Use enum `ThReadAloudHighlightKeys` to reference its components: `highlightPresets`, `utteranceStyle`, `wordStyle` and `keepCentered`.
 
 - `main`: the components shown in the settings’ main panel. Defaults to the presets.
 - `subPanel`: the components shown in the highlight subpanel, opened with the group’s advanced button. Defaults to the presets, the sentence and word styles, then keeping the sentence centered. Set it to `null` to remove the subpanel.
@@ -377,44 +389,42 @@ Presets set the sentence and word styles, using enum `ThReadAloudHighlightPreset
 A preset needs word boundaries when, without its word style, it highlights nothing or matches another preset. With the defaults, these are `sentenceAndWord` and `word`. They are hidden when no voice for the publication’s language reports word boundaries, e.g. on Android, and disabled when the current voice doesn’t. Media overlays always offer them, their text ranges being highlighted as words.
 
 ```typescript
-readAloud: {
-  settings: {
-    highlight: {
-      header: ThSheetHeaderVariant.previous,
-      main: [ThReadAloudHighlightKeys.highlightPresets],
-      subPanel: [
-        ThReadAloudHighlightKeys.highlightPresets,
-        ThReadAloudHighlightKeys.utteranceStyle,
-        ThReadAloudHighlightKeys.wordStyle,
-        ThReadAloudHighlightKeys.keepCentered
+settings: {
+  highlight: {
+    header: ThSheetHeaderVariant.previous,
+    main: [ThReadAloudHighlightKeys.highlightPresets],
+    subPanel: [
+      ThReadAloudHighlightKeys.highlightPresets,
+      ThReadAloudHighlightKeys.utteranceStyle,
+      ThReadAloudHighlightKeys.wordStyle,
+      ThReadAloudHighlightKeys.keepCentered
+    ],
+    presets: {
+      order: [
+        ThReadAloudHighlightPresetKeys.authored,
+        ThReadAloudHighlightPresetKeys.sentenceAndWord,
+        ThReadAloudHighlightPresetKeys.sentence,
+        ThReadAloudHighlightPresetKeys.word,
+        ThReadAloudHighlightPresetKeys.mask,
+        ThReadAloudHighlightPresetKeys.none,
+        ThReadAloudHighlightPresetKeys.custom
       ],
-      presets: {
-        order: [
-          ThReadAloudHighlightPresetKeys.authored,
-          ThReadAloudHighlightPresetKeys.sentenceAndWord,
-          ThReadAloudHighlightPresetKeys.sentence,
-          ThReadAloudHighlightPresetKeys.word,
-          ThReadAloudHighlightPresetKeys.mask,
-          ThReadAloudHighlightPresetKeys.none,
-          ThReadAloudHighlightPresetKeys.custom
-        ],
-        keys: {
-          [ThReadAloudHighlightPresetKeys.sentenceAndWord]: {
-            utteranceStyle: { type: DecorationStyleType.Highlight },
-            wordStyle: { type: DecorationStyleType.Highlight }
-          },
-          [ThReadAloudHighlightPresetKeys.sentence]: {
-            utteranceStyle: { type: DecorationStyleType.Highlight },
-            wordStyle: false
-          },
-          [ThReadAloudHighlightPresetKeys.word]: {
-            utteranceStyle: false,
-            wordStyle: { type: DecorationStyleType.Highlight }
-          },
-          [ThReadAloudHighlightPresetKeys.mask]: {
-            utteranceStyle: { type: DecorationStyleType.Mask },
-            wordStyle: { type: DecorationStyleType.Highlight }
-          }
+      keys: {
+        [ThReadAloudHighlightPresetKeys.sentenceAndWord]: {
+          utteranceStyle: { type: DecorationStyleType.Highlight },
+          wordStyle: { type: DecorationStyleType.Highlight }
+        },
+        [ThReadAloudHighlightPresetKeys.sentence]: {
+          utteranceStyle: { type: DecorationStyleType.Highlight },
+          wordStyle: false
+        },
+        [ThReadAloudHighlightPresetKeys.word]: {
+          utteranceStyle: false,
+          wordStyle: { type: DecorationStyleType.Highlight }
+        },
+        [ThReadAloudHighlightPresetKeys.mask]: {
+          utteranceStyle: { type: DecorationStyleType.Mask },
+          wordStyle: { type: DecorationStyleType.Highlight }
         }
       }
     }
@@ -446,23 +456,21 @@ A highlight theme declares its colors for every reading theme, since the same hi
 Nothing is computed: a word outline on a highlighted sentence takes `word.line.onFill`, a word highlight on an underlined sentence `word.fill.onLine`, so that the sentence’s line stays visible on it.
 
 ```typescript
-readAloud: {
-  settings: {
-    highlight: {
-      themes: {
-        default: ThReadAloudHighlightThemeKeys.default,
-        keys: {
-          [ThReadAloudHighlightThemeKeys.default]: {
-            [ThThemeKeys.light]: {
-              utterance: { fill: "#fff44f", line: "#eb66a0", text: "#ba517f", mask: "#ffffff99" },
-              word: {
-                fill: { onPage: "#ff6fae", onFill: "#ff6fae", onLine: "#fff44f", onText: "#fff44f" },
-                line: { onPage: "#389fc2", onFill: "#3493b4", onLine: "#389fc2", onText: "#389fc2" },
-                text: { onPage: "#2d7f9c", onFill: "#29748e", onLine: "#2d7f9c", onText: "#2d7f9c" }
-              }
-            },
-            // ... every other reading theme
-          }
+settings: {
+  highlight: {
+    themes: {
+      default: ThReadAloudHighlightThemeKeys.default,
+      keys: {
+        [ThReadAloudHighlightThemeKeys.default]: {
+          [ThThemeKeys.light]: {
+            utterance: { fill: "#fff44f", line: "#eb66a0", text: "#ba517f", mask: "#ffffff99" },
+            word: {
+              fill: { onPage: "#ff6fae", onFill: "#ff6fae", onLine: "#fff44f", onText: "#fff44f" },
+              line: { onPage: "#389fc2", onFill: "#3493b4", onLine: "#389fc2", onText: "#389fc2" },
+              text: { onPage: "#2d7f9c", onFill: "#29748e", onLine: "#2d7f9c", onText: "#2d7f9c" }
+            }
+          },
+          // ... every other reading theme
         }
       }
     }
@@ -478,7 +486,7 @@ The default highlight theme is built from highlighter inks, and its colors are g
 
 ### Prosody
 
-`readAloud.settings.prosody` configures the prosody group, like the highlight group. Use enum `ThReadAloudProsodyKeys` to reference its components:
+`settings.prosody` configures the prosody group, like the highlight group. Use enum `ThReadAloudProsodyKeys` to reference its components:
 
 - `prosodyPresets`: the prosody presets;
 - `rate`, `pauseDuration`: ranges, see [Keys](#keys);
@@ -502,37 +510,35 @@ Presets set the rate, pause duration and auto pause, using enum `ThReadAloudPros
 A value a preset leaves out uses the TS-Toolkit’s default. An auto pause of `spread` pauses after the pages on screen in fixed layout, one or two, and after each sentence otherwise. A preset pausing after each page or spread is disabled in scroll mode.
 
 ```typescript
-readAloud: {
-  settings: {
-    prosody: {
-      header: ThSheetHeaderVariant.previous,
-      main: [ThReadAloudProsodyKeys.prosodyPresets],
-      subPanel: [
-        ThReadAloudProsodyKeys.prosodyPresets,
-        ThReadAloudProsodyKeys.rate,
-        ThReadAloudProsodyKeys.pauseDuration,
-        ThReadAloudProsodyKeys.autoPause
+settings: {
+  prosody: {
+    header: ThSheetHeaderVariant.previous,
+    main: [ThReadAloudProsodyKeys.prosodyPresets],
+    subPanel: [
+      ThReadAloudProsodyKeys.prosodyPresets,
+      ThReadAloudProsodyKeys.rate,
+      ThReadAloudProsodyKeys.pauseDuration,
+      ThReadAloudProsodyKeys.autoPause
+    ],
+    presets: {
+      order: [
+        ThReadAloudProsodyPresetKeys.default,
+        ThReadAloudProsodyPresetKeys.slow,
+        ThReadAloudProsodyPresetKeys.fast,
+        ThReadAloudProsodyPresetKeys.autoPause,
+        ThReadAloudProsodyPresetKeys.custom
       ],
-      presets: {
-        order: [
-          ThReadAloudProsodyPresetKeys.default,
-          ThReadAloudProsodyPresetKeys.slow,
-          ThReadAloudProsodyPresetKeys.fast,
-          ThReadAloudProsodyPresetKeys.autoPause,
-          ThReadAloudProsodyPresetKeys.custom
-        ],
-        keys: {
-          [ThReadAloudProsodyPresetKeys.slow]: {
-            rate: 0.85,
-            pauseDuration: 500
-          },
-          [ThReadAloudProsodyPresetKeys.fast]: {
-            rate: 1.25,
-            pauseDuration: 150
-          },
-          [ThReadAloudProsodyPresetKeys.autoPause]: {
-            autoPause: ReadAloudAutoPause.spread
-          }
+      keys: {
+        [ThReadAloudProsodyPresetKeys.slow]: {
+          rate: 0.85,
+          pauseDuration: 500
+        },
+        [ThReadAloudProsodyPresetKeys.fast]: {
+          rate: 1.25,
+          pauseDuration: 150
+        },
+        [ThReadAloudProsodyPresetKeys.autoPause]: {
+          autoPause: ReadAloudAutoPause.spread
         }
       }
     }
@@ -544,7 +550,7 @@ The presets are only applied when `prosodyGroup` is in `order` and `prosodyPrese
 
 ### Verbosity
 
-`readAloud.settings.verbosity` configures the verbosity group, like the voice group. Use enum `ThReadAloudVerbosityKeys` to reference its components:
+`settings.verbosity` configures the verbosity group, like the voice group. Use enum `ThReadAloudVerbosityKeys` to reference its components:
 
 - `verbosity`: what is read, e.g. whether asides, figures, images or tables are, and how content is announced from its role, such as figures, chapters or headings. Its values are the TS-Toolkit’s verbosity presets, and aren’t configurable. It is kept separately for reflowable and fixed-layout publications, like the reading theme. It defaults to `none`, and the TS-Toolkit’s `custom` isn’t offered;
 - `notes`: whether notes are read never, where they are referenced, or after the sentence referencing them, after by default;
@@ -562,45 +568,42 @@ Its options are the same as the voice group’s:
 - `header`: the header of the subpanel, from enum `ThSheetHeaderVariant`. Defaults to `previous`, a back button.
 
 ```typescript
-readAloud: {
-  settings: {
-    verbosity: {
-      header: ThSheetHeaderVariant.previous,
-      main: [ThReadAloudVerbosityKeys.verbosity],
-      subPanel: [
-        ThReadAloudVerbosityKeys.verbosity,
-        ThReadAloudVerbosityKeys.abbreviations,
-        ThReadAloudVerbosityKeys.notes,
-        ThReadAloudVerbosityKeys.glossary,
-        ThReadAloudVerbosityKeys.bibliography,
-        ThReadAloudVerbosityKeys.pageBreaks
-      ]
-    }
+settings: {
+  verbosity: {
+    header: ThSheetHeaderVariant.previous,
+    main: [ThReadAloudVerbosityKeys.verbosity],
+    subPanel: [
+      ThReadAloudVerbosityKeys.verbosity,
+      ThReadAloudVerbosityKeys.abbreviations,
+      ThReadAloudVerbosityKeys.notes,
+      ThReadAloudVerbosityKeys.glossary,
+      ThReadAloudVerbosityKeys.bibliography,
+      ThReadAloudVerbosityKeys.pageBreaks
+    ]
   }
 }
 ```
 
 ## Validation
 
-`createPreferences` warns, without throwing, when:
+`createReadAloudPreferences` warns, without throwing, when:
 
-- a key in either `displayOrder` has no entry in `readAloud.actions.keys`;
+- a key in either `displayOrder` has no entry in `actions.keys`;
 - a preset in `highlight.presets.order` has no entry in its `keys`, except `none` and `custom`;
 - a preset in `prosody.presets.order` has no entry in its `keys`, except `default` and `custom`;
 - `highlight.themes.default` has no entry in `highlight.themes.keys`;
-- a reading theme in `theming.themes.reflowOrder` or `fxlOrder` has no entry in a highlight theme, except `auto`;
 - a range preset can’t be reached with its `range` and `step`.
 
 ## Extending Read Aloud
 
 Read aloud accepts custom actions and settings, declared with the `readAloudAction`, `readAloud`, `readAloudVoice`, `readAloudHighlight`, `readAloudProsody` and `readAloudVerbosity` customizable keys (see [Custom Action Keys](./HandlingPreferences.md#custom-action-keys)).
 
-- **Actions:** add your key to the display order of either player, configure its tokens in `readAloud.actions.keys`, and register its Trigger/Target pair in the `readAloudActions` map of a plugin.
-- **Settings:** add your key to `readAloud.settings.order`, and register its component in the `settings` map of a plugin. Its entry in `readAloud.settings.keys` is typed as a range setting. Its value lives in your own state, as the `readAloudSettings` slice only holds built-in preferences.
-- **Voice components:** add your key to `readAloud.settings.voice.main` or `subPanel`, and register its component with `type: "readAloudVoice"`. Registering under one of the `ThReadAloudVoiceKeys` replaces the built-in component.
-- **Highlight components:** add your key to `readAloud.settings.highlight.main` or `subPanel`, and register its component with `type: "readAloudHighlight"`. A preset can set a value for it in `highlight.presets.keys`. Registering under one of the `ThReadAloudHighlightKeys` replaces the built-in component.
-- **Prosody components:** add your key to `readAloud.settings.prosody.main` or `subPanel`, and register its component with `type: "readAloudProsody"`. A preset can set a value for it in `prosody.presets.keys`. Registering under one of the `ThReadAloudProsodyKeys` replaces the built-in component.
-- **Verbosity components:** add your key to `readAloud.settings.verbosity.main` or `subPanel`, and register its component with `type: "readAloudVerbosity"`. Registering under one of the `ThReadAloudVerbosityKeys` replaces the built-in component.
+- **Actions:** add your key to the display order of either player, configure its tokens in `actions.keys`, and register its Trigger/Target pair in the `readAloudActions` map of a plugin.
+- **Settings:** add your key to `settings.order`, and register its component in the `settings` map of a plugin. Its entry in `settings.keys` is typed as a range setting. Its value lives in your own state, as the `readAloudSettings` slice only holds built-in preferences.
+- **Voice components:** add your key to `settings.voice.main` or `subPanel`, and register its component with `type: "readAloudVoice"`. Registering under one of the `ThReadAloudVoiceKeys` replaces the built-in component.
+- **Highlight components:** add your key to `settings.highlight.main` or `subPanel`, and register its component with `type: "readAloudHighlight"`. A preset can set a value for it in `highlight.presets.keys`. Registering under one of the `ThReadAloudHighlightKeys` replaces the built-in component.
+- **Prosody components:** add your key to `settings.prosody.main` or `subPanel`, and register its component with `type: "readAloudProsody"`. A preset can set a value for it in `prosody.presets.keys`. Registering under one of the `ThReadAloudProsodyKeys` replaces the built-in component.
+- **Verbosity components:** add your key to `settings.verbosity.main` or `subPanel`, and register its component with `type: "readAloudVerbosity"`. Registering under one of the `ThReadAloudVerbosityKeys` replaces the built-in component.
 
 ```typescript
 {

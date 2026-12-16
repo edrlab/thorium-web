@@ -454,13 +454,6 @@ interface PreferencesReducerState {
     hideOnForwardScroll?: boolean;
     showOnBackwardScroll?: boolean;
   };
-  readAloud?: {
-    generateFromMarkup?: boolean;
-    readFromPointer?: boolean;
-    detachable?: boolean;
-    startInViewport?: boolean;
-    keepAwake?: boolean;
-  };
 }
 ```
 
@@ -470,7 +463,6 @@ interface PreferencesReducerState {
 - `setUI`: Update UI settings
 - `setScrollAffordances`: Configure scroll behavior
 - `setPaginatedAffordance`: Update paginated affordance settings
-- `setReadAloud`: Update read-aloud runtime preferences (generateFromMarkup, readFromPointer, detachable, startInViewport, keepAwake)
 - `updateFromPreferences`: Bulk update from a preferences object
 
 > [!NOTE]
@@ -491,6 +483,27 @@ interface GlobalPreferencesReducerState {
 - `setLocale`: Set the UI locale (`string | undefined`). Unsupported locales should be validated by `createGlobalPreferences` before dispatching.
 
 The locale is persisted to `localStorage` alongside the rest of the app state. Use `StatefulGlobalPreferencesProvider` to wire it automatically, or dispatch `setLocale` directly.
+
+### ReadAloudPreferences Reducer
+
+Manages read aloud’s runtime preferences independently of reader preferences.
+
+**State Interface:**
+```typescript
+interface ReadAloudPreferencesReducerState {
+  generateFromMarkup?: boolean;
+  readFromPointer?: boolean;
+  detachable?: boolean;
+  startInViewport?: boolean;
+  keepAwake?: boolean;
+}
+```
+
+**Actions:**
+- `setReadAloud`: Set one of them, with payload `{ key, value }`
+- `updateFromPreferences`: Bulk update from a read aloud preferences object
+
+They are persisted to `localStorage` alongside the rest of the app state. Use `StatefulReadAloudPreferencesProvider` to wire them automatically.
 
 ### DivinaSettings Reducer
 

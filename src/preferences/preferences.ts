@@ -18,7 +18,6 @@ import {
   ThActionsTokens,
   ThFontFamilyPref,
   ThSettingsRangePrefRequired,
-  ThSettingsRangeVariant,
   ThSettingsRadioPref,
   ThSettingsChoicesPref,
   I18nValue,
@@ -41,13 +40,12 @@ import {
   ThReadAloudProsodyPresetKeys,
   ThReadAloudVoiceKeys,
   ThReadAloudVerbosityKeys,
-  ThAudioActionsTokens,
   ThSettingsTimerPref,
 } from "./models";
 import { DivinaQuality, ExperimentKey, ReadAloudAutoPause } from "@readium/navigator";
 import { ThCollapsibility } from "@/core/Components/Actions/hooks/useCollapsibility";
 import { ContentProtectionConfig } from "./models/protection";
-import { validateObjectKeys } from "./helpers";
+import { validateObjectKeys, validateRangePresets } from "./helpers";
 
 export type CustomizableKeys = {
   action?: string;
@@ -248,32 +246,6 @@ export type ThReadAloudSettingsKeyTypes<K extends CustomizableKeys = DefaultKeys
     : {}
 );
 
-export interface ThReadAloudPref<K extends CustomizableKeys = DefaultKeys> {
-  generateFromMarkup: boolean;
-  readFromPointer: boolean;
-  detachable: boolean;
-  startInViewport: boolean;
-  keepAwake: boolean;
-  actions: {
-    miniPlayer: {
-      displayOrder: Array<ReadAloudActionKey<K>>;
-      collapse: ThCollapsibility;
-    };
-    expanded: {
-      displayOrder: Array<ReadAloudActionKey<K>>;
-    };
-    keys: Record<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>;
-  };
-  settings: {
-    order: Array<ReadAloudSettingsKey<K>>;
-    keys: ThReadAloudSettingsKeyTypes<K>;
-    voice: ThSettingsGroupPref<ReadAloudVoiceSettingsKey<K>>;
-    highlight: ThSettingsGroupPref<ReadAloudHighlightSettingsKey<K>> & { presets?: ThReadAloudHighlightPresets<K>; themes?: ThReadAloudHighlightThemes<K> };
-    prosody: ThSettingsGroupPref<ReadAloudProsodySettingsKey<K>> & { presets?: ThReadAloudProsodyPresets<K> };
-    verbosity: ThSettingsGroupPref<ReadAloudVerbositySettingsKey<K>>;
-  };
-}
-
 export type ThSettingsKeyTypes<K extends CustomizableKeys = DefaultKeys> = {
   [ThSettingsKeys.fontFamily]: ThFontFamilyPref;
   [ThSettingsKeys.letterSpacing]: ThSettingsRangePrefRequired;
@@ -408,7 +380,6 @@ export interface ThPreferences<K extends CustomizableKeys = {}> {
     }
   };
   actions: ThActionsPref<K>;
-  readAloud: ThReadAloudPref<K>;
   shortcuts: ThShortcutsPref;
   docking: ThDockingPref<ThDockingKeys>;
   settings: {
@@ -444,18 +415,6 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
     );
   }
 
-  // Validate read aloud actions
-  if (params.readAloud?.actions?.keys) {
-    validateObjectKeys<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>(
-      [
-        params.readAloud.actions.miniPlayer.displayOrder,
-        params.readAloud.actions.expanded.displayOrder
-      ],
-      params.readAloud.actions.keys as Record<string, ThAudioActionsTokens | ThActionsTokens>,
-      "readAloud.actions"
-    );
-  }
-
   // Validate themes
   if (params.theming?.themes) {
     validateObjectKeys<ThemeKey<K> | "auto", ThemeTokens>(
@@ -466,51 +425,6 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
       params.theming.themes.keys as Record<string, ThemeTokens>,
       "theming.themes",
       "auto" // Special case for themes
-    );
-  }
-
-  // Validate read aloud highlight themes, each declaring every reading theme
-  if (params.readAloud?.settings?.highlight?.themes) {
-    const highlightThemes = params.readAloud.settings.highlight.themes;
-    validateObjectKeys<string, ThReadAloudHighlightTheme<K>>(
-      [[highlightThemes.default]],
-      highlightThemes.keys,
-      "readAloud.settings.highlight.themes"
-    );
-
-    if (params.theming?.themes) {
-      const readingThemesOrders = [
-        params.theming.themes.reflowOrder as Array<ThemeKey<K> | "auto">,
-        params.theming.themes.fxlOrder as Array<ThemeKey<K> | "auto">,
-      ];
-      Object.entries(highlightThemes.keys).forEach(([key, highlightTheme]) => {
-        validateObjectKeys<ThemeKey<K> | "auto", ThReadAloudHighlightColors>(
-          readingThemesOrders,
-          highlightTheme as Record<string, ThReadAloudHighlightColors>,
-          `readAloud.settings.highlight.themes.keys.${ key }`,
-          "auto"
-        );
-      });
-    }
-  }
-
-  // Validate read aloud highlight presets
-  if (params.readAloud?.settings?.highlight?.presets) {
-    validateObjectKeys<ThReadAloudHighlightPresetKeys, ThReadAloudHighlightPreset>(
-      [params.readAloud.settings.highlight.presets.order],
-      params.readAloud.settings.highlight.presets.keys as Record<string, ThReadAloudHighlightPreset>,
-      "readAloud.settings.highlight.presets",
-      ["authored", "none", "custom"]
-    );
-  }
-
-  // Validate read aloud prosody presets
-  if (params.readAloud?.settings?.prosody?.presets) {
-    validateObjectKeys<ThReadAloudProsodyPresetKeys, ThReadAloudProsodyPreset>(
-      [params.readAloud.settings.prosody.presets.order],
-      params.readAloud.settings.prosody.presets.keys as Record<string, ThReadAloudProsodyPreset>,
-      "readAloud.settings.prosody.presets",
-      ["default", "custom"]
     );
   }
 
@@ -649,31 +563,9 @@ export const createPreferences = <K extends CustomizableKeys = {}>(
     });
   }
 
-  // Validate sliderWithPresets presets are reachable given range and step
-  const validateRangePresets = (pref: ThSettingsRangePrefRequired, context: string): void => {
-    if (pref.variant !== ThSettingsRangeVariant.sliderWithPresets || !pref.presets?.length) return;
-    const [min, max] = [Math.min(...pref.range), Math.max(...pref.range)];
-    const step = pref.step;
-    const tolerance = step * 1e-9;
-    const invalid = pref.presets.filter(p => {
-      if (p < min || p > max) return true;
-      const offset = (p - min) / step;
-      return Math.abs(offset - Math.round(offset)) > tolerance;
-    });
-    if (invalid.length > 0) {
-      console.warn(`${ context }: presets [${ invalid.join(", ") }] are not reachable with range=[${ min }, ${ max }] and step=${ step }.`);
-    }
-  };
-
   Object.entries(params.settings?.keys ?? {}).forEach(([key, pref]) => {
     if (pref && typeof pref === "object" && "variant" in pref) {
       validateRangePresets(pref as ThSettingsRangePrefRequired, `settings.keys.${ key }`);
-    }
-  });
-
-  Object.entries(params.readAloud?.settings?.keys ?? {}).forEach(([key, pref]) => {
-    if (pref && typeof pref === "object" && "variant" in pref && "range" in pref) {
-      validateRangePresets(pref as ThSettingsRangePrefRequired, `readAloud.settings.keys.${ key }`);
     }
   });
 

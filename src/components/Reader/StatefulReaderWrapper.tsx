@@ -8,6 +8,7 @@ import { usePreferences } from "@/preferences/hooks/usePreferences";
 import { useAudioPreferences } from "@/preferences/hooks/useAudioPreferences";
 import { ThAudioPreferencesProvider } from "@/preferences/ThAudioPreferencesProvider";
 import { ThPreferencesProvider } from "@/preferences/ThPreferencesProvider";
+import { ThReadAloudPreferencesProvider } from "@/preferences/ThReadAloudPreferencesProvider";
 import { ThI18nProvider } from "@/i18n/ThI18nProvider";
 
 import { useAppSelector, useAppDispatch } from "@/lib/hooks";
@@ -38,6 +39,8 @@ import { StatefulLoader } from "@/components/Misc";
 import { ThPreferences, CustomizableKeys } from "@/preferences/preferences";
 import { ThAudioPreferences } from "@/preferences/audioPreferences";
 import { ThPreferencesAdapter } from "@/preferences/adapters/ThPreferencesAdapter";
+import { ThReadAloudPreferencesAdapter } from "@/preferences/adapters/ThReadAloudPreferencesAdapter";
+import { ThReadAloudPref } from "@/preferences/readAloudPreferences";
 import { ThAudioPreferencesAdapter } from "@/preferences/adapters/ThAudioPreferencesAdapter";
 import { InitOptions } from "i18next";
 
@@ -140,7 +143,13 @@ export interface ReaderComponentProps<
   resolveCoverUrl?: ThCoverUrlResolver;
   preferences?: P extends "audio"
     ? { initialPreferences?: ThAudioPreferences<K>; adapter?: ThAudioPreferencesAdapter<K> }
-    : P extends "epub" | "webPub" | "divina"
+    : P extends "epub" | "webPub"
+    ? {
+        initialPreferences?: ThPreferences<K>;
+        adapter?: ThPreferencesAdapter<K>;
+        readAloud?: { initialPreferences?: ThReadAloudPref<K>; adapter?: ThReadAloudPreferencesAdapter<K> };
+      }
+    : P extends "divina"
     ? { initialPreferences?: ThPreferences<K>; adapter?: ThPreferencesAdapter<K> }
     : never;
 }
@@ -186,6 +195,8 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
     );
   }
 
+  const readAloudPreferences = (preferences as ReaderComponentProps<"epub" | "webPub", any>["preferences"])?.readAloud;
+
   return (
     <ThCoverUrlResolverContext.Provider value={ resolveCoverUrl }>
       <ThPreferencesProvider
@@ -193,11 +204,16 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
         initialPreferences={ preferences?.initialPreferences as ThPreferences<any> | undefined }
         adapter={ preferences?.adapter as ThPreferencesAdapter<any> | undefined }
       >
-        <ThI18nProvider { ...i18nOptions }>
-          <StatefulLoader isLoading={ isLoading ?? false }>
-            <StatefulReaderContent profile={ profile } { ...props } listen={ listen } coverUrl={ coverUrl } plugins={ resolvedPlugins } />
-          </StatefulLoader>
-        </ThI18nProvider>
+        <ThReadAloudPreferencesProvider
+          initialPreferences={ readAloudPreferences?.initialPreferences as ThReadAloudPref<any> | undefined }
+          adapter={ readAloudPreferences?.adapter as ThReadAloudPreferencesAdapter<any> | undefined }
+        >
+          <ThI18nProvider { ...i18nOptions }>
+            <StatefulLoader isLoading={ isLoading ?? false }>
+              <StatefulReaderContent profile={ profile } { ...props } listen={ listen } coverUrl={ coverUrl } plugins={ resolvedPlugins } />
+            </StatefulLoader>
+          </ThI18nProvider>
+        </ThReadAloudPreferencesProvider>
       </ThPreferencesProvider>
     </ThCoverUrlResolverContext.Provider>
   );

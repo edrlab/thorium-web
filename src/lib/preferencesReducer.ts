@@ -43,14 +43,6 @@ export interface UIChangePayload {
   }
 }
 
-export interface ReadAloudChangePayload {
-  type: string;
-  payload: {
-    key: "generateFromMarkup" | "readFromPointer" | "detachable" | "startInViewport" | "keepAwake";
-    value: boolean;
-  }
-}
-
 export interface PaginatedAffordanceProperties {
   default?: ThPaginatedAffordancePrefValue;
   breakpoints?: {
@@ -88,13 +80,6 @@ export interface PreferencesReducerState {
     toggleOnMiddlePointer?: Array<"tap" | "click">;
     hideOnForwardScroll?: boolean;
     showOnBackwardScroll?: boolean;
-  };
-  readAloud?: {
-    generateFromMarkup?: boolean;
-    readFromPointer?: boolean;
-    detachable?: boolean;
-    startInViewport?: boolean;
-    keepAwake?: boolean;
   };
 }
 
@@ -159,13 +144,6 @@ export const preferencesSlice = createSlice({
         }
       };
     },
-    setReadAloud: (state, action: ReadAloudChangePayload) => {
-      const { key, value } = action.payload;
-      state.readAloud = {
-        ...state.readAloud,
-        [key]: value
-      };
-    },
     updateFromPreferences(state, action: PayloadAction<ThPreferences<CustomizableKeys>>) {
       const prefs = action.payload;
       return mapPreferencesToState(prefs);
@@ -180,7 +158,6 @@ export const {
   setUI,
   setScrollAffordances,
   setPaginatedAffordance,
-  setReadAloud,
   updateFromPreferences
 } = preferencesSlice.actions;
 

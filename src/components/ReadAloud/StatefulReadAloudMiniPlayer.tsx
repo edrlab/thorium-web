@@ -21,7 +21,7 @@ import { StatefulPlayPauseButton } from "../Playback/controls/StatefulPlayPauseB
 import { StatefulSkipForwardButton } from "../Playback/controls/StatefulSkipForwardButton";
 
 import { useNavigator } from "@/core/Navigator";
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useSharedPreferences } from "@/preferences/hooks/useSharedPreferences";
 import { usePlugins } from "@/components/Plugins/PluginProvider";
 import { useReadAloudLanguage } from "./Hooks/useReadAloudLanguage";
@@ -52,13 +52,13 @@ export const StatefulReadAloudMiniPlayer = ({
   const isLoading = useAppSelector(state => state.readAloudPlayer.status === "loading");
   const { setActive, setExpanded } = useReadAloudState();
   const miniPlayerType = useReadAloudMiniPlayerType();
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { theming } = useSharedPreferences();
   const { readAloudActionsMap } = usePlugins();
   const resolveCoverUrl = useCoverUrlResolver();
 
-  const miniPlayerActions = preferences.readAloud.actions.miniPlayer;
-  const actionsKeys = preferences.readAloud.actions.keys;
+  const miniPlayerActions = preferences.actions.miniPlayer;
+  const actionsKeys = preferences.actions.keys;
 
   // The metadata follows the publication's script, not its reading progression, so vertical CJK stays ltr
   const metadataDir = scriptMode === "rtl" ? "rtl" : "ltr";

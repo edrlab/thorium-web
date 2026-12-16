@@ -10,7 +10,6 @@ import {
   ThActionsTokens,
   ThAudioActionsTokens,
   ThSettingsRangePrefRequired,
-  ThSettingsRangeVariant,
   ThSettingsTimerPref,
   ThBackLinkPref,
   ThDockingPref,
@@ -28,7 +27,7 @@ import {
   ThSheetSizeConstraintKeys,
   ThShortcutsPref
   } from "./preferences";
-import { validateObjectKeys } from "./helpers";
+import { validateObjectKeys, validateRangePresets } from "./helpers";
 
 export type AudioCustomizableKeys = {
   audioAction?: string;
@@ -189,23 +188,6 @@ export interface ThAudioPreferences<K extends AudioCustomizableKeys = {}> {
 }
 
 // Validation 
-
-const validateRangePresets = (pref: ThSettingsRangePrefRequired, context: string): void => {
-  if (pref.variant !== ThSettingsRangeVariant.sliderWithPresets || !pref.presets?.length) return;
-  const [min, max] = [Math.min(...pref.range), Math.max(...pref.range)];
-  const step = pref.step;
-  const tolerance = step * 1e-9;
-  const invalid = pref.presets.filter(p => {
-    if (p < min || p > max) return true;
-    const offset = (p - min) / step;
-    return Math.abs(offset - Math.round(offset)) > tolerance;
-  });
-  if (invalid.length > 0) {
-    console.warn(
-      `${ context }: presets [${ invalid.join(", ") }] are not reachable with range=[${ min }, ${ max }] and step=${ step }.`
-    );
-  }
-};
 
 export const createAudioPreferences = <K extends AudioCustomizableKeys = {}>(
   params: ThAudioPreferences<K>

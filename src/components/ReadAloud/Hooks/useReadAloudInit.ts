@@ -86,7 +86,7 @@ export const useReadAloudInit = ({
     voiceControls,
     publicationLanguage
   );
-  const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake } = useReadAloudPreferences();
+  const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake } = useReadAloudPreferences().preferences;
 
   const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting } = useReadAloudNavigator();
 

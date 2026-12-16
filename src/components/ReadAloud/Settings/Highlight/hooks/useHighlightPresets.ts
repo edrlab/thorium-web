@@ -18,6 +18,7 @@ import { ThColorScheme } from "@/core/Hooks/useColorScheme";
 import { getPreferenceKey } from "../../../../Settings/helpers/settingsKeyMapping";
 
 import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud/useReadAloudNavigator";
 import { useReadAloudMediaOverlay } from "../../../Hooks/useReadAloudMediaOverlay";
 
@@ -99,6 +100,7 @@ const isSameStyle = (a: ThReadAloudHighlightPreset[ThReadAloudHighlightKeys.utte
  */
 export const useHighlightPresets = () => {
   const { preferences } = usePreferences();
+  const { preferences: readAloudPreferences } = useReadAloudPreferences();
   const { isLoaded, submitPreferences } = useReadAloudNavigator();
 
   const profile = useAppSelector(state => state.reader.profile);
@@ -115,7 +117,7 @@ export const useHighlightPresets = () => {
   const wordStylePrefKey = getPreferenceKey(ThReadAloudKeys.wordStyle, "readAloud");
   const classNamesPrefKey = getPreferenceKey(ThReadAloudKeys.classNames, "readAloud");
 
-  const highlightPrefs = preferences.readAloud.settings.highlight;
+  const highlightPrefs = readAloudPreferences.settings.highlight;
   const presets = highlightPrefs?.presets ?? defaultReadAloudHighlightPresets;
   const highlightThemes: ThReadAloudHighlightThemes = highlightPrefs?.themes ?? defaultReadAloudHighlightThemes;
 
@@ -123,10 +125,10 @@ export const useHighlightPresets = () => {
 
   // Unlike spacing, styles always start from a preset so that the highlight theme colors them
   const shouldApplyPresets = useMemo(() => {
-    if (!preferences.readAloud.settings.order.includes(ThReadAloudKeys.highlightGroup)) return false;
+    if (!readAloudPreferences.settings.order.includes(ThReadAloudKeys.highlightGroup)) return false;
     const groupKeys = [...(highlightPrefs?.main ?? []), ...(highlightPrefs?.subPanel ?? [])];
     return groupKeys.includes(ThReadAloudHighlightKeys.highlightPresets);
-  }, [preferences.readAloud.settings.order, highlightPrefs]);
+  }, [readAloudPreferences.settings.order, highlightPrefs]);
 
   const hasCustomizableStyles = useMemo(() => {
     const subPanel = highlightPrefs?.subPanel ?? [];

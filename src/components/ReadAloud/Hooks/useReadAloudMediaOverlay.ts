@@ -3,14 +3,14 @@
 import { defaultReadAloudHighlightPresets, ThReadAloudHighlightPresetKeys } from "@/preferences/models";
 import { readAloudDefaults } from "../helpers/readAloudDefaults";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 
 import { useAppSelector } from "@/lib/hooks";
 
 // Whether the publication's media overlays can be read, and are read in place of speech
 // Their class names are offered by the authored highlight preset, for fixed layout only
 export const useReadAloudMediaOverlay = () => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const profile = useAppSelector(state => state.reader.profile);
   const isFXL = useAppSelector(state => state.publication.isFXL);
   const isAvailable = useAppSelector(state => state.publication.hasMediaOverlays);
@@ -18,7 +18,7 @@ export const useReadAloudMediaOverlay = () => {
   const mediaOverlay = useAppSelector(state => state.readAloudSettings.mediaOverlay);
   const classNames = useAppSelector(state => state.readAloudSettings.classNames);
 
-  const presetsOrder = preferences.readAloud.settings.highlight?.presets?.order ?? defaultReadAloudHighlightPresets.order;
+  const presetsOrder = preferences.settings.highlight?.presets?.order ?? defaultReadAloudHighlightPresets.order;
   const hasClassNames = isAvailable && hasActiveClass && profile === "epub" && isFXL
     && presetsOrder.includes(ThReadAloudHighlightPresetKeys.authored);
 

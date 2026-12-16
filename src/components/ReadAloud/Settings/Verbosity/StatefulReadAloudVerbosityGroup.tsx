@@ -11,7 +11,7 @@ import {
 
 import { StatefulGroupWrapper } from "../../../Settings/StatefulGroupWrapper";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { usePlugins } from "../../../Plugins/PluginProvider";
 import { useI18n } from "@/i18n/useI18n";
 
@@ -19,11 +19,11 @@ import { useAppDispatch } from "@/lib/hooks";
 import { setReadAloudSettingsContainer } from "@/lib/readAloudPlayerReducer";
 
 export const StatefulReadAloudVerbosityGroup = () => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { readAloudVerbositySettingsComponentsMap } = usePlugins();
 
-  const verbosityPrefs = preferences.readAloud.settings.verbosity;
+  const verbosityPrefs = preferences.settings.verbosity;
 
   const dispatch = useAppDispatch();
 
@@ -54,10 +54,10 @@ export const StatefulReadAloudVerbosityGroup = () => {
 }
 
 export const StatefulReadAloudVerbosityGroupContainer = () => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { readAloudVerbositySettingsComponentsMap } = usePlugins();
 
-  const subPanel = preferences.readAloud.settings.verbosity?.subPanel ?? defaultReadAloudVerbositySubpanel;
+  const subPanel = preferences.settings.verbosity?.subPanel ?? defaultReadAloudVerbositySubpanel;
 
   return(
     <>

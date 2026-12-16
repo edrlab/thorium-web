@@ -11,7 +11,7 @@ import {
 
 import { StatefulGroupWrapper } from "../../../Settings/StatefulGroupWrapper";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { usePlugins } from "../../../Plugins/PluginProvider";
 import { useI18n } from "@/i18n/useI18n";
 
@@ -19,11 +19,11 @@ import { useAppDispatch } from "@/lib/hooks";
 import { setReadAloudSettingsContainer } from "@/lib/readAloudPlayerReducer";
 
 export const StatefulReadAloudVoiceGroup = () => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { readAloudVoiceSettingsComponentsMap } = usePlugins();
 
-  const voicePrefs = preferences.readAloud.settings.voice;
+  const voicePrefs = preferences.settings.voice;
 
   const dispatch = useAppDispatch();
 
@@ -54,10 +54,10 @@ export const StatefulReadAloudVoiceGroup = () => {
 }
 
 export const StatefulReadAloudVoiceGroupContainer = () => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { readAloudVoiceSettingsComponentsMap } = usePlugins();
 
-  const subPanel = preferences.readAloud.settings.voice?.subPanel ?? defaultReadAloudVoiceSubpanel;
+  const subPanel = preferences.settings.voice?.subPanel ?? defaultReadAloudVoiceSubpanel;
 
   return(
     <>

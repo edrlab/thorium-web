@@ -69,7 +69,8 @@ The Reader expects the following props:
 - `audioMseLoaderFactory`: `AudioMseLoaderFactory` (optional, audio only) — when provided, media reaches the playback element through Media Source Extensions: the navigator creates one loader per track with this factory, and the loader does all the fetching. Use it for EME-encrypted audio, which browsers poorly support through `src`
 - `preferences`: (optional) — profile-specific preferences to pass to the underlying provider. The shape depends on `profile`:
   - For `"audio"`: `{ initialPreferences?: ThAudioPreferences; adapter?: ThAudioPreferencesAdapter }`
-  - For `"epub"` / `"webPub"` / `"divina"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter }`
+  - For `"epub"` / `"webPub"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter; readAloud?: { initialPreferences?: ThReadAloudPref; adapter?: ThReadAloudPreferencesAdapter } }`. `readAloud` is passed to `ThReadAloudPreferencesProvider` (see [Read Aloud Preferences](../../customization/ReadAloud.md#read-aloud-preferences))
+  - For `"divina"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter }`
 
 ```tsx
 import { createAudioPreferences, createPreferences } from "@edrlab/thorium-web/core/preferences";

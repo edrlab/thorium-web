@@ -4,6 +4,7 @@ import { useContext, useMemo } from "react";
 import { ThActionsTokens, ThAudioActionsTokens, ThDockingKeys, ThDockingPref } from "../models";
 import { ThAudioPreferencesContext } from "../ThAudioPreferencesContext";
 import { ThPreferencesContext } from "../ThPreferencesContext";
+import { ThReadAloudPreferencesContext } from "../ThReadAloudPreferencesContext";
 
 export interface ActionsPreferences {
   docking: ThDockingPref<ThDockingKeys>;
@@ -27,6 +28,7 @@ export interface AudioActionsPreferences {
 export const useActionsPreferences = (): ActionsPreferences => {
   const audioCtx = useContext(ThAudioPreferencesContext);
   const readerCtx = useContext(ThPreferencesContext);
+  const readAloudCtx = useContext(ThReadAloudPreferencesContext);
 
   const audioPrimaryKeys = audioCtx?.preferences.actions.primary.keys;
   const audioSecondaryKeys = audioCtx?.preferences.actions.secondary.keys;
@@ -47,11 +49,11 @@ export const useActionsPreferences = (): ActionsPreferences => {
     return {
       docking: readerCtx.preferences.docking,
       actionsKeys: {
-        ...readerCtx.preferences.readAloud?.actions.keys,
+        ...readAloudCtx?.preferences.actions.keys,
         ...readerCtx.preferences.actions.keys
       } as Record<string, ThActionsTokens | ThAudioActionsTokens>,
     };
-  }, [readerCtx]);
+  }, [readerCtx, readAloudCtx]);
 
   if (audioResult) return audioResult;
   if (readerResult) return readerResult;

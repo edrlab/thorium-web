@@ -4,6 +4,8 @@ This document details the Read Aloud components, which read EPUB and WebPub publ
 
 They rely on the read-aloud navigator (see [Read Aloud Navigator Hook](../../Core/API/Hooks.md#read-aloud-navigator-hook)), which loads after the reader. Until it has loaded, `useNavigator().readAloud` is `null` and controls depending on it are disabled.
 
+They read the read aloud preferences through `useReadAloudPreferences`, so they must be rendered within a `ThReadAloudPreferencesProvider`, which the reader wrapper renders. Preference paths below are those of the read aloud preferences.
+
 For configuration, see the [Read Aloud customization doc](../../../customization/ReadAloud.md).
 
 ## Action
@@ -39,7 +41,7 @@ The mini player, in place of the progression in the reader’s bottom bar: the m
 
 **Features:**
 - Expand and close buttons, and the actions, are toolbars navigated with arrow keys
-- Renders the actions in `readAloud.actions.miniPlayer.displayOrder`, collapsing them into an overflow menu per `readAloud.actions.miniPlayer.collapse`
+- Renders the actions in `actions.miniPlayer.displayOrder`, collapsing them into an overflow menu per `actions.miniPlayer.collapse`
 - When narrower than 480px, only the cover shows, the title and chapter staying available to assistive technologies
 - Pressing the title or the expand button expands the player
 - A region landmark named “Read aloud”, whatever its type
@@ -76,7 +78,7 @@ interface StatefulReadAloudStandaloneProps {
 
 ### StatefulReadAloudMediaActions
 
-The expanded player’s actions bar. Renders the actions in `readAloud.actions.expanded.displayOrder` from the plugin `readAloudActions` map. Keys without a component are skipped.
+The expanded player’s actions bar. Renders the actions in `actions.expanded.displayOrder` from the plugin `readAloudActions` map. Keys without a component are skipped.
 
 ## Volume Action
 
@@ -85,7 +87,7 @@ The expanded player’s actions bar. Renders the actions in `readAloud.actions.e
 Trigger and container of the `ThReadAloudActionKeys.volume` action. They render the shared [`StatefulVolumeTrigger` and `StatefulVolumeContainer`](../../Audio/API/Controls.md#statefulvolumetrigger-statefulvolumecontainer) with the read-aloud classes (`.thorium_web_readAloudVolume_*`).
 
 **Features:**
-- Read the range from `readAloud.settings.keys.volume` and the range the voice supports
+- Read the range from `settings.keys.volume` and the range the voice supports
 - Disabled until read aloud has loaded, and while it is loading
 - The slider is vertical in popovers, horizontal in other sheets
 
@@ -97,8 +99,8 @@ Trigger and container of the `ThReadAloudActionKeys.rate` action. They render th
 
 **Features:**
 - Show the current rate as a label on the button, e.g. `1.5×`
-- Render a slider, slider with presets, or number field based on `readAloud.settings.keys.rate.variant`
-- Read the range from `readAloud.settings.keys.rate` and the range the voice supports
+- Render a slider, slider with presets, or number field based on `settings.keys.rate.variant`
+- Read the range from `settings.keys.rate` and the range the voice supports
 - Disabled until read aloud has loaded, while it is loading, and when the voice can’t change its rate
 
 ## Sleep Timer Action
@@ -108,7 +110,7 @@ Trigger and container of the `ThReadAloudActionKeys.rate` action. They render th
 Trigger and container of the `ThReadAloudActionKeys.sleepTimer` action. They render the shared [`StatefulSleepTimerTrigger` and `StatefulSleepTimerContainer`](../../Audio/API/Controls.md#statefulsleeptimertrigger-statefulsleeptimercontainer) with the read-aloud classes (`.thorium_web_readAloudSleepTimer_*`).
 
 **Features:**
-- Render a preset list or duration fields based on `readAloud.settings.keys.sleepTimer.variant`
+- Render a preset list or duration fields based on `settings.keys.sleepTimer.variant`
 - Show the remaining time as a badge on the button while the timer runs
 - Pause read aloud when the timer expires; the countdown runs only while it is playing
 - Disabled until read aloud has loaded, and while it is loading
@@ -138,7 +140,7 @@ The read-aloud settings.
 - `placement`: Popover placement, `"top"` by default
 
 **Features:**
-- Renders the settings in `readAloud.settings.order`
+- Renders the settings in `settings.order`
 - Leaves out the components of the voice, highlight, prosody and verbosity groups, which render them themselves
 - Switches to the voice, highlight, prosody or verbosity subpanel, with a back button in its header; Escape returns to the main panel
 - In popover and modal sheets, subpanels take the main panel’s height, scrolling when taller, so the header stays in place
@@ -162,7 +164,7 @@ The dropdown both are built with, for one `language` with its `label`. Voices ar
 
 ### StatefulReadAloudRate, StatefulReadAloudPitch, StatefulReadAloudVolume, StatefulReadAloudPauseDuration
 
-Range settings, rendered according to their `variant` in `readAloud.settings.keys`. Their range is limited to what the TS-Toolkit supports, and they show the navigator’s value until the user sets one. Rate and pitch are disabled when the current voice doesn’t support changing them.
+Range settings, rendered according to their `variant` in `settings.keys`. Their range is limited to what the TS-Toolkit supports, and they show the navigator’s value until the user sets one. Rate and pitch are disabled when the current voice doesn’t support changing them.
 
 ### StatefulReadAloudAutoPause, StatefulReadAloudLanguage
 
@@ -192,25 +194,25 @@ A switch keeping the sentence being read in the middle of the screen when scroll
 
 ### StatefulReadAloudVoiceGroup
 
-The voice group: the components in `readAloud.settings.voice.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
+The voice group: the components in `settings.voice.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
 
 `StatefulReadAloudVoiceGroupContainer` renders the subpanel’s components, from `subPanel`.
 
 ### StatefulReadAloudVerbosityGroup
 
-The verbosity group: the components in `readAloud.settings.verbosity.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
+The verbosity group: the components in `settings.verbosity.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
 
 `StatefulReadAloudVerbosityGroupContainer` renders the subpanel’s components, from `subPanel`.
 
 ### StatefulReadAloudHighlightGroup
 
-The highlight group: the components in `readAloud.settings.highlight.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
+The highlight group: the components in `settings.highlight.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
 
 `StatefulReadAloudHighlightGroupContainer` renders the subpanel’s components, from `subPanel`.
 
 ### StatefulReadAloudHighlightPresets
 
-A radio group of the highlight presets in `readAloud.settings.highlight.presets.order`, with icons. Custom is hidden when the subpanel has no style components.
+A radio group of the highlight presets in `settings.highlight.presets.order`, with icons. Custom is hidden when the subpanel has no style components.
 
 Presets that need word boundaries are hidden when no voice for the publication’s language reports them, and disabled when the current voice doesn’t. A hidden preset that is selected shows as the preset it matches without the word.
 
@@ -222,13 +224,13 @@ Changing a style switches the highlight presets to custom.
 
 ### StatefulReadAloudProsodyGroup
 
-The prosody group: the components in `readAloud.settings.prosody.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
+The prosody group: the components in `settings.prosody.main`, and an advanced button opening the subpanel when `subPanel` isn’t `null`.
 
 `StatefulReadAloudProsodyGroupContainer` renders the subpanel’s components, from `subPanel`.
 
 ### StatefulReadAloudProsodyPresets
 
-A radio group of the prosody presets in `readAloud.settings.prosody.presets.order`, with icons. Custom is hidden when the subpanel has no prosody components. Presets pausing after each page or spread are disabled in scroll mode.
+A radio group of the prosody presets in `settings.prosody.presets.order`, with icons. Custom is hidden when the subpanel has no prosody components. Presets pausing after each page or spread are disabled in scroll mode.
 
 Changing the rate, pause duration or auto pause, including from the rate action, switches the prosody presets to custom.
 

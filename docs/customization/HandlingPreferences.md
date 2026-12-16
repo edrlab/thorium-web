@@ -1,9 +1,10 @@
 # Handling Preferences
 
-Thorium Web has two preference layers:
+Thorium Web has three preference layers:
 
 - **Global preferences** — app-level settings that apply regardless of which reader is active. Currently owns `locale`, from which UI direction is derived automatically.
 - **Reader preferences** — reader-specific settings (typography, theming, actions, etc.) passed to `ThPreferencesProvider` or `ThAudioPreferencesProvider`.
+- **Read aloud preferences** — read aloud’s actions and settings, passed to `ThReadAloudPreferencesProvider`, or with the reader’s `preferences.readAloud`, in a reader or standalone. See the [Read Aloud doc](./ReadAloud.md#read-aloud-preferences).
 
 ---
 
@@ -187,14 +188,14 @@ const prefs = createPreferences<MyKeys>({
 });
 ```
 
-Read-aloud has its own customizable keys, declared the same way:
+Read-aloud has its own customizable keys, declared the same way. They type the read aloud preferences:
 
-- `readAloudAction`: actions of the read-aloud player, added to `readAloud.actions` and rendered through the plugin `readAloudActions` map;
-- `readAloud`: read-aloud settings, added to `readAloud.settings`. Their `keys` entries are typed as range settings;
-- `readAloudVoice`: components of the voice group, added to `readAloud.settings.voice`, like `text` and `spacing`;
-- `readAloudHighlight`: components of the highlight group, added to `readAloud.settings.highlight`, like `text` and `spacing`;
-- `readAloudProsody`: components of the prosody group, added to `readAloud.settings.prosody`, like `text` and `spacing`;
-- `readAloudVerbosity`: components of the verbosity group, added to `readAloud.settings.verbosity`, like `text` and `spacing`.
+- `readAloudAction`: actions of the read-aloud player, added to `actions` and rendered through the plugin `readAloudActions` map;
+- `readAloud`: read-aloud settings, added to `settings`. Their `keys` entries are typed as range settings;
+- `readAloudVoice`: components of the voice group, added to `settings.voice`, like `text` and `spacing`;
+- `readAloudHighlight`: components of the highlight group, added to `settings.highlight`, like `text` and `spacing`;
+- `readAloudProsody`: components of the prosody group, added to `settings.prosody`, like `text` and `spacing`;
+- `readAloudVerbosity`: components of the verbosity group, added to `settings.verbosity`, like `text` and `spacing`.
 
 ```typescript
 type MyKeys = {

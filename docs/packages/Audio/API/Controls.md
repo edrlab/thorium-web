@@ -215,7 +215,7 @@ interface StatefulAudioTocActionProps {
 The volume, playback rate and sleep timer actions also make up the read-aloud player’s actions, and the playback buttons its controls, styled with read-aloud classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
 
 - **In the audio player** (`ThAudioPreferencesProvider`): audio preferences, the audio navigator and the `audioSettings` / `player` state, as described above.
-- **In a reader** (`ThPreferencesProvider`): `preferences.readAloud`, the read-aloud navigator and the `readAloudSettings` / `readAloudPlayer` state. They are disabled until read-aloud has loaded, and the playback rate also when the current voice can’t change its rate.
+- **With read aloud** (`ThReadAloudPreferencesProvider`): its preferences, the read-aloud navigator and the `readAloudSettings` / `readAloudPlayer` state. They are disabled until read-aloud has loaded, and the playback rate also when the current voice can’t change its rate.
 
 In read-aloud, the sleep timer only supports durations: the end of resource and end of fragment presets have no effect there, and its default presets don’t include them.
 
