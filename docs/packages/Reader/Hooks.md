@@ -20,7 +20,6 @@ interface UsePublicationOptions {
   url: string;
   onError?: (error: ProcessedError) => void;
   fetcher?: Fetcher;
-  listen?: boolean;
 }
 ```
 
@@ -34,7 +33,6 @@ interface UsePublicationReturn {
   manifest: object | null;
   selfLink: string | null;
   localDataKey: string | null;
-  mediaOverlays: MediaOverlays | null;
   profile: "epub" | "webPub" | "audio" | "divina" | null;
   isRTL: boolean;
   isFXL: boolean;
@@ -47,8 +45,6 @@ A new `url` loads its publication and discards any load still in progress. Until
 Once the new manifest is parsed, the publication store is reset before the new publication's values are set, so none of the previous publication's values remain.
 
 Profile is detected from `conformsTo` in the manifest metadata — `"audio"` for audiobooks, `"divina"` for Divina, `"epub"` for EPUB, `"webPub"` for everything else.
-
-With `listen`, a publication with media overlays opens as the audiobook of their audio, with the `"audio"` profile, and `mediaOverlays` returns them to pass to the reader, which then shares positions with reading. A publication without them opens as usual, with `mediaOverlays` `null`.
 
 For `"divina"`, it also sets `isManifestScrolled` in the publication store when the manifest declares `layout: "scrolled"`, and synthesizes one position per reading order image when the manifest has no positions list.
 
@@ -119,16 +115,6 @@ const { setLocalData, getLocalData, localData } = usePositionStorage(localDataKe
 - `setLocalData`: `(locator: Locator | null) => void`
 - `getLocalData`: `() => Locator | null`
 - `localData`: `Locator | null` — the current stored position
-
-### useMediaOverlayPositionStorage
-
-Stores the positions of the audiobook made from media overlays as the text of their clips, so the EPUB and WebPub readers restore where listening stopped, and listening starts where reading stopped. The audio player uses it when it's given `mediaOverlays`.
-
-```typescript
-const { ready, positionStorage } = useMediaOverlayPositionStorage(mediaOverlays, localDataKey, positionStorage);
-```
-
-The stored position, from reading or listening, is resolved to its clip with `MediaOverlays.clipFor()`, and the player starts at that clip's audio. `ready` is `false` until then. Each position the player reports is stored as the text of its clip. Without `mediaOverlays`, it returns the given `positionStorage` and is ready at once.
 
 ### useSettingsStorage
 

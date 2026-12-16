@@ -396,7 +396,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
-  useReadAloudInit({ navigatorReady, config: readAloud, getVisualNavigator: webPubNavigator.getInstance });
+  useReadAloudInit({ navigatorReady, config: readAloud, getNavigator: webPubNavigator.getInstance });
   useReadAloudMetadata(publication);
 
   return (

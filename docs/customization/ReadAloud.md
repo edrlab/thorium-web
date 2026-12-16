@@ -76,7 +76,7 @@ It applies when read aloud starts.
 
 ## Keeping the Screen Awake
 
-By default, the screen is kept awake while read aloud is playing, where the browser grants a screen wake lock.
+By default, the screen is kept awake while read aloud is playing in a reader, where the browser grants a screen wake lock. `StatefulReadAloudStandalone` displays no text, so it lets the screen turn off.
 
 Set `readAloud.keepAwake` to `false` to let the screen turn off as usual:
 

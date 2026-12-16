@@ -56,6 +56,24 @@ The reader’s progression, shown in the space the mini player leaves after its 
 
 The expanded player: cover, title, authors, current chapter, playback controls and the expanded player’s actions (`StatefulReadAloudMediaActions`).
 
+### StatefulReadAloudStandalone
+
+Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, and stores the position of each utterance read. Its settings are stored with the reader’s.
+
+```typescript
+interface StatefulReadAloudStandaloneProps {
+  profile: "epub" | "webPub";
+  publication: Publication;
+  localDataKey: string | null;
+  plugins?: ThPlugin[];
+  positionStorage?: PositionStorage;
+  publicationKey?: string | null;
+  settingsStorage?: SettingsStorage;
+  readAloud?: ReadAloudConfig;
+  containerRefSetter?: (el: Element | null) => void;
+}
+```
+
 ### StatefulReadAloudMediaActions
 
 The expanded player’s actions bar. Renders the actions in `readAloud.actions.expanded.displayOrder` from the plugin `readAloudActions` map. Keys without a component are skipped.
@@ -218,13 +236,14 @@ Changing the rate, pause duration or auto pause, including from the rate action,
 
 ### useReadAloudInit
 
-Manages the read-aloud navigator for a reader. The EPUB and WebPub readers call it once their visual navigator is set up.
+Manages the read-aloud navigator for a reader or standalone. The EPUB and WebPub readers call it once their visual navigator is set up, `StatefulReadAloudStandalone` with a `HeadlessNavigator`.
 
 ```typescript
 function useReadAloudInit(props: {
   navigatorReady: boolean;
   config?: ReadAloudConfig; // The reader’s readAloud prop
-  getVisualNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null; // e.g. useEpubNavigator().getInstance
+  getNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null; // e.g. useEpubNavigator().getInstance
+  positionChanged?: (locator: Locator) => void; // Called with the locator of each utterance read
 }): void
 ```
 

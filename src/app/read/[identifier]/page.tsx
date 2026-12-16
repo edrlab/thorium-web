@@ -55,11 +55,9 @@ export default function BookPage({ params, searchParams }: Props) {
     publication, 
     profile,
     selfLink,
-    localDataKey,
-    mediaOverlays
+    localDataKey
   } = usePublication({
     url: manifestUrl,
-    listen,
     onError: (error) => {
       console.error("Publication loading error:", error);
     }
@@ -82,7 +80,7 @@ export default function BookPage({ params, searchParams }: Props) {
           profile={ profile }
           publication={ publication }
           localDataKey={ localDataKey }
-          mediaOverlays={ mediaOverlays ?? undefined }
+          listen={ listen }
           publicationKey={ selfLink }
           isLoading={ isLoading || publicationLoading }
           resolveCoverUrl={ proxyCoverUrl }

@@ -19,6 +19,13 @@ const books = [
     rendition: "Reflowable EPUB"
   },
   {
+    title: "Moby Dick (Listen)",
+    author: "Herman Melville",
+    cover: "/images/MobyDick.jpg",
+    url: "/read/moby-dick?listen",
+    rendition: "Listen, Text to Speech"
+  },
+  {
     title: "The House of the Seven Gables",
     author: "Nathaniel Hawthorne",
     cover: "/images/TheHouseOfTheSevenGables.jpg",
@@ -51,7 +58,7 @@ const books = [
     author: "H. G. Wells",
     cover: "/images/TheIslandOfDoctorMoreau.jpg",
     url: "/read/the-island-of-doctor-moreau?listen",
-    rendition: "Audiobook from Media Overlays"
+    rendition: "Listen, Media Overlays"
   },
   {
     title: "Bella the Dragon",

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef } from "react";
 
-import { getVoiceId, IReadAloudDefaults, MediaOverlays, PublicationGuidedNavigationProvider, ReadAloudListeners, ReadiumSpeechPlaybackEngine, ReadiumSpeechVoice } from "@readium/navigator";
+import { Locator } from "@readium/shared";
+import { getVoiceId, HeadlessNavigator, IReadAloudDefaults, MediaOverlays, PublicationGuidedNavigationProvider, ReadAloudListeners, ReadiumSpeechPlaybackEngine, ReadiumSpeechVoice } from "@readium/navigator";
 
 import { ReadAloudConfig } from "@/components/Reader/StatefulReaderWrapper";
 
@@ -27,13 +28,15 @@ import { useProsodyPresets } from "../Settings/Prosody/hooks/useProsodyPresets";
 interface UseReadAloudInitProps {
   navigatorReady: boolean;
   config?: ReadAloudConfig;
-  getVisualNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null;
+  getNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null;
+  positionChanged?: (locator: Locator) => void;
 }
 
 export const useReadAloudInit = ({
   navigatorReady,
   config,
-  getVisualNavigator
+  getNavigator,
+  positionChanged
 }: UseReadAloudInitProps) => {
   const { isActive, setActive } = useReadAloudState();
   const dispatch = useAppDispatch();
@@ -111,8 +114,8 @@ export const useReadAloudInit = ({
   useEffect(() => {
     if (!navigatorReady || !isActive) return;
 
-    const visualNavigator = getVisualNavigator();
-    if (!visualNavigator) return;
+    const navigator = getNavigator();
+    if (!navigator) return;
 
     // Read at load time only: settings changes are submitted to the loaded navigator
     const { settings: preferences } = cache.current;
@@ -145,6 +148,10 @@ export const useReadAloudInit = ({
         dispatch(setReadAloudNavigationLocked(!isDetachable() && (state === "playing" || state === "loading")));
         syncVoiceControls();
       },
+      utteranceChanged: (utterance) => {
+        const locator = utterance.locators[0];
+        if (locator) positionChanged?.(locator);
+      },
       waiting: (isWaiting) => dispatch(setReadAloudWaiting(isWaiting)),
       detachedChanged: (detached) => dispatch(setReadAloudDetached(detached)),
       voicesChanged: () => {
@@ -154,10 +161,13 @@ export const useReadAloudInit = ({
       error: (error) => console.warn("Read aloud:", error)
     };
 
-    const { publication } = visualNavigator;
+    const { publication } = navigator;
     const provider = configRef.current?.provider?.(publication) ?? new PublicationGuidedNavigationProvider(publication, { generateFromMarkup });
     const engineFactory = configRef.current?.engine;
     const { readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions } = configRef.current ?? {};
+
+    // Nothing is on screen to keep awake
+    const isHeadless = navigator instanceof HeadlessNavigator;
 
     let cancelled = false;
 
@@ -190,7 +200,7 @@ export const useReadAloudInit = ({
 
       // The callback only runs once the navigator is created
       let isLoaded = false;
-      await ReadAloudNavigatorLoad({ navigator: visualNavigator, listeners, preferences, defaults, provider, engine, mediaOverlays, keepAwake, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
+      await ReadAloudNavigatorLoad({ navigator, listeners, preferences, defaults, provider, engine, mediaOverlays, keepAwake: keepAwake && !isHeadless, readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions }, async () => {
         // Same voices as the voice selector, an empty list leaves it unknown
         const { publicationLanguage } = cache.current;
         isLoaded = true;
@@ -209,7 +219,7 @@ export const useReadAloudInit = ({
       ReadAloudNavigatorDestroy();
       dispatch(resetReadAloudPlayer());
     };
-  }, [navigatorReady, isActive, setActive, getVisualNavigator, isFXL, hasMediaOverlays, generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, cache, dispatch, ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting]);
+  }, [navigatorReady, isActive, setActive, getNavigator, positionChanged, isFXL, hasMediaOverlays, generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, cache, dispatch, ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting]);
 
   // So that the next publication doesn't start reading on its own
   useEffect(() => {

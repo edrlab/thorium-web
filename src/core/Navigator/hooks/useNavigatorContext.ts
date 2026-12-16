@@ -75,10 +75,10 @@ export const useNavigator = () => {
   }
 
   // Build unified navigator, recreating only when the underlying navigators change
-  const unified = useMemo<UnifiedNavigator>(() => {
+  const unified = useMemo<UnifiedNavigator | null>(() => {
     // Prefer visual navigator when available, fallback to media
     const navigator = context.visual || context.media;
-    if (!navigator) throw new Error("No navigator available");
+    if (!navigator) return null;
 
     const isVisual = isVisualNavigator(navigator, context.visual);
 
@@ -177,6 +177,7 @@ export const useNavigator = () => {
       return playback;
     },
     get unified(): UnifiedNavigator {
+      if (!unified) throw new Error("No navigator available");
       return unified;
     }
   }), [visualMemo, mediaMemo, readAloudMemo, playback, unified]);

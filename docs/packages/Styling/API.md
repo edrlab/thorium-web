@@ -311,6 +311,11 @@ This document outlines the available styling classes and custom properties for t
 
 ## Read Aloud Components
 
+### Standalone
+
+- `.thorium_web_readAloud_app_main` - Root container of read aloud standalone. Applied to the `<main>` element
+- `.thorium_web_readAloud_app_shell` - Inner shell container
+
 ### Mini Player
 
 - `.thorium_web_readAloud_miniPlayer` - Mini player root; an inline-size container whose zones are centered as a single unit

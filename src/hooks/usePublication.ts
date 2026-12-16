@@ -26,7 +26,7 @@ import {
   setHasMediaOverlayActiveClass,
   resetPublication,
 } from "@/lib/publicationReducer";
-import { getScriptMode, MediaOverlays } from "@readium/navigator";
+import { getScriptMode } from "@readium/navigator";
 import { setReaderProfile, ReaderProfile } from "@/lib/readerReducer";
 import { serializePositions, SerializedLocator } from "@/helpers/serializePositions";
 import { ErrorHandler, ProcessedError } from "@/helpers/errorHandler";
@@ -36,7 +36,6 @@ export interface UsePublicationOptions {
   url: string;
   onError?: (error: ProcessedError) => void;
   fetcher?: Fetcher;
-  listen?: boolean;
 }
 
 export interface UsePublicationReturn {
@@ -49,8 +48,6 @@ export interface UsePublicationReturn {
   manifest: object | null;
   selfLink: string | null;
   localDataKey: string | null;
-  // With `listen`, the media overlays the audiobook comes from
-  mediaOverlays: MediaOverlays | null;
 
   // Profile detection
   profile: ReaderProfile | null;
@@ -100,8 +97,7 @@ const detectProfile = (manifest: Manifest): ReaderProfile => {
 export const usePublication = ({
   url,
   onError,
-  fetcher: customFetcher,
-  listen = false
+  fetcher: customFetcher
 }: UsePublicationOptions): UsePublicationReturn => {
   const dispatch = useAppDispatch();
 
@@ -111,7 +107,6 @@ export const usePublication = ({
   const [manifest, setManifest] = useState<object | null>(null);
   const [selfLink, setSelfLink] = useState<string | null>(null);
   const [localDataKey, setLocalDataKey] = useState<string | null>(null);
-  const [mediaOverlays, setMediaOverlays] = useState<MediaOverlays | null>(null);
 
   // Publication states
   const [publication, setPublication] = useState<Publication | null>(null);
@@ -147,7 +142,6 @@ export const usePublication = ({
     setPublication(null);
     setSelfLink(null);
     setLocalDataKey(null);
-    setMediaOverlays(null);
     setManifest(null);
     setProfile(null);
     setIsRTL(false);
@@ -186,28 +180,19 @@ export const usePublication = ({
         // Fields are only set by the profiles that use them, the others keep the previous publication's
         dispatch(resetPublication());
 
-        let pub = new Publication({
-          manifest: manifestObj,
-          fetcher: manifestFetcher
-        });
-        let detectedProfile = detectProfile(manifestObj);
-        let loadedMediaOverlays: MediaOverlays | undefined;
-
-        if (listen && hasMediaOverlays(pub)) {
-          const mediaOverlays = await MediaOverlays.load(pub);
-          if (cancelled) return;
-          if (mediaOverlays) {
-            pub = mediaOverlays.audioPublication();
-            detectedProfile = "audio";
-            loadedMediaOverlays = mediaOverlays;
-          }
-        }
-
+        // Detect profile from parsed manifest
+        const detectedProfile = detectProfile(manifestObj);
         dispatch(setReaderProfile(detectedProfile));
         if (detectedProfile) {
           // Heal persisted action state that predates this profile
           dispatch(ensureProfileActions({ profile: detectedProfile }));
         }
+
+        // Create publication
+        const pub = new Publication({
+          manifest: manifestObj,
+          fetcher: manifestFetcher
+        });
 
         // Script mode and RTL detection
         dispatch(setScriptMode(getScriptMode(pub.metadata)));
@@ -269,7 +254,6 @@ export const usePublication = ({
         // from another publication than the one it mounts with
         setSelfLink(selfHref);
         setLocalDataKey(`${ selfHref }-current-location`);
-        setMediaOverlays(loadedMediaOverlays ?? null);
         setManifest(manifestData as object);
         setProfile(detectedProfile);
         setIsRTL(rtl);
@@ -290,7 +274,7 @@ export const usePublication = ({
     return () => {
       cancelled = true;
     };
-  }, [url, listen, dispatch]);
+  }, [url, dispatch]);
 
   // Call onError callback when error changes
   useEffect(() => {
@@ -306,7 +290,6 @@ export const usePublication = ({
     manifest,
     selfLink,
     localDataKey,
-    mediaOverlays,
     profile,
     isRTL,
     isFXL,
