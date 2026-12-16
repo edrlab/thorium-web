@@ -527,6 +527,7 @@ export const defaultReadAloudPreferences = {
             ThReadAloudStandaloneComponent.cover,
             ThReadAloudStandaloneComponent.metadata,
             ThReadAloudStandaloneComponent.playbackControls,
+            ThReadAloudStandaloneComponent.progression,
             ThReadAloudStandaloneComponent.mediaActions
           ]
         },
@@ -537,6 +538,7 @@ export const defaultReadAloudPreferences = {
           ],
           end: [
             ThReadAloudStandaloneComponent.playbackControls,
+            ThReadAloudStandaloneComponent.progression,
             ThReadAloudStandaloneComponent.mediaActions
           ]
         }

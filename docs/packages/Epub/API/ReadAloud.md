@@ -66,7 +66,7 @@ The pieces of the expanded player and of standalone: the cover, the title, autho
 
 Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, and stores the position of each utterance read. Its settings are stored with the reader’s.
 
-It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry follows the position read.
+It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry, progression and document title follow the position read.
 
 ```typescript
 interface StatefulReadAloudStandaloneProps {

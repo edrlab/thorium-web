@@ -23,6 +23,8 @@ import {
   SubstitutionTable
 } from "@readium/navigator";
 
+import { SerializedLocator } from "@/helpers/serializePositions";
+
 // Module scoped, singleton instance of navigator
 let navigatorInstance: ReadAloudNavigator | null = null;
 let loadToken = 0;
@@ -58,6 +60,7 @@ export interface ReadAloudNavigatorLoadProps {
   engine?: ReadiumSpeechPlaybackEngine;
   provider?: GuidedNavigationProvider;
   mediaOverlays?: MediaOverlays;
+  positionsList?: SerializedLocator[];
   keepAwake?: boolean;
   readFromPointerRules?: ReadFromPointerRule[];
   contextualizationOverrides?: ContextualizationOverrides;
@@ -97,6 +100,7 @@ export const useReadAloudNavigator = () => {
           engine: config.engine,
           provider: config.provider,
           mediaOverlays: config.mediaOverlays,
+          positions: config.positionsList?.map((p) => Locator.deserialize(p)).filter((l): l is Locator => !!l),
           preferences: config.preferences || {},
           defaults: config.defaults || {},
           keepAwake: config.keepAwake,

@@ -134,7 +134,14 @@ export const StatefulReadAloudMiniPlayer = ({
           className={ readAloudStyles.miniPlayerPlaybackControls }
           aria-label={ t("audio.player.controls") }
           skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
-          playPause={ <StatefulPlayPauseButton ref={ playPauseRef } className={ readAloudStyles.playPauseButton } loadingClassName={ readAloudStyles.playPauseButtonLoading } isDisabled={ isDisabled } /> }
+          playPause={
+            <StatefulPlayPauseButton
+              ref={ playPauseRef }
+              className={ readAloudStyles.playPauseButton }
+              loadingClassName={ readAloudStyles.playPauseButtonLoading }
+              isDisabled={ isDisabled }
+            />
+          }
           skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
         />
       }
@@ -150,7 +157,11 @@ export const StatefulReadAloudMiniPlayer = ({
       }
       compounds={ {
         metadata: { className: readAloudStyles.miniPlayerMetadata, dir: metadataDir, lang: language },
-        expandButton: { className: classNames(readAloudStyles.miniPlayerMetadata, readAloudStyles.miniPlayerExpandButton), dir: metadataDir, lang: language },
+        expandButton: {
+          className: classNames(readAloudStyles.miniPlayerMetadata, readAloudStyles.miniPlayerExpandButton),
+          dir: metadataDir,
+          lang: language
+        },
         text: { className: readAloudStyles.miniPlayerText },
         heading: { className: readAloudStyles.miniPlayerHeading },
         subheading: { className: readAloudStyles.miniPlayerSubheading },

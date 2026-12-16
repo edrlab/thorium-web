@@ -322,7 +322,7 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_readAloudStandalone_expandedEnd` - Inline-end column of the expanded layout
 - `.thorium_web_readAloudStandalone_coverMetadataGroup` - Group wrapping cover and metadata when they are adjacent in the compact order
 
-The cover, metadata, playback controls and actions use the expanded player’s classes.
+The cover, metadata, playback controls and actions use the expanded player’s classes, the progression the reader’s.
 
 ### Mini Player
 

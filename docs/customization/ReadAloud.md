@@ -315,6 +315,7 @@ standalone: {
 - `cover`: cover image
 - `metadata`: title and authors
 - `playbackControls`: previous, play/pause and next
+- `progression`: the position read, in the reader’s [progression format](./Theming.md#progression)
 - `mediaActions`: the actions in `standalone.actions.primary.displayOrder`
 
 ```typescript
@@ -326,6 +327,7 @@ standalone: {
           ThReadAloudStandaloneComponent.cover,
           ThReadAloudStandaloneComponent.metadata,
           ThReadAloudStandaloneComponent.playbackControls,
+          ThReadAloudStandaloneComponent.progression,
           ThReadAloudStandaloneComponent.mediaActions
         ]
       },
@@ -336,6 +338,7 @@ standalone: {
         ],
         end: [
           ThReadAloudStandaloneComponent.playbackControls,
+          ThReadAloudStandaloneComponent.progression,
           ThReadAloudStandaloneComponent.mediaActions
         ]
       }

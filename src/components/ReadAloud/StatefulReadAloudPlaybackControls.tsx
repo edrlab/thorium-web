@@ -28,7 +28,14 @@ export const StatefulReadAloudPlaybackControls = () => {
       className={ readAloudStyles.playerPlaybackControls }
       aria-label={ t("audio.player.controls") }
       skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
-      playPause={ <StatefulPlayPauseButton ref={ playPauseRef } id={ PLAY_PAUSE_ID } className={ readAloudStyles.playPauseButton } isDisabled={ isDisabled } /> }
+      playPause={
+        <StatefulPlayPauseButton
+          ref={ playPauseRef }
+          id={ PLAY_PAUSE_ID }
+          className={ readAloudStyles.playPauseButton }
+          isDisabled={ isDisabled }
+        />
+      }
       skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
     />
   );

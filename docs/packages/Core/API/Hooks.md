@@ -283,6 +283,7 @@ interface ReadAloudNavigatorLoadProps {
   defaults?: IReadAloudDefaults;
   engine?: ReadiumSpeechPlaybackEngine;
   provider?: GuidedNavigationProvider;
+  positionsList?: SerializedLocator[]; // Gives the utterances' locators their position and total progression
   keepAwake?: boolean; // Keeps the screen awake while playing, true by default
   readFromPointerRules?: ReadFromPointerRule[]; // Content read from its start when pressed, defaultReadFromPointerRules by default
   contextualizationOverrides?: ContextualizationOverrides; // Wording, shapes and placeholders of announcements

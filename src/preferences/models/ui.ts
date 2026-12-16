@@ -122,6 +122,7 @@ export enum ThReadAloudStandaloneComponent {
   cover = "cover",
   metadata = "metadata",
   playbackControls = "playbackControls",
+  progression = "progression",
   mediaActions = "mediaActions"
 }
 
