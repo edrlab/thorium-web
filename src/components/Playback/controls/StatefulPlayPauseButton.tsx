@@ -11,7 +11,7 @@ import { useNavigator } from "@/core/Navigator";
 import { usePlaybackStatus } from "../hooks/usePlaybackStatus";
 import { useI18n } from "@/i18n/useI18n";
 
-import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { useAppDispatch } from "@/lib/hooks";
 import { setImmersive, setUserNavigated } from "@/lib/readerReducer";
 
 import classNames from "classnames";
@@ -30,10 +30,9 @@ export const StatefulPlayPauseButton = ({
   isDisabled?: boolean 
 }) => {
   const { t } = useI18n();
-  const { playback } = useNavigator();
+  const { playback, hasVisual } = useNavigator();
   const { play, pause } = playback;
   const { isPlaying, isLoading } = usePlaybackStatus();
-  const isAudio = useAppSelector(state => state.reader.profile === "audio");
   const dispatch = useAppDispatch();
 
   const handlePress = useCallback(() => {
@@ -41,12 +40,12 @@ export const StatefulPlayPauseButton = ({
       pause();
     } else {
       play();
-      if (!isAudio) {
+      if (hasVisual) {
         dispatch(setImmersive(true));
         dispatch(setUserNavigated(true));
       }
     }
-  }, [isPlaying, play, pause, isAudio, dispatch]);
+  }, [isPlaying, play, pause, hasVisual, dispatch]);
 
   return (
     <StatefulActionIcon

@@ -10,6 +10,7 @@ import { TocContent } from "@/components/Actions/Toc/TocContent";
 import { StatefulSheetWrapper } from "@/components/Sheets/StatefulSheetWrapper";
 import { StatefulActionContainerProps } from "../../../Actions/models/actions";
 
+import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
 import { isActiveElement } from "@/core/Helpers/focusUtilities";
 import { useDocking } from "../../../Docking/hooks/useDocking";
@@ -27,6 +28,7 @@ export const StatefulPlaybackTocContainer = ({ triggerRef }: StatefulActionConta
   const { t } = useI18n();
   const profile = useAppSelector(state => state.reader.profile);
   const { actionKey, goToEntry } = usePlaybackTocAction();
+  const { hasVisual } = useNavigator();
   const dispatch = useAppDispatch();
 
   const isOpen = useAppSelector(state => profile ? state.actions.keys[profile][actionKey]?.isOpen ?? false : false);
@@ -71,13 +73,17 @@ export const StatefulPlaybackTocContainer = ({ triggerRef }: StatefulActionConta
     const cb = isOpen && (sheetType === ThSheetTypes.dockedStart || sheetType === ThSheetTypes.dockedEnd)
       ? () => {
           dispatch(setTocEntry(matched));
-          dispatch(setImmersive(true));
-          dispatch(setUserNavigated(true));
+          if (hasVisual) {
+            dispatch(setImmersive(true));
+            dispatch(setUserNavigated(true));
+          }
         }
       : () => {
           dispatch(setTocEntry(matched));
-          dispatch(setImmersive(true));
-          dispatch(setUserNavigated(true));
+          if (hasVisual) {
+            dispatch(setImmersive(true));
+            dispatch(setUserNavigated(true));
+          }
           setOpen(false);
         };
 

@@ -46,7 +46,7 @@ interface StatefulAudioProgressBarProps {}
 
 ### StatefulPlayPauseButton
 
-Play/pause toggle. Icon and aria-label update based on current playback status.
+Play/pause toggle. Icon and aria-label update based on current playback status. Playing over a visual navigator enables immersive mode.
 
 Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioPlayPauseButton`.
 
@@ -206,7 +206,7 @@ Trigger and container of the `ThAudioActionKeys.toc` action. They render the sha
 
 ### StatefulPlaybackTocTrigger, StatefulPlaybackTocContainer
 
-The table of contents button, and its sheet with a filterable, expandable TOC tree. Selecting an entry goes there and enables immersive mode. Supports RTL. The trigger requires a `className`.
+The table of contents button, and its sheet with a filterable, expandable TOC tree. Selecting an entry goes there, and enables immersive mode over a visual navigator. Supports RTL. The trigger requires a `className`.
 
 **Features:**
 - Through `usePlaybackTocAction`, the action key, disabled state and navigation of the current profile
