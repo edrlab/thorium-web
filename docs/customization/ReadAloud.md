@@ -248,7 +248,7 @@ affordances: {
 }
 ```
 
-They move from the text being read, even when the reader is away from it, and read aloud from there. The current chapter the players show is the one being read too.
+They move from the text being read, even when the reader is away from it, and read aloud from there. While read aloud is idle, as before it first reads, they move from where it would start: what is on screen in a reader, the stored position in standalone. The current chapter the players show follows the same rule.
 
 ## Player Actions
 

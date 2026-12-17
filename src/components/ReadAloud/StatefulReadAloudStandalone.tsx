@@ -32,6 +32,7 @@ import { useDocumentTitle } from "@/core/Hooks/useDocumentTitle";
 import { usePublicationProgress } from "@/core/Hooks/usePublicationProgress";
 import { useTocTreeBuilder } from "@/core/Hooks/useTocTreeBuilder";
 import { useTocEntryTracking } from "../Actions/Toc/useTocEntryTracking";
+import { useTimelineAdjacency } from "@/core/Hooks/useTimelineAdjacency";
 import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { usePreferences } from "@/preferences/hooks/usePreferences";
 import { useI18n } from "@/i18n/useI18n";
@@ -145,17 +146,29 @@ const StatefulReadAloudStandaloneInner = ({
   const [currentTimelineItem, setCurrentTimelineItem] = useState<TimelineItem | undefined>(undefined);
 
   const { updateCurrentTocEntry, clearCurrentTocEntry } = useTocEntryTracking(getNavigatorTimeline, tocTree);
+  const { updateAdjacentItems, clearAdjacentItems } = useTimelineAdjacency(getNavigatorTimeline);
 
-  const positionChanged = useCallback((locator: Locator) => {
-    setLocalData(locator);
+  const locate = useCallback((locator: Locator) => {
     const item = navigator.timeline.locate(locator);
     setCurrentTimelineItem(item);
     if (item) {
+      updateAdjacentItems(item);
       updateCurrentTocEntry(item);
     } else {
+      clearAdjacentItems();
       clearCurrentTocEntry();
     }
-  }, [setLocalData, updateCurrentTocEntry, clearCurrentTocEntry, navigator]);
+  }, [updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry, navigator]);
+
+  const positionChanged = useCallback((locator: Locator) => {
+    setLocalData(locator);
+    locate(locator);
+  }, [setLocalData, locate]);
+
+  // Where reading starts, before anything is read
+  useEffect(() => {
+    locate(navigator.currentLocator);
+  }, [locate, navigator]);
 
   const position = localData?.locations?.position;
 

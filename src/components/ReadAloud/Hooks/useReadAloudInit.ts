@@ -48,6 +48,8 @@ import { getStoredVoices, toVoicePreference } from "../helpers/voicePreference";
 import { useHighlightPresets } from "../Settings/Highlight/hooks/useHighlightPresets";
 import { useProsodyPresets } from "../Settings/Prosody/hooks/useProsodyPresets";
 
+const toReadingOrderRef = (link: Link | undefined) => link ? { title: link.title, href: link.href } : null;
+
 // The publication's timeline, as read aloud's: a navigator's can follow what it displays
 const navigationOf = (publication: Publication, item: TimelineItem | undefined): ReadAloudNavigationState => {
   const timeline = publication.timeline;
@@ -56,7 +58,6 @@ const navigationOf = (publication: Publication, item: TimelineItem | undefined):
 
   const readingOrder = publication.readingOrder.items;
   const index = readingOrder.findIndex(link => link.href === href.split("#")[0]);
-  const toRef = (link: Link | undefined) => link ? { title: link.title, href: link.href } : null;
 
   return {
     chapter: resolveChapterTitle(timeline, item) ?? null,
@@ -64,7 +65,7 @@ const navigationOf = (publication: Publication, item: TimelineItem | undefined):
     adjacentTimelineItems: getAdjacentTimelineItems(timeline, item),
     adjacentReadingOrderItems: index < 0
       ? { previous: null, next: null }
-      : { previous: toRef(readingOrder[index - 1]), next: toRef(readingOrder[index + 1]) }
+      : { previous: toReadingOrderRef(readingOrder[index - 1]), next: toReadingOrderRef(readingOrder[index + 1]) }
   };
 };
 
@@ -134,7 +135,13 @@ export const useReadAloudInit = ({
   );
   const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake } = useReadAloudPreferences().preferences;
 
-  const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isDetachable, getVoices, getSetting } = useReadAloudNavigator();
+  const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isLoaded, isDetachable, getVoices, getSetting } = useReadAloudNavigator();
+
+  const status = useAppSelector(state => state.readAloudPlayer.status);
+  const shownChapter = useAppSelector(state => state.publication.progress?.progression?.currentChapter);
+  const shownIndex = useAppSelector(state => state.publication.progress?.progression?.currentIndex);
+  const shownTocEntryHref = useAppSelector(state => state.publication.toc?.currentEntry?.href);
+  const shownAdjacentTimelineItems = useAppSelector(state => state.publication.adjacentTimelineItems);
 
   useSleepTimerCountdown();
 
@@ -265,8 +272,6 @@ export const useReadAloudInit = ({
         // Same voices as the voice selector, an empty list leaves it unknown
         const { publicationLanguage } = cache.current;
         isLoaded = true;
-        // Reading starts from the navigator's position until read aloud reports its own
-        if (!cancelled) dispatch(setReadAloudNavigation(navigationOf(publication, publication.timeline.locate(navigator.currentLocator))));
         voices = await getVoices({ languages: publicationLanguage ? [publicationLanguage] : undefined });
         if (cancelled) return;
         syncVoiceControls();
@@ -304,6 +309,24 @@ export const useReadAloudInit = ({
     getVoices,
     getSetting
   ]);
+
+  // Idle, read aloud starts from the navigator's position, so the chapter is the one shown
+  useEffect(() => {
+    if (!isLoaded || !isActive || status !== "idle") return;
+    const navigator = getNavigator();
+    if (!navigator) return;
+    const readingOrder = navigator.publication.readingOrder.items;
+    // 1-based, see usePublicationProgress
+    const index = shownIndex === undefined ? -1 : shownIndex - 1;
+    dispatch(setReadAloudNavigation({
+      chapter: shownChapter ?? null,
+      tocEntryHref: shownTocEntryHref ?? null,
+      adjacentTimelineItems: shownAdjacentTimelineItems,
+      adjacentReadingOrderItems: index < 0
+        ? { previous: null, next: null }
+        : { previous: toReadingOrderRef(readingOrder[index - 1]), next: toReadingOrderRef(readingOrder[index + 1]) }
+    }));
+  }, [isLoaded, isActive, status, getNavigator, shownChapter, shownIndex, shownTocEntryHref, shownAdjacentTimelineItems, dispatch]);
 
   // So that the next publication doesn't start reading on its own
   useEffect(() => {
