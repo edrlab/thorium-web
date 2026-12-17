@@ -78,6 +78,65 @@ interface ThPlaybackControlsProps extends Omit<ThActionsBarProps, "children"> {
 - Always laid out left to right, whatever the UI direction, as media controls are
 - Each slot takes your own button, only `playPause` is required
 
+## ThPlaybackProgress
+
+A seekable progress bar, over time for audio or positions for read aloud. The value only replaces the dragged one once it gets within `seekTolerance` of the seek target, so the thumb doesn't jump back while the player catches up.
+
+### Types
+
+```typescript
+interface SeekableRange {
+  start: number;
+  end: number;
+}
+
+interface TimelineSegment {
+  title?: string;     // Optional label for the segment
+  timestamp: number;  // Value the segment starts at
+  percentage: number; // Pre-computed position as a percentage of the range
+}
+```
+
+### Props
+
+```typescript
+interface ThPlaybackProgressProps {
+  isDisabled?: boolean;
+  value: number;
+  minValue?: number;                            // 0 by default
+  maxValue: number;
+  onSeek: (value: number) => void;              // Called once the user releases the thumb
+  seekTolerance: number;                        // How close the value must get to the seek target to end the drag
+  formatLabels: (value: number) => { start: string; end: string }; // Labels at both ends, for the shown value
+  currentChapter?: string;                      // Optional chapter label shown above the slider
+  seekableRanges?: SeekableRange[];             // Optional seekable ranges, e.g. buffered audio
+  hoverLabel?: string;                          // Label shown in the tooltip when hovering
+  onHoverProgression?: (progression: number | null) => void; // Hovered fraction of the track, null when left
+  segments?: TimelineSegment[];                 // Optional tick marks along the track
+  compounds?: {
+    wrapper?: React.HTMLAttributes<HTMLDivElement>;
+    current?: React.HTMLAttributes<HTMLDivElement>;
+    slider?: WithRef<SliderProps, HTMLDivElement>;
+    track?: WithRef<SliderTrackProps, HTMLDivElement>;
+    thumb?: WithRef<SliderThumbProps, HTMLDivElement>;
+    startLabel?: React.HTMLAttributes<HTMLSpanElement>;
+    endLabel?: React.HTMLAttributes<HTMLSpanElement>;
+    seekableRange?: React.HTMLAttributes<HTMLDivElement>;
+    fragmentTick?: React.HTMLAttributes<HTMLDivElement>;
+    tooltip?: WithRef<PositionProps & React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
+    overlayContainer?: OverlayContainerProps;
+  };
+}
+```
+
+### Features
+
+- The end labels follow the thumb while dragging
+- Seekable ranges outside `maxValue` are filtered out
+- Hover tooltip showing a custom label at the hovered position
+- Optional tick marks, e.g. at chapters
+- Full compound components pattern for layout control
+
 ## ThMiniPlayer
 
 A compact player: actions, a metadata area (cover, heading and subheading), playback controls, then actions on the player itself.

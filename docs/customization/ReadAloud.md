@@ -62,14 +62,14 @@ It applies when read aloud starts.
 
 ## Where Reading Starts
 
-By default, read aloud starts from the beginning of the current resource.
+By default, read aloud starts from the first sentence starting on screen, or the one going on at the top when none does.
 
-Set `startInViewport` to `true` to start from the first sentence starting on screen instead, or the one going on at the top when none does. It has no effect in fixed layout.
+Set `startInViewport` to `false` to start from the beginning of the current resource instead. It has no effect in fixed layout.
 
 ```typescript
 {
   ...defaultReadAloudPreferences,
-  startInViewport: true
+  startInViewport: false
 }
 ```
 
@@ -315,7 +315,7 @@ standalone: {
 - `cover`: cover image
 - `metadata`: title and authors
 - `playbackControls`: previous, play/pause and next
-- `progression`: the position read, in the reader’s [progression format](./Theming.md#progression)
+- `progressBar`: where reading is in the resource being read, to seek elsewhere in it, by percentage
 - `mediaActions`: the actions in `standalone.actions.primary.displayOrder`
 
 ```typescript
@@ -327,7 +327,7 @@ standalone: {
           ThReadAloudStandaloneComponent.cover,
           ThReadAloudStandaloneComponent.metadata,
           ThReadAloudStandaloneComponent.playbackControls,
-          ThReadAloudStandaloneComponent.progression,
+          ThReadAloudStandaloneComponent.progressBar,
           ThReadAloudStandaloneComponent.mediaActions
         ]
       },
@@ -338,7 +338,7 @@ standalone: {
         ],
         end: [
           ThReadAloudStandaloneComponent.playbackControls,
-          ThReadAloudStandaloneComponent.progression,
+          ThReadAloudStandaloneComponent.progressBar,
           ThReadAloudStandaloneComponent.mediaActions
         ]
       }
@@ -348,6 +348,22 @@ standalone: {
 ```
 
 The layout is `compact` while it fits the screen, and `expanded` otherwise, as in the [audio player](./audio/Customization.md#layout).
+
+### Progress Bar
+
+`standalone.theming.layout.progressBar.variant`, using enum `ThReadAloudProgressBarVariant`, is `segmented` by default: the progress bar shows a tick where each section of the resource starts, when the timeline can place it. `normal` shows none.
+
+```typescript
+standalone: {
+  theming: {
+    layout: {
+      progressBar: {
+        variant: ThReadAloudProgressBarVariant.normal
+      }
+    }
+  }
+}
+```
 
 ## Settings
 

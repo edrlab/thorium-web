@@ -2,6 +2,7 @@ import {
   ThActionsTokens,
   ThAudioActionsTokens,
   ThReadAloudHighlightPresetKeys,
+  ThReadAloudProgressBarVariant,
   ThReadAloudProsodyPresetKeys,
   ThReadAloudStandaloneComponent,
   ThSettingsGroupPref,
@@ -66,6 +67,9 @@ export interface ThReadAloudPref<K extends CustomizableKeys = DefaultKeys> {
           start: Array<ThReadAloudStandaloneComponent>;
           /** Components in the inline-end column of the two-column layout. */
           end: Array<ThReadAloudStandaloneComponent>;
+        };
+        progressBar: {
+          variant: ThReadAloudProgressBarVariant;
         };
       };
     };

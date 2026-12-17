@@ -122,8 +122,13 @@ export enum ThReadAloudStandaloneComponent {
   cover = "cover",
   metadata = "metadata",
   playbackControls = "playbackControls",
-  progression = "progression",
+  progressBar = "progressBar",
   mediaActions = "mediaActions"
+}
+
+export enum ThReadAloudProgressBarVariant {
+  normal = "normal",
+  segmented = "segmented"
 }
 
 export enum ThAudioProgressBarVariant {

@@ -66,7 +66,18 @@ The pieces of the expanded player and of standalone: the cover, the title, autho
 
 Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, and stores the position of each utterance read. Its settings are stored with the reader’s.
 
-It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry, progression and document title follow the position read.
+It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry, progress bar and document title follow the position read.
+
+### StatefulReadAloudProgressBar
+
+The standalone progress bar, rendered with [`ThPlaybackProgress`](../../Core/API/Components/Playback.md#thplaybackprogress). Like the audio progress bar over its track, it covers the resource being read by the percentage speech and media overlays report, and shows that percentage. Seeking reads aloud from there. Hovering shows the timeline’s section at that point, and the `segmented` variant ticks where each section the timeline can place starts.
+
+```typescript
+interface StatefulReadAloudProgressBarProps {
+  publication: Publication;
+  locator?: Locator | null; // The position read
+}
+```
 
 ```typescript
 interface StatefulReadAloudStandaloneProps {

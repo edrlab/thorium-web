@@ -322,7 +322,16 @@ This document outlines the available styling classes and custom properties for t
 - `.thorium_web_readAloudStandalone_expandedEnd` - Inline-end column of the expanded layout
 - `.thorium_web_readAloudStandalone_coverMetadataGroup` - Group wrapping cover and metadata when they are adjacent in the compact order
 
-The cover, metadata, playback controls and actions use the expanded player’s classes, the progression the reader’s.
+The cover, metadata, playback controls and actions use the expanded player’s classes.
+
+- `.thorium_web_readAloudProgressBar_wrapper` - Progress bar container
+- `.thorium_web_readAloudProgressBar_slider` - Progress slider
+- `.thorium_web_readAloudProgressBar_track` - Progress slider track
+- `.thorium_web_readAloudProgressBar_thumb` - Progress slider thumb
+- `.thorium_web_readAloudProgressBar_tick` - Tick marking where a section of the resource starts, in the segmented variant
+- `.thorium_web_readAloudProgressBar_tooltip` - Tooltip shown when hovering the slider
+- `.thorium_web_readAloudProgressBar_startLabel` - Current position, or percentage in the resource without positions
+- `.thorium_web_readAloudProgressBar_endLabel` - Positions left in the resource
 
 ### Mini Player
 

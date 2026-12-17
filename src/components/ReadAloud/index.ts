@@ -9,6 +9,7 @@ export * from "./StatefulReadAloudMediaActions";
 export * from "./StatefulReadAloudMiniPlayer";
 export * from "./StatefulReadAloudMiniPlayerProgression";
 export * from "./StatefulReadAloudPlayer";
+export * from "./StatefulReadAloudProgressBar";
 export * from "./StatefulReadAloudTrigger";
 
 export * from "./actions";

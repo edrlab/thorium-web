@@ -2,7 +2,7 @@ import { ThCollapsibilityVisibility } from "@/core/Components/Actions/hooks/useC
 import { BreakpointsMap } from "@/core/Hooks/useBreakpoints";
 import { ThActionsKeys, ThActionsTokens, ThAudioActionsTokens, ThDockingTypes, defaultFullscreenAction, ThSheetHeaderVariant, ThSheetTypes, TEXT_INPUT_SELECTORS } from "./actions";
 import { ThSettingsTimerPref, ThSettingsTimerVariant } from "./audio";
-import { ThBreakpoints, ThReadAloudStandaloneComponent } from "./ui";
+import { ThBreakpoints, ThReadAloudProgressBarVariant, ThReadAloudStandaloneComponent } from "./ui";
 import { ThThemeKeys } from "./theme";
 import { ThSettingsRangePrefRequired, ThSettingsRangeVariant, ThSettingsRangePlaceholder } from "./settings";
 import { CSSColor } from "./CSSValues";
@@ -527,7 +527,7 @@ export const defaultReadAloudPreferences = {
             ThReadAloudStandaloneComponent.cover,
             ThReadAloudStandaloneComponent.metadata,
             ThReadAloudStandaloneComponent.playbackControls,
-            ThReadAloudStandaloneComponent.progression,
+            ThReadAloudStandaloneComponent.progressBar,
             ThReadAloudStandaloneComponent.mediaActions
           ]
         },
@@ -538,9 +538,12 @@ export const defaultReadAloudPreferences = {
           ],
           end: [
             ThReadAloudStandaloneComponent.playbackControls,
-            ThReadAloudStandaloneComponent.progression,
+            ThReadAloudStandaloneComponent.progressBar,
             ThReadAloudStandaloneComponent.mediaActions
           ]
+        },
+        progressBar: {
+          variant: ThReadAloudProgressBarVariant.segmented
         }
       }
     }

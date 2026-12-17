@@ -10,7 +10,7 @@ import overflowMenuStyles from "../Actions/assets/styles/thorium-web.overflow.mo
 import { Locator, Publication, TimelineItem } from "@readium/shared";
 import { HeadlessNavigator } from "@readium/navigator";
 import { PositionStorage, ReadAloudConfig, SettingsStorage } from "../Reader/StatefulReaderWrapper";
-import { ThProgressionFormat, ThReadAloudStandaloneComponent } from "@/preferences/models";
+import { ThReadAloudStandaloneComponent } from "@/preferences/models";
 
 import { ThPlugin, ThPluginRegistry } from "../Plugins/PluginRegistry";
 import { ThPluginProvider } from "../Plugins/PluginProvider";
@@ -21,8 +21,8 @@ import { StatefulPlayerLayout } from "../Playback/StatefulPlayerLayout";
 import { StatefulReadAloudCover } from "./StatefulReadAloudCover";
 import { StatefulReadAloudMetadata } from "./StatefulReadAloudMetadata";
 import { StatefulReadAloudPlaybackControls } from "./StatefulReadAloudPlaybackControls";
+import { StatefulReadAloudProgressBar } from "./StatefulReadAloudProgressBar";
 import { StatefulReadAloudMediaActions } from "./StatefulReadAloudMediaActions";
-import { StatefulReaderProgression } from "../StatefulReaderProgression";
 
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud";
 import { useReadAloudInit, useReadAloudMetadata, useReadAloudState } from "./Hooks";
@@ -98,7 +98,6 @@ export const StatefulReadAloudStandalone = ({
   return (
     <ThPluginProvider>
       <StatefulReadAloudStandaloneInner
-        profile={ profile }
         publication={ publication }
         localDataKey={ localDataKey }
         positionStorage={ positionStorage }
@@ -110,14 +109,12 @@ export const StatefulReadAloudStandalone = ({
 };
 
 const StatefulReadAloudStandaloneInner = ({
-  profile,
   publication,
   localDataKey,
   positionStorage,
   readAloud,
   containerRefSetter
 }: {
-  profile: "epub" | "webPub";
   publication: Publication;
   localDataKey: string | null;
   positionStorage?: PositionStorage;
@@ -133,7 +130,6 @@ const StatefulReadAloudStandaloneInner = ({
 
   const { setLocalData, getLocalData, localData } = usePositionStorage(localDataKey, positionStorage);
   const positionsList = useAppSelector(state => state.publication.positionsList);
-  const isFXL = useAppSelector(state => state.publication.isFXL);
 
   // Created once, so that storing positions doesn't restart it
   const [navigator] = useState(() => {
@@ -189,16 +185,6 @@ const StatefulReadAloudStandaloneInner = ({
   const { secondary } = preferences.standalone.actions;
   const { layout } = preferences.standalone.theming;
 
-  // The reader's progression format, as in its footer
-  const progressionFormatPref = profile === "webPub"
-    ? readerPreferences.theming.progression?.format?.webPub
-    : isFXL
-      ? readerPreferences.theming.progression?.format?.fxl
-      : readerPreferences.theming.progression?.format?.reflow;
-  const progressionFormatFallback = profile === "webPub" || isFXL
-    ? ThProgressionFormat.readingOrderIndex
-    : ThProgressionFormat.resourceProgression;
-
   const renderComponent = useCallback((component: ThReadAloudStandaloneComponent) => {
     switch (component) {
       case ThReadAloudStandaloneComponent.cover:
@@ -207,18 +193,12 @@ const StatefulReadAloudStandaloneInner = ({
         return <StatefulReadAloudMetadata key={ component } />;
       case ThReadAloudStandaloneComponent.playbackControls:
         return <StatefulReadAloudPlaybackControls key={ component } />;
-      case ThReadAloudStandaloneComponent.progression:
-        return (
-          <StatefulReaderProgression
-            key={ component }
-            formatPref={ progressionFormatPref }
-            fallbackVariant={ progressionFormatFallback }
-          />
-        );
+      case ThReadAloudStandaloneComponent.progressBar:
+        return <StatefulReadAloudProgressBar key={ component } publication={ publication } locator={ localData } />;
       case ThReadAloudStandaloneComponent.mediaActions:
         return <StatefulReadAloudMediaActions key={ component } displayOrder={ preferences.standalone.actions.primary.displayOrder } />;
     }
-  }, [preferences.standalone.actions.primary.displayOrder, progressionFormatPref, progressionFormatFallback]);
+  }, [preferences.standalone.actions.primary.displayOrder, publication, localData]);
 
   return (
     <NavigatorProvider readAloudNavigator={ readAloudNavigator }>
