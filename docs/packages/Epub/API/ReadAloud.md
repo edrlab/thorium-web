@@ -303,7 +303,7 @@ function useReadAloudInit(props: {
 ```
 
 **Features:**
-- Loads the navigator when read aloud is activated, with the stored preferences and voice; destroys it when deactivated
+- Loads the navigator when read aloud is activated, with the stored preferences and voice; destroys it when deactivated. It waits for `useReadAloudMetadata` to store the metadata, as the voice is stored per language, so call both
 - Keeps `readAloudPlayer.status`, `readAloudPlayer.isDetached` and the current voice’s capabilities up to date
 - Keeps `readAloudPlayer.navigation` on the text being read: its chapter, TOC entry and adjacent timeline and reading order items, and while idle those of the navigator’s position, which reading starts from
 - Runs the sleep timer countdown

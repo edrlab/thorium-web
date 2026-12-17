@@ -110,6 +110,8 @@ export const useReadAloudInit = ({
   const { classNames } = useReadAloudMediaOverlay();
   const enableMediaSession = useAppSelector(state => state.readAloudSettings.enableMediaSession);
   const voiceControls = useAppSelector(state => state.readAloudPlayer.voiceControls);
+  // Voices are stored per language, which comes with the metadata
+  const hasMetadata = useAppSelector(state => state.readAloudPlayer.metadata !== null);
   const publicationLanguage = useReadAloudLanguage();
   const voice = useMemo(() => toVoicePreference(getStoredVoices(storedVoices), publicationLanguage), [storedVoices, publicationLanguage]);
 
@@ -167,7 +169,7 @@ export const useReadAloudInit = ({
   }, [applyLayout]);
 
   useEffect(() => {
-    if (!navigatorReady || !isActive) return;
+    if (!navigatorReady || !isActive || !hasMetadata) return;
 
     const navigator = getNavigator();
     if (!navigator) return;
@@ -297,6 +299,7 @@ export const useReadAloudInit = ({
   }, [
     navigatorReady,
     isActive,
+    hasMetadata,
     setActive,
     getNavigator,
     positionChanged,
