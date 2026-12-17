@@ -219,6 +219,7 @@ export const useReadAloudNavigator = () => {
     getLanguages,
     getPublicationLanguages,
     preferencesEditor: navigatorInstance?.preferencesEditor,
+    remotePlayback: navigatorInstance?.remotePlayback,
     getSetting,
     settings,
     submitPreferences

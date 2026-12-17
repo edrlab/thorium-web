@@ -310,6 +310,7 @@ function useReadAloudNavigator(): {
   getLanguages: () => Promise<string[]>;
   getPublicationLanguages: () => string[];
   preferencesEditor: ReadAloudPreferencesEditor | undefined;
+  remotePlayback: RemotePlayback | undefined;
   getSetting: <K extends keyof ReadAloudSettings>(settingKey: K) => ReadAloudSettings[K] | undefined;
   settings: () => Readonly<ReadAloudSettings> | undefined;
   submitPreferences: (preferences: IReadAloudPreferences) => Promise<void>;
@@ -322,6 +323,7 @@ function useReadAloudNavigator(): {
 - Playback by utterance: `next` and `previous` move to the adjacent utterance, there is no time-based seeking
 - `go` moves to a locator as `play` does, reading on only when playing, and resolves `false` when there is nothing to read there
 - `readFromPointer` starts reading from the utterance under a click or tap, and resolves `false` when it doesn’t handle it: the `readFromPointer` preference is off, or the press isn’t on content read aloud or is on an interactive element
+- `remotePlayback` is the `RemotePlayback` object of the media overlays’ audio while they are read, `undefined` with speech
 - `isDetachable` tells whether the reader can move away from the spoken text while reading, `true` until loaded; `isDetached` tells whether it did; `reattach` goes back to it and follows it again without changing playback, and returns `false` when nothing is being read
 - Voices filtered and sorted by the toolkit (`getVoices({ languages })`); the voice is set with the `voice` preference, and `getSetting("voice")` falls back to the navigator’s own voice when it is unset
 - The publication’s languages as voices are loaded for them, the language override in place of the declared one (`getPublicationLanguages()`)

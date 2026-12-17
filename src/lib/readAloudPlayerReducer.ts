@@ -3,6 +3,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ReadAloudSettings, ReadAloudState } from "@readium/navigator";
 import { ThReadAloudSettingsContainerKeys } from "@/preferences/models";
 import { TimelineItemRef } from "./publicationReducer";
+import { RemotePlaybackState } from "./playerReducer";
 
 export interface ReadAloudSleepTimerState {
   remainingSeconds: number | null;
@@ -53,6 +54,8 @@ export interface ReadAloudPlayerReducerState {
   sleepTimer: ReadAloudSleepTimerState;
   settingsContainer: ThReadAloudSettingsContainerKeys;
   navigation: ReadAloudNavigationState;
+  // With media overlays, the remote playback of their audio
+  remotePlaybackState: RemotePlaybackState | null;
 }
 
 export const emptyNavigation: ReadAloudNavigationState = {
@@ -75,7 +78,8 @@ const initialState: ReadAloudPlayerReducerState = {
   anyVoiceHasBoundaries: null,
   sleepTimer: { remainingSeconds: null, duration: null },
   settingsContainer: ThReadAloudSettingsContainerKeys.initial,
-  navigation: emptyNavigation
+  navigation: emptyNavigation,
+  remotePlaybackState: null
 };
 
 export const readAloudPlayerSlice = createSlice({
@@ -121,6 +125,9 @@ export const readAloudPlayerSlice = createSlice({
     setReadAloudNavigation: (state, action: PayloadAction<ReadAloudNavigationState>) => {
       state.navigation = action.payload;
     },
+    setReadAloudRemotePlaybackState: (state, action: PayloadAction<RemotePlaybackState | null>) => {
+      state.remotePlaybackState = action.payload;
+    },
     resetReadAloudPlayer: (state) => ({ ...initialState, isActive: state.isActive, layout: state.layout, metadata: state.metadata }),
     hydrateReadAloudPlayer: (state, action: PayloadAction<Partial<Pick<ReadAloudPlayerReducerState, "isActive" | "layout">>>) => ({
       ...state,
@@ -144,6 +151,7 @@ export const {
   setReadAloudMetadata,
   setReadAloudSettingsContainer,
   setReadAloudNavigation,
+  setReadAloudRemotePlaybackState,
   resetReadAloudPlayer,
   hydrateReadAloudPlayer
 } = readAloudPlayerSlice.actions;

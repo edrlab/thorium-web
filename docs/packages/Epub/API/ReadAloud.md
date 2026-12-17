@@ -168,6 +168,16 @@ Trigger of the `ThReadAloudActionKeys.reattach` action. It has no container.
 - Rendered only while the reader is away from the spoken text (`readAloudPlayer.isDetached`)
 - Goes back to the spoken text and follows it again, without changing playback
 
+## Remote Playback Action
+
+### StatefulReadAloudRemotePlaybackTrigger
+
+Trigger of the `ThReadAloudActionKeys.remotePlayback` action, casting the audio of media overlays as the audio player does (see `StatefulRemotePlaybackTrigger` in [Audio Controls](../../Audio/API/Controls.md)). It has no container.
+
+**Features:**
+- Rendered only while media overlays are read and a device is available: speech plays through no media element
+- Its connection is `readAloudPlayer.remotePlaybackState`
+
 ## Settings Action
 
 ### StatefulReadAloudSettingsTrigger

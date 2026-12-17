@@ -200,6 +200,14 @@ interface StatefulSleepTimerContainerProps extends StatefulActionContainerProps 
 }
 ```
 
+### StatefulAudioRemotePlaybackTrigger
+
+Remote playback button of the header, casting the audio through the browser’s device picker. Its icon shows whether a device is connected, and whether connecting failed. Not rendered when no device is available, or with `contentProtection.disableRemotePlayback`. It renders the shared `StatefulRemotePlaybackTrigger`.
+
+### StatefulRemotePlaybackTrigger
+
+Shared by the audio player and read aloud, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own, and uses `useRemotePlaybackAction`, which reads the remote playback of the current profile. It takes the plugin’s `StatefulActionTriggerProps`.
+
 ### StatefulAudioTocTrigger, StatefulAudioTocContainer
 
 Trigger and container of the `ThAudioActionKeys.toc` action. They render the shared `StatefulPlaybackTocTrigger` and `StatefulPlaybackTocContainer` with the audio class (`.thorium_web_audioToc_button`).

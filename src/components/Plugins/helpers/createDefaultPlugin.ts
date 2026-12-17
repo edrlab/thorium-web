@@ -20,6 +20,7 @@ import { StatefulReadAloudSettingsTrigger } from "../../ReadAloud/actions/Settin
 import { StatefulReadAloudSettingsContainer } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsContainer";
 import { StatefulReadAloudReattachTrigger } from "../../ReadAloud/actions/Reattach/StatefulReadAloudReattachTrigger";
 import { StatefulReadAloudTocTrigger } from "../../ReadAloud/actions/Toc/StatefulReadAloudTocTrigger";
+import { StatefulReadAloudRemotePlaybackTrigger } from "../../ReadAloud/actions/RemotePlayback/StatefulReadAloudRemotePlaybackTrigger";
 import { StatefulReadAloudTocContainer } from "../../ReadAloud/actions/Toc/StatefulReadAloudTocContainer";
 
 import { StatefulColumns } from "../../Epub/Settings/StatefulColumns";
@@ -117,6 +118,9 @@ export const createDefaultPlugin = (): ThPlugin => {
         },
         [ThReadAloudActionKeys.reattach]: {
           Trigger: StatefulReadAloudReattachTrigger
+        },
+        [ThReadAloudActionKeys.remotePlayback]: {
+          Trigger: StatefulReadAloudRemotePlaybackTrigger
         },
         [ThReadAloudActionKeys.toc]: {
           Trigger: StatefulReadAloudTocTrigger,

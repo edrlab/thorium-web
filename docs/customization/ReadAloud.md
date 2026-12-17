@@ -252,7 +252,7 @@ They move from the text being read, even when the reader is away from it. Like t
 
 ## Player Actions
 
-`actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings`, `reattach` and `toc`.
+`actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings`, `reattach`, `remotePlayback` and `toc`.
 
 The mini player and the expanded player each have their own display order, and share the same `keys`, while [standalone](#standalone) has its own actions in `standalone.actions`:
 
@@ -279,6 +279,7 @@ actions: {
     [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
     [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
     [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction,
+    [ThReadAloudActionKeys.remotePlayback]: defaultReadAloudRemotePlaybackAction,
     [ThReadAloudActionKeys.toc]: defaultReadAloudTocAction
   }
 }
@@ -288,7 +289,7 @@ The mini player’s and standalone header’s `collapse` work like the [collapsi
 
 Standalone uses the audio player’s tokens and shortcuts: `Shift + Alt + R` for the rate, `T` for the table of contents, `S` for the sleep timer and `P` for the settings, with `Shift + Alt`. They are only registered in standalone, so they never conflict with the reader’s shortcuts, and only for actions in a display order, as in the audio player. The players in a reader have none by default.
 
-The rate action is disabled when the current voice can’t change its rate. Its popover is configured with the `rate` settings key, see [Keys](#keys). With media overlays, the volume action is hidden on iOS, which ignores media element volume changes, as in the audio player. The reattach action is only shown while the reader is away from what is read, so it never shows when `detachable` is `false`. It has no shortcut by default; one set in its key works like the other actions’.
+The rate action is disabled when the current voice can’t change its rate. Its popover is configured with the `rate` settings key, see [Keys](#keys). With media overlays, the volume action is hidden on iOS, which ignores media element volume changes, as in the audio player. The reattach action is only shown while the reader is away from what is read, so it never shows when `detachable` is `false`. It has no shortcut by default; one set in its key works like the other actions’. The remote playback action casts the audio of media overlays, as in the audio player, so it only shows while they are read and the browser finds a device: speech plays through no media element. Standalone’s header shows it by default.
 
 Each key accepts the tokens of reader actions or of audio primary actions, so a key can use either `popover` or `compactPopover` (see [`fallbackSheet`](./Docking.md#fallbacksheet)). By default, volume and rate use `compactPopover`, while the settings use `popover`, as its header holds the back button of the voice, highlight, prosody and verbosity subpanels.
 
@@ -312,7 +313,7 @@ Standalone is read aloud without the publication on screen (see [`listen`](../pa
 
 ### Actions
 
-Like the audio player, standalone splits its actions between the media actions (`primary`) and its header (`secondary`), each with its own `keys` and shortcuts. Header actions are resolved in the plugins’ `actions`, where `createReadAloudStandaloneDefaultPlugin` registers the settings:
+Like the audio player, standalone splits its actions between the media actions (`primary`) and its header (`secondary`), each with its own `keys` and shortcuts. Header actions are resolved in the plugins’ `actions`, where `createReadAloudStandaloneDefaultPlugin` registers remote playback and the settings:
 
 ```typescript
 standalone: {
@@ -333,6 +334,7 @@ standalone: {
     },
     secondary: {
       displayOrder: [
+        ThReadAloudActionKeys.remotePlayback,
         ThReadAloudActionKeys.settings
       ],
       collapse: {
@@ -340,6 +342,7 @@ standalone: {
         [ThBreakpoints.medium]: 3
       },
       keys: {
+        [ThReadAloudActionKeys.remotePlayback]: defaultReadAloudRemotePlaybackAction,
         [ThReadAloudActionKeys.settings]: defaultReadAloudStandaloneSettingsAction
       }
     }

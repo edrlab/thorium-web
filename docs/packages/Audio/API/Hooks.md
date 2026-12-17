@@ -53,6 +53,21 @@ const {
 - `duration`: the seconds the running sleep timer started with, to tell which preset is selected
 - `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
 
+### useRemotePlaybackAction
+
+State of the remote playback action, used by its shared trigger.
+
+```typescript
+const { actionKey, token, remotePlayback, remotePlaybackState, isProtected, setError } = useRemotePlaybackAction();
+```
+
+- `actionKey`: `ThAudioActionKeys.remotePlayback` or `ThReadAloudActionKeys.remotePlayback`
+- `token`: the action’s tokens
+- `remotePlayback`: the `RemotePlayback` object of the media element playing; in read aloud, only while media overlays are read
+- `remotePlaybackState`: `"connecting"`, `"connected"`, `"disconnected"`, `"error"` or `null`
+- `isProtected`: whether `contentProtection.disableRemotePlayback` is set, in audio
+- `setError()`: marks connecting as failed
+
 ### usePlaybackTocAction
 
 ```typescript

@@ -28,6 +28,7 @@ import {
   setReadAloudDetached,
   setReadAloudNavigationLocked,
   setReadAloudNavigation,
+  setReadAloudRemotePlaybackState,
   setReadAloudNavigatorVoice,
   setReadAloudStatus,
   setReadAloudVoiceControls,
@@ -40,6 +41,7 @@ import { useReadAloudMediaOverlay } from "./useReadAloudMediaOverlay";
 import { useReadAloudVerbosity } from "./useReadAloudVerbosity";
 import { getAdjacentTimelineItems } from "@/core/Hooks/useTimelineAdjacency";
 import { resolveChapterTitle } from "@/helpers/timelineFallback";
+import { isWebKit } from "@/helpers/browser";
 import { useSleepTimerCountdown } from "../../Playback/actions/SleepTimer/hooks/useSleepTimerCountdown";
 import { getMainVoiceId } from "../helpers/getMainVoiceId";
 import { getVoiceControls, mediaOverlayControls } from "../helpers/getVoiceControls";
@@ -208,6 +210,11 @@ export const useReadAloudInit = ({
       timelineItemChanged: (item) => dispatch(setReadAloudNavigation(navigationOf(navigator.publication, item))),
       waiting: (isWaiting) => dispatch(setReadAloudWaiting(isWaiting)),
       detachedChanged: (detached) => dispatch(setReadAloudDetached(detached)),
+      // As in the audio player, AirPlay reports disconnections it never reconnects from
+      remotePlaybackStateChanged: (state) => {
+        if (isWebKit) return;
+        dispatch(setReadAloudRemotePlaybackState(state));
+      },
       voicesChanged: () => {
         dispatch(setReadAloudNavigatorVoice(getSetting("voice") ?? null));
         syncVoiceControls();

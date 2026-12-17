@@ -15,6 +15,7 @@ export enum ThReadAloudActionKeys {
   sleepTimer = "readAloud.sleepTimer",
   settings = "readAloud.settings",
   reattach = "readAloud.reattach",
+  remotePlayback = "readAloud.remotePlayback",
   toc = "readAloud.toc"
 }
 
@@ -336,6 +337,11 @@ export const defaultReadAloudStandaloneSettingsAction: ThActionsTokens = {
   }
 };
 
+export const defaultReadAloudRemotePlaybackAction: ThActionsTokens = {
+  visibility: ThCollapsibilityVisibility.always,
+  shortcut: null
+};
+
 export const defaultReadAloudReattachAction: ThActionsTokens = {
   visibility: ThCollapsibilityVisibility.always,
   shortcut: null
@@ -573,6 +579,7 @@ export const defaultReadAloudPreferences = {
       [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
       [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
       [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction,
+      [ThReadAloudActionKeys.remotePlayback]: defaultReadAloudRemotePlaybackAction,
       [ThReadAloudActionKeys.toc]: defaultReadAloudTocAction
     }
   },
@@ -594,6 +601,7 @@ export const defaultReadAloudPreferences = {
       },
       secondary: {
         displayOrder: [
+          ThReadAloudActionKeys.remotePlayback,
           ThReadAloudActionKeys.settings
         ],
         collapse: {
@@ -601,6 +609,7 @@ export const defaultReadAloudPreferences = {
           [ThBreakpoints.medium]: 3
         },
         keys: {
+          [ThReadAloudActionKeys.remotePlayback]: defaultReadAloudRemotePlaybackAction,
           [ThReadAloudActionKeys.settings]: defaultReadAloudStandaloneSettingsAction
         }
       }
