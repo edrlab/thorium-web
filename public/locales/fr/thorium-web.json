@@ -58,7 +58,8 @@
                 "serverError": "Erreur serveur – merci de réessayer plus tard.",
                 "clientError": "Requête invalide.",
                 "generic": "Impossible de charger la publication."
-            }
+            },
+            "resize": "Redimensionner"
         },
         "navigation": {
             "scroll": {
@@ -103,6 +104,51 @@
                     "trigger": "Options d’espacement supplémentaires"
                 }
             }
+        },
+        "preferences": {
+            "divinaSpreads": {
+                "label": "Afficher deux pages côte à côte"
+            },
+            "divinaStripWidth": "Largeur de la bande",
+            "divinaQuality": {
+                "title": "Qualité d'image",
+                "auto": "Auto",
+                "low": "Basse",
+                "high": "Haute",
+                "max": "Max"
+            }
+        },
+        "readAloud": {
+            "player": {
+                "actions": "Actions du lecteur",
+                "mediaActions": "Actions de lecture à voix haute"
+            },
+            "settings": {
+                "voice": {
+                    "advanced": {
+                        "trigger": "Personnaliser",
+                        "tooltip": "Personnaliser la voix, le volume et la hauteur"
+                    }
+                },
+                "highlight": {
+                    "advanced": {
+                        "trigger": "Personnaliser",
+                        "tooltip": "Personnaliser les styles et couleurs de surlignage"
+                    }
+                },
+                "prosody": {
+                    "advanced": {
+                        "trigger": "Personnaliser",
+                        "tooltip": "Personnaliser la vitesse et les pauses"
+                    }
+                },
+                "verbosity": {
+                    "advanced": {
+                        "trigger": "Personnaliser",
+                        "tooltip": "Personnaliser ce qui est annoncé et quand"
+                    }
+                }
+            }
         }
     },
     "audio": {
@@ -126,5 +172,13 @@
                 "remaining": "Arrêt dans {{ remaining }}"
             }
         }
+    },
+    "home": {
+        "title": "Bienvenue dans Thorium Web",
+        "description": [
+            "Thorium Web est un lecteur web open source de livres numériques, de livres audio et de bandes dessinées que tout le monde peut déployer.",
+            "Cette instance est conçue pour la lecture de publications du domaine public et en libre accès sur le Web, et proposera à l'avenir une API dédiée.",
+            "En attendant, nous publions plusieurs publications de test pour explorer ses possibilités."
+        ]
     }
 }

@@ -58,7 +58,8 @@
                 "serverError": "Palvelinvirhe - yritä myöhemmin uudelleen.",
                 "clientError": "Epäkelpo pyyntö.",
                 "generic": "Ei voitu ladata julkaisua."
-            }
+            },
+            "resize": "Muuta kokoa"
         },
         "navigation": {
             "scroll": {
@@ -115,6 +116,38 @@
                 "low": "Matala",
                 "high": "Korkea",
                 "max": "Max"
+            }
+        },
+        "readAloud": {
+            "player": {
+                "actions": "Soittimen toiminnot",
+                "mediaActions": "Lue ääneen -toiminnot"
+            },
+            "settings": {
+                "voice": {
+                    "advanced": {
+                        "trigger": "Mukauta",
+                        "tooltip": "Mukauta ääntä, äänenvoimakkuutta ja äänenkorkeutta"
+                    }
+                },
+                "highlight": {
+                    "advanced": {
+                        "trigger": "Mukauta",
+                        "tooltip": "Mukauta korostustyylejä ja -värejä"
+                    }
+                },
+                "prosody": {
+                    "advanced": {
+                        "trigger": "Mukauta",
+                        "tooltip": "Mukauta nopeutta ja taukoja"
+                    }
+                },
+                "verbosity": {
+                    "advanced": {
+                        "trigger": "Mukauta",
+                        "tooltip": "Mukauta, mitä ilmoitetaan ja koska"
+                    }
+                }
             }
         }
     },
