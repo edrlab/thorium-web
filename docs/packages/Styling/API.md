@@ -381,10 +381,12 @@ The cover, metadata, playback controls and actions use the expanded player’s c
 
 In both the mini and expanded players.
 
+- `.thorium_web_readAloud_previousButton` - Previous chapter button
 - `.thorium_web_readAloud_skipBackwardButton` - Previous sentence button
 - `.thorium_web_readAloud_playPauseButton` - Play/pause button
 - `.thorium_web_readAloud_playPauseButtonLoading` - Added to the mini player’s play/pause button while read aloud is loading or waiting for speech, drawing a ring around it
 - `.thorium_web_readAloud_skipForwardButton` - Next sentence button
+- `.thorium_web_readAloud_nextButton` - Next chapter button
 
 #### Custom Properties
 

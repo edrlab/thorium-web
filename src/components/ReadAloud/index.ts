@@ -8,6 +8,8 @@ export * from "./StatefulReadAloudStandalone";
 export * from "./StatefulReadAloudMediaActions";
 export * from "./StatefulReadAloudMiniPlayer";
 export * from "./StatefulReadAloudMiniPlayerProgression";
+export * from "./StatefulReadAloudNextButton";
+export * from "./StatefulReadAloudPreviousButton";
 export * from "./StatefulReadAloudPlayer";
 export * from "./StatefulReadAloudProgressBar";
 export * from "./StatefulReadAloudTrigger";

@@ -3,9 +3,11 @@
 import readAloudStyles from "./assets/styles/thorium-web.readAloud.module.css";
 
 import { ThPlaybackControls } from "@/core/Components/Playback/ThPlaybackControls";
+import { StatefulReadAloudPreviousButton } from "./StatefulReadAloudPreviousButton";
 import { StatefulSkipBackwardButton } from "../Playback/controls/StatefulSkipBackwardButton";
 import { StatefulPlayPauseButton } from "../Playback/controls/StatefulPlayPauseButton";
 import { StatefulSkipForwardButton } from "../Playback/controls/StatefulSkipForwardButton";
+import { StatefulReadAloudNextButton } from "./StatefulReadAloudNextButton";
 
 import { useNavigator } from "@/core/Navigator";
 import { usePlayPauseFocus } from "./Hooks/usePlayPauseFocus";
@@ -27,6 +29,7 @@ export const StatefulReadAloudPlaybackControls = () => {
     <ThPlaybackControls
       className={ readAloudStyles.playerPlaybackControls }
       aria-label={ t("audio.player.controls") }
+      previous={ <StatefulReadAloudPreviousButton isDisabled={ isDisabled } /> }
       skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
       playPause={
         <StatefulPlayPauseButton
@@ -37,6 +40,7 @@ export const StatefulReadAloudPlaybackControls = () => {
         />
       }
       skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
+      next={ <StatefulReadAloudNextButton isDisabled={ isDisabled } /> }
     />
   );
 };

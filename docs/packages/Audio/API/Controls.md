@@ -81,7 +81,7 @@ interface StatefulNextTrackButtonProps {
 
 ### StatefulSkipBackwardButton
 
-In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence.
+In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence, with the generic replay icon.
 
 Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton`.
 
@@ -94,7 +94,7 @@ interface StatefulSkipBackwardButtonProps {
 
 ### StatefulSkipForwardButton
 
-In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence.
+In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence, with the generic forward icon.
 
 Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton`.
 

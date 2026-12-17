@@ -16,9 +16,11 @@ import { StatefulCollapsibleActionsBar } from "../Actions/StatefulCollapsibleAct
 import { ThMiniPlayer } from "@/core/Components/Playback/ThMiniPlayer";
 import { ThPlaybackControls } from "@/core/Components/Playback/ThPlaybackControls";
 import { ThCloseButton } from "@/core/Components/Buttons/ThCloseButton";
+import { StatefulReadAloudPreviousButton } from "./StatefulReadAloudPreviousButton";
 import { StatefulSkipBackwardButton } from "../Playback/controls/StatefulSkipBackwardButton";
 import { StatefulPlayPauseButton } from "../Playback/controls/StatefulPlayPauseButton";
 import { StatefulSkipForwardButton } from "../Playback/controls/StatefulSkipForwardButton";
+import { StatefulReadAloudNextButton } from "./StatefulReadAloudNextButton";
 
 import { useNavigator } from "@/core/Navigator";
 import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
@@ -46,6 +48,7 @@ export const StatefulReadAloudMiniPlayer = ({
   const { t } = useI18n();
   const { readAloud } = useNavigator();
   const progress = useAppSelector(state => state.publication.progress);
+  const chapter = useAppSelector(state => state.readAloudPlayer.navigation.chapter);
   const coverUrl = useAppSelector(state => state.readAloudPlayer.metadata?.coverUrl);
   const language = useReadAloudLanguage();
   const scriptMode = useAppSelector(state => state.publication.scriptMode);
@@ -88,7 +91,7 @@ export const StatefulReadAloudMiniPlayer = ({
       className={ classNames(readAloudStyles.miniPlayer, isControlsOnly && readAloudStyles.miniPlayerControlsOnly) }
       aria-label={ t("reader.actions.readAloud.compact") }
       heading={ isControlsOnly ? undefined : progress?.title || "" }
-      subheading={ isControlsOnly ? undefined : progress?.progression?.currentChapter }
+      subheading={ isControlsOnly ? undefined : chapter ?? undefined }
       onExpand={ () => setExpanded(true) }
       expandLabel={ t("reader.playback.actions.expandPlayer.descriptive") }
       cover={ isControlsOnly ? undefined : coverUrl
@@ -133,6 +136,7 @@ export const StatefulReadAloudMiniPlayer = ({
         <ThPlaybackControls
           className={ readAloudStyles.miniPlayerPlaybackControls }
           aria-label={ t("audio.player.controls") }
+          previous={ <StatefulReadAloudPreviousButton isDisabled={ isDisabled } /> }
           skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
           playPause={
             <StatefulPlayPauseButton
@@ -143,6 +147,7 @@ export const StatefulReadAloudMiniPlayer = ({
             />
           }
           skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
+          next={ <StatefulReadAloudNextButton isDisabled={ isDisabled } /> }
         />
       }
       actions={

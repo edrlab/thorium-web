@@ -4,7 +4,6 @@ import ForwardIcon from "./assets/icons/forward_media.svg";
 import Forward5Icon from "./assets/icons/forward_5.svg";
 import Forward10Icon from "./assets/icons/forward_10.svg";
 import Forward30Icon from "./assets/icons/forward_30.svg";
-import SkipNextIcon from "./assets/icons/skip_next.svg";
 
 import { StatefulActionIcon } from "../../Actions/Triggers/StatefulActionIcon";
 
@@ -25,7 +24,7 @@ export const StatefulSkipForwardButton = ({ className, isDisabled }: { className
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
   const skipForwardInterval = useAppSelector(state => state.audioSettings.skipForwardInterval);
 
-  const Icon = isAudio ? forwardIconMap[skipForwardInterval] ?? ForwardIcon : SkipNextIcon;
+  const Icon = isAudio ? forwardIconMap[skipForwardInterval] ?? ForwardIcon : ForwardIcon;
   const label = isAudio
     ? t("reader.playback.actions.skipForward.descriptive")
     : t("reader.actions.goToNextSentence.descriptive");

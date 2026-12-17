@@ -233,6 +233,23 @@ For instance, the defaults:
 
 The full player is docked at the end by default, and its slot is [reserved](./Docking.md#reserved-actions) while read aloud is active. With a single dockable slot, it shows no docker.
 
+## Previous and Next Chapter
+
+Around the previous and next sentence buttons, the players have previous and next chapter buttons. `affordances` sets what each one moves by, with enum `ThNavigationAffordance`, as in audio:
+
+- `toc`: the table of contents entries, the default;
+- `timeline`: the timeline items, covering every resource of the reading order;
+- `readingOrder`: the resources of the reading order.
+
+```typescript
+affordances: {
+  previous: ThNavigationAffordance.toc,
+  next: ThNavigationAffordance.toc
+}
+```
+
+They move from the text being read, even when the reader is away from it, and read aloud from there. The current chapter the players show is the one being read too.
+
 ## Player Actions
 
 `actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings`, `reattach` and `toc`.

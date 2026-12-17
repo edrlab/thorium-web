@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 
-import { Locator } from "@readium/shared";
+import { Link, Locator, Publication, TimelineItem } from "@readium/shared";
 import {
   getVoiceId,
   HeadlessNavigator,
@@ -21,10 +21,13 @@ import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPrefere
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import {
+  emptyNavigation,
+  ReadAloudNavigationState,
   resetReadAloudPlayer,
   setReadAloudAnyVoiceHasBoundaries,
   setReadAloudDetached,
   setReadAloudNavigationLocked,
+  setReadAloudNavigation,
   setReadAloudNavigatorVoice,
   setReadAloudStatus,
   setReadAloudVoiceControls,
@@ -35,6 +38,8 @@ import { useReadAloudStatelessCache } from "./useReadAloudStatelessCache";
 import { useReadAloudLanguage } from "./useReadAloudLanguage";
 import { useReadAloudMediaOverlay } from "./useReadAloudMediaOverlay";
 import { useReadAloudVerbosity } from "./useReadAloudVerbosity";
+import { getAdjacentTimelineItems } from "@/core/Hooks/useTimelineAdjacency";
+import { resolveChapterTitle } from "@/helpers/timelineFallback";
 import { useSleepTimerCountdown } from "../../Playback/actions/SleepTimer/hooks/useSleepTimerCountdown";
 import { getMainVoiceId } from "../helpers/getMainVoiceId";
 import { getVoiceControls, mediaOverlayControls } from "../helpers/getVoiceControls";
@@ -42,6 +47,26 @@ import { readAloudDefaults } from "../helpers/readAloudDefaults";
 import { getStoredVoices, toVoicePreference } from "../helpers/voicePreference";
 import { useHighlightPresets } from "../Settings/Highlight/hooks/useHighlightPresets";
 import { useProsodyPresets } from "../Settings/Prosody/hooks/useProsodyPresets";
+
+// The publication's timeline, as read aloud's: a navigator's can follow what it displays
+const navigationOf = (publication: Publication, item: TimelineItem | undefined): ReadAloudNavigationState => {
+  const timeline = publication.timeline;
+  const href = item ? timeline.linkFor(item)?.href : undefined;
+  if (!item || !href) return emptyNavigation;
+
+  const readingOrder = publication.readingOrder.items;
+  const index = readingOrder.findIndex(link => link.href === href.split("#")[0]);
+  const toRef = (link: Link | undefined) => link ? { title: link.title, href: link.href } : null;
+
+  return {
+    chapter: resolveChapterTitle(timeline, item) ?? null,
+    tocEntryHref: timeline.tocEntryFor(item)?.link.href ?? null,
+    adjacentTimelineItems: getAdjacentTimelineItems(timeline, item),
+    adjacentReadingOrderItems: index < 0
+      ? { previous: null, next: null }
+      : { previous: toRef(readingOrder[index - 1]), next: toRef(readingOrder[index + 1]) }
+  };
+};
 
 interface UseReadAloudInitProps {
   navigatorReady: boolean;
@@ -173,6 +198,7 @@ export const useReadAloudInit = ({
         const locator = utterance.locators[0];
         if (locator) positionChanged?.(locator);
       },
+      timelineItemChanged: (item) => dispatch(setReadAloudNavigation(navigationOf(navigator.publication, item))),
       waiting: (isWaiting) => dispatch(setReadAloudWaiting(isWaiting)),
       detachedChanged: (detached) => dispatch(setReadAloudDetached(detached)),
       voicesChanged: () => {
@@ -239,6 +265,8 @@ export const useReadAloudInit = ({
         // Same voices as the voice selector, an empty list leaves it unknown
         const { publicationLanguage } = cache.current;
         isLoaded = true;
+        // Reading starts from the navigator's position until read aloud reports its own
+        if (!cancelled) dispatch(setReadAloudNavigation(navigationOf(publication, publication.timeline.locate(navigator.currentLocator))));
         voices = await getVoices({ languages: publicationLanguage ? [publicationLanguage] : undefined });
         if (cancelled) return;
         syncVoiceControls();

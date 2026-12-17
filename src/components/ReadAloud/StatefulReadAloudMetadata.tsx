@@ -10,7 +10,7 @@ export const StatefulReadAloudMetadata = () => {
   const metadata = useAppSelector(state => state.readAloudPlayer.metadata);
   const progress = useAppSelector(state => state.publication.progress);
 
-  const chapter = progress?.progression?.currentChapter;
+  const chapter = useAppSelector(state => state.readAloudPlayer.navigation.chapter);
 
   return (
     <ThPublicationMetadata

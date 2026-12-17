@@ -316,6 +316,17 @@
   --readAloud-icon-base: var(--th-icon-size, 24px);
 }
 
+.previousButton,
+.nextButton {
+  --th-icon-size: calc(var(--readAloud-icon-base) * (5/4));
+  padding: calc(var(--th-icon-size) * (1/5));
+}
+
+.previousButton[data-disabled],
+.nextButton[data-disabled] {
+  color: var(--th-theme-disable);
+}
+
 .skipBackwardButton,
 .skipForwardButton {
   --th-icon-size: calc(var(--readAloud-icon-base) * (3/2));

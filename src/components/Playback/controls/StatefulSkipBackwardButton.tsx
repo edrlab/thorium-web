@@ -4,7 +4,6 @@ import ReplayIcon from "./assets/icons/replay.svg";
 import Replay5Icon from "./assets/icons/replay_5.svg";
 import Replay10Icon from "./assets/icons/replay_10.svg";
 import Replay30Icon from "./assets/icons/replay_30.svg";
-import SkipPreviousIcon from "./assets/icons/skip_previous.svg";
 
 import { StatefulActionIcon } from "../../Actions/Triggers/StatefulActionIcon";
 
@@ -25,7 +24,7 @@ export const StatefulSkipBackwardButton = ({ className, isDisabled }: { classNam
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
   const skipBackwardInterval = useAppSelector(state => state.audioSettings.skipBackwardInterval);
 
-  const Icon = isAudio ? replayIconMap[skipBackwardInterval] ?? ReplayIcon : SkipPreviousIcon;
+  const Icon = isAudio ? replayIconMap[skipBackwardInterval] ?? ReplayIcon : ReplayIcon;
   const label = isAudio
     ? t("reader.playback.actions.skipBackward.descriptive")
     : t("reader.actions.goToPreviousSentence.descriptive");

@@ -37,7 +37,7 @@ Target of the `ThActionsKeys.readAloud` action: the expanded player in the sheet
 
 ### StatefulReadAloudMiniPlayer
 
-The mini player, in place of the progression in the reader’s bottom bar: the mini player’s actions, cover, title, current chapter, previous sentence / play-pause / next sentence, and an expand button and a button stopping read aloud. With type `controlsOnly`, cover, title and chapter are left out, and the playback controls are centered.
+The mini player, in place of the progression in the reader’s bottom bar: the mini player’s actions, cover, title, current chapter, previous chapter / previous sentence / play-pause / next sentence / next chapter, and an expand button and a button stopping read aloud. With type `controlsOnly`, cover, title and chapter are left out, and the playback controls are centered.
 
 **Features:**
 - Expand and close buttons, and the actions, are toolbars navigated with arrow keys
@@ -60,7 +60,17 @@ The expanded player: `StatefulReadAloudCover`, `StatefulReadAloudMetadata`, `Sta
 
 ### StatefulReadAloudCover, StatefulReadAloudMetadata, StatefulReadAloudPlaybackControls
 
-The pieces of the expanded player and of standalone: the cover, the title, authors and current chapter, and the previous, play/pause and next buttons. They read the read aloud state themselves, so they take no props but the cover’s `ref`.
+The pieces of the expanded player and of standalone: the cover, the title, authors and chapter being read, and the previous chapter, previous sentence, play/pause, next sentence and next chapter buttons. They read the read aloud state themselves, so they take no props but the cover’s `ref`.
+
+### StatefulReadAloudPreviousButton, StatefulReadAloudNextButton
+
+The previous and next chapter buttons of the players, moving by `affordances.previous` and `affordances.next` from the text being read (see [Previous and Next Chapter](../../../customization/ReadAloud.md#previous-and-next-chapter)). They read aloud from the start of the previous or next item, are labelled with its title, else “Previous resource” or “Next resource”, and are disabled when there is none.
+
+```typescript
+interface StatefulReadAloudPreviousButtonProps {
+  isDisabled?: boolean;
+}
+```
 
 ### StatefulReadAloudStandalone
 
@@ -285,6 +295,7 @@ function useReadAloudInit(props: {
 **Features:**
 - Loads the navigator when read aloud is activated, with the stored preferences and voice; destroys it when deactivated
 - Keeps `readAloudPlayer.status`, `readAloudPlayer.isDetached` and the current voice’s capabilities up to date
+- Keeps `readAloudPlayer.navigation` on the text being read: its chapter, TOC entry and adjacent timeline and reading order items, from the navigator’s position until read aloud reads
 - Runs the sleep timer countdown
 - Recolors the highlight when the reading theme changes
 - Resolves the auto pause of the prosody preset against the layout, pausing after each sentence outside fixed layout

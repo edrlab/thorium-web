@@ -1,6 +1,7 @@
 import {
   ThActionsTokens,
   ThAudioActionsTokens,
+  ThNavigationAffordance,
   ThReadAloudHighlightPresetKeys,
   ThReadAloudProgressBarVariant,
   ThReadAloudProsodyPresetKeys,
@@ -73,6 +74,10 @@ export interface ThReadAloudPref<K extends CustomizableKeys = DefaultKeys> {
         };
       };
     };
+  };
+  affordances: {
+    previous: ThNavigationAffordance;
+    next: ThNavigationAffordance;
   };
   settings: {
     order: Array<ReadAloudSettingsKey<K>>;
