@@ -56,11 +56,11 @@ The reader’s progression, shown in the space the mini player leaves after its 
 
 ### StatefulReadAloudPlayer
 
-The expanded player: `StatefulReadAloudCover`, `StatefulReadAloudMetadata`, `StatefulReadAloudPlaybackControls` and `StatefulReadAloudMediaActions` with `actions.expanded.displayOrder`.
+The expanded player: `StatefulReadAloudCover`, `StatefulReadAloudMetadata` with `StatefulReadAloudChapter`, `StatefulReadAloudPlaybackControls` and `StatefulReadAloudMediaActions` with `actions.expanded.displayOrder`.
 
-### StatefulReadAloudCover, StatefulReadAloudMetadata, StatefulReadAloudPlaybackControls
+### StatefulReadAloudCover, StatefulReadAloudMetadata, StatefulReadAloudChapter, StatefulReadAloudPlaybackControls
 
-The pieces of the expanded player and of standalone: the cover, the title, authors and chapter being read, and the previous chapter, previous sentence, play/pause, next sentence and next chapter buttons. They read the read aloud state themselves, so they take no props but the cover’s `ref`.
+The pieces of the expanded player and of standalone: the cover, the title and authors, the chapter being read, and the previous chapter, previous sentence, play/pause, next sentence and next chapter buttons. They read the read aloud state themselves, so they take no props but the cover’s `ref` and the metadata’s `children`, rendered after the title and authors. The expanded player puts the chapter there, while standalone shows it above its progress bar, as the audio player does.
 
 ### StatefulReadAloudPreviousButton, StatefulReadAloudNextButton
 
@@ -76,7 +76,7 @@ interface StatefulReadAloudPreviousButtonProps {
 
 Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, which its progress bar, TOC entry and document title show before anything is read, and stores the position of each utterance read. Its settings are stored with the reader’s.
 
-It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry, progress bar and document title follow the position read.
+It renders the `standalone.actions.secondary` reader actions in its header and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry, progress bar and document title follow the position read.
 
 ### StatefulReadAloudProgressBar
 
@@ -337,7 +337,7 @@ Returns what the mini player shows at the current breakpoint, from enum `ThMiniP
 
 ### usePlayPauseFocus
 
-Focuses the play/pause button once it is enabled, once per mount. When the page had no user input yet, the player was restored on load rather than started, and focus stays where it is.
+Focuses the play/pause button once it is enabled, once per mount. When the page had no user input yet, the player was restored on load rather than started, and focus stays where it is. It never moves focus in standalone, which is the page itself, as in the audio player.
 
 ```typescript
 function usePlayPauseFocus(isDisabled: boolean): React.RefObject<HTMLButtonElement | null>

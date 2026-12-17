@@ -5,6 +5,7 @@ import { ThActionsTokens, ThAudioActionsTokens, ThDockingKeys, ThDockingPref } f
 import { ThAudioPreferencesContext } from "../ThAudioPreferencesContext";
 import { ThPreferencesContext } from "../ThPreferencesContext";
 import { ThReadAloudPreferencesContext } from "../ThReadAloudPreferencesContext";
+import { ThReadAloudStandaloneContext } from "../ThReadAloudStandaloneContext";
 
 export interface ActionsPreferences {
   docking: ThDockingPref<ThDockingKeys>;
@@ -29,6 +30,7 @@ export const useActionsPreferences = (): ActionsPreferences => {
   const audioCtx = useContext(ThAudioPreferencesContext);
   const readerCtx = useContext(ThPreferencesContext);
   const readAloudCtx = useContext(ThReadAloudPreferencesContext);
+  const isReadAloudStandalone = useContext(ThReadAloudStandaloneContext);
 
   const audioPrimaryKeys = audioCtx?.preferences.actions.primary.keys;
   const audioSecondaryKeys = audioCtx?.preferences.actions.secondary.keys;
@@ -50,11 +52,14 @@ export const useActionsPreferences = (): ActionsPreferences => {
       docking: readerCtx.preferences.docking,
       actionsKeys: {
         ...readAloudCtx?.preferences.actions.keys,
-        ...readAloudCtx?.preferences.standalone.actions.secondary.keys,
-        ...readerCtx.preferences.actions.keys
+        ...readerCtx.preferences.actions.keys,
+        ...(isReadAloudStandalone ? {
+          ...readAloudCtx?.preferences.standalone.actions.primary.keys,
+          ...readAloudCtx?.preferences.standalone.actions.secondary.keys
+        } : {})
       } as Record<string, ThActionsTokens | ThAudioActionsTokens>,
     };
-  }, [readerCtx, readAloudCtx]);
+  }, [readerCtx, readAloudCtx, isReadAloudStandalone]);
 
   if (audioResult) return audioResult;
   if (readerResult) return readerResult;

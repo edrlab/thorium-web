@@ -254,7 +254,7 @@ They move from the text being read, even when the reader is away from it. Like t
 
 `actions` configures the buttons of the players. Use enum `ThReadAloudActionKeys` to reference them: `volume`, `rate`, `sleepTimer`, `settings`, `reattach` and `toc`.
 
-The mini player, the expanded player and the [standalone](#standalone) media actions each have their own display order, and share the same `keys`:
+The mini player and the expanded player each have their own display order, and share the same `keys`, while [standalone](#standalone) has its own actions in `standalone.actions`:
 
 ```typescript
 actions: {
@@ -284,21 +284,35 @@ actions: {
 }
 ```
 
-The mini player’s `collapse` works like the [collapsibility of reader actions](./Customization.md#collapsibility-and-visibility). By default, it is `true`: the actions take the space left in the mini player, and those that don’t fit move to an overflow menu, depending on their `visibility`.
+The mini player’s and standalone header’s `collapse` work like the [collapsibility of reader actions](./Customization.md#collapsibility-and-visibility). The mini player’s is `true` by default: the actions take the space left in it, and those that don’t fit move to an overflow menu, depending on their `visibility`.
 
-The rate action is disabled when the current voice can’t change its rate. The reattach action is only shown while the reader is away from what is read, so it never shows when `detachable` is `false`. It has no shortcut by default; one set in its key works like the other actions’.
+Standalone uses the audio player’s tokens and shortcuts: `Shift + Alt + R` for the rate, `T` for the table of contents, `S` for the sleep timer and `P` for the settings, with `Shift + Alt`. They are only registered in standalone, so they never conflict with the reader’s shortcuts, and only for actions in a display order, as in the audio player. The players in a reader have none by default.
+
+The rate action is disabled when the current voice can’t change its rate. Its popover is configured with the `rate` settings key, see [Keys](#keys). With media overlays, the volume action is hidden on iOS, which ignores media element volume changes, as in the audio player. The reattach action is only shown while the reader is away from what is read, so it never shows when `detachable` is `false`. It has no shortcut by default; one set in its key works like the other actions’.
 
 Each key accepts the tokens of reader actions or of audio primary actions, so a key can use either `popover` or `compactPopover` (see [`fallbackSheet`](./Docking.md#fallbacksheet)). By default, volume and rate use `compactPopover`, while the settings use `popover`, as its header holds the back button of the voice, highlight, prosody and verbosity subpanels.
 
 An action opened from the expanded player can’t use `bottomSheet` at a breakpoint where the player itself is a popover, modal or fullscreen sheet: these make everything outside them inert, including the bottom sheet. Use `bottomSheet` only where the player is docked or a bottom sheet too.
 
+## Publication Metadata
+
+`publicationMetadata.order` orders the metadata of the expanded player and of standalone, as the audio player’s does, using enum `ThAudioPublicationMetadataComponent`: one title variant (`title`, `titleWithSubtitle` or `subtitleWithTitle`), optionally with `authors` before or after it. It shows the title with its subtitle by default:
+
+```typescript
+publicationMetadata: {
+  order: [
+    ThAudioPublicationMetadataComponent.titleWithSubtitle
+  ]
+}
+```
+
 ## Standalone
 
-Standalone is read aloud without the publication on screen (see [`listen`](../packages/Reader/ReadMe.md)). `standalone` configures its actions and layout, while its back link, docking, themes and breakpoints are the reader’s. Its settings leave out the highlight group, as nothing is highlighted.
+Standalone is read aloud without the publication on screen (see [`listen`](../packages/Reader/ReadMe.md)). Everything specific to it is in `standalone`, shaped like the [audio player](./audio/Customization.md)’s equivalents: its actions, settings, layout and themes. Its back link, docking and breakpoints are the reader’s, and its settings values are read aloud’s, so they carry over from the reader.
 
 ### Actions
 
-Like the audio player, `standalone.actions` splits its actions between the media actions (`primary`), whose tokens are in `actions.keys`, and its header (`secondary`), which works like reader actions, with its own `displayOrder`, `collapse` and `keys`. By default, the header shows fullscreen:
+Like the audio player, standalone splits its actions between the media actions (`primary`) and its header (`secondary`), each with its own `keys` and shortcuts. Header actions are resolved in the plugins’ `actions`, where `createReadAloudStandaloneDefaultPlugin` registers the settings:
 
 ```typescript
 standalone: {
@@ -308,29 +322,56 @@ standalone: {
         ThReadAloudActionKeys.volume,
         ThReadAloudActionKeys.rate,
         ThReadAloudActionKeys.toc,
-        ThReadAloudActionKeys.sleepTimer,
-        ThReadAloudActionKeys.settings
-      ]
+        ThReadAloudActionKeys.sleepTimer
+      ],
+      keys: {
+        [ThReadAloudActionKeys.volume]: defaultReadAloudStandaloneVolumeAction,
+        [ThReadAloudActionKeys.rate]: defaultReadAloudStandaloneRateAction,
+        [ThReadAloudActionKeys.toc]: defaultReadAloudStandaloneTocAction,
+        [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudStandaloneSleepTimerAction
+      }
     },
     secondary: {
       displayOrder: [
-        ThActionsKeys.fullscreen
+        ThReadAloudActionKeys.settings
       ],
-      collapse: true,
+      collapse: {
+        [ThBreakpoints.compact]: 2,
+        [ThBreakpoints.medium]: 3
+      },
       keys: {
-        [ThActionsKeys.fullscreen]: defaultFullscreenAction
+        [ThReadAloudActionKeys.settings]: defaultReadAloudStandaloneSettingsAction
       }
     }
   }
 }
 ```
 
+The header’s `collapse` shows at most 2 actions at the compact breakpoint and 3 at the medium one, as the audio player’s.
+
+### Settings
+
+`standalone.settings.order` orders the standalone settings. Like the audio player’s, they start with the theme, using the [standalone themes](#themes), and leave out the highlight group, as nothing is highlighted:
+
+```typescript
+standalone: {
+  settings: {
+    order: [
+      ThSettingsKeys.theme,
+      ThReadAloudKeys.voiceGroup,
+      ThReadAloudKeys.prosodyGroup,
+      ThReadAloudKeys.verbosityGroup
+    ]
+  }
+}
+```
+
 ### Layout
 
-`standalone.theming.layout` orders the components of the single-column (`compact`) and two-column (`expanded`) layouts, using enum `ThReadAloudStandaloneComponent`:
+`standalone.theming.layout` orders the components of the single-column (`compact`) and two-column (`expanded`) layouts, using enum `ThReadAloudStandaloneComponent`, as the audio player’s `theming.layout`:
 
 - `cover`: cover image
-- `metadata`: title and authors
+- `metadata`: the publication’s metadata, in the order of [`publicationMetadata`](#publication-metadata)
 - `playbackControls`: previous, play/pause and next
 - `progressBar`: where reading is in the resource being read, to seek elsewhere in it, by percentage
 - `mediaActions`: the actions in `standalone.actions.primary.displayOrder`
@@ -382,6 +423,32 @@ standalone: {
 }
 ```
 
+### Themes
+
+`standalone.theming.themes` configures the standalone themes, as the audio player’s `theming.themes`: `readAloudStandaloneOrder` orders them, `keys` holds their tokens and `systemThemes` the ones `auto` follows. Like the audio player’s, they are light and dark by default, and `auto` takes its colors from the cover, else follows the system. The theme picked is standalone’s own, apart from the reader’s:
+
+```typescript
+standalone: {
+  theming: {
+    themes: {
+      readAloudStandaloneOrder: [
+        "auto",
+        ThThemeKeys.light,
+        ThThemeKeys.dark
+      ],
+      systemThemes: {
+        light: ThThemeKeys.light,
+        dark: ThThemeKeys.dark
+      },
+      keys: {
+        [ThThemeKeys.light]: lightTheme,
+        [ThThemeKeys.dark]: darkTheme
+      }
+    }
+  }
+}
+```
+
 ## Settings
 
 `settings` configures the settings. Use enum `ThReadAloudKeys` to reference them.
@@ -412,7 +479,7 @@ The options of these settings come from what the TS-Toolkit supports. The segmen
 
 The `keys` object configures some of the settings.
 
-`rate`, `pitch`, `volume` and `pauseDuration` accept a `ThSettingsRangePrefRequired` object, like [audio range settings](./audio/Settings.md#range-settings):
+`rate`, `pitch`, `volume` and `pauseDuration` accept a `ThSettingsRangePrefRequired` object, like [audio range settings](./audio/Settings.md#range-settings). `rate` configures both the prosody settings and the popover of the rate action, `sliderWithPresets` from 0.75× to 2× by default, as the audio player’s playback rate:
 
 - `variant`: `slider`, `incrementedSlider`, or `numberField`. `rate` also supports `sliderWithPresets`.
 - `range`, `step`, `placeholder`, and `presets` for `sliderWithPresets`.
@@ -697,7 +764,9 @@ settings: {
 `createReadAloudPreferences` warns, without throwing, when:
 
 - a key in a player’s `displayOrder` has no entry in `actions.keys`;
-- a key in `standalone.actions.secondary.displayOrder` has no entry in its `keys`;
+- a key in `standalone.actions.primary.displayOrder` or `standalone.actions.secondary.displayOrder` has no entry in its `keys`;
+- a theme in `standalone.theming.themes.readAloudStandaloneOrder` has no entry in its `keys`, except `auto`;
+- `publicationMetadata.order` has more than one title variant, keeping the first;
 - a preset in `highlight.presets.order` has no entry in its `keys`, except `none` and `custom`;
 - a preset in `prosody.presets.order` has no entry in its `keys`, except `default` and `custom`;
 - `highlight.themes.default` has no entry in `highlight.themes.keys`;

@@ -6,6 +6,7 @@ import { ThThemeKeys, ThemeKeyType, useTheming } from "@/preferences";
 
 import { usePreferences } from "@/preferences/hooks/usePreferences";
 import { useAudioPreferences } from "@/preferences/hooks/useAudioPreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { ThAudioPreferencesProvider } from "@/preferences/ThAudioPreferencesProvider";
 import { ThPreferencesProvider } from "@/preferences/ThPreferencesProvider";
 import { ThReadAloudPreferencesProvider } from "@/preferences/ThReadAloudPreferencesProvider";
@@ -99,6 +100,8 @@ export interface ReaderPlugins {
   webPub?: ThPluginFactory;
   audio?: ThPluginFactory;
   divina?: ThPluginFactory;
+  /** Read aloud standalone, for EPUB and WebPub publications opened with `listen`. */
+  listen?: ThPluginFactory;
 }
 
 export interface ReaderComponentProps<
@@ -159,7 +162,9 @@ export interface ReaderComponentProps<
 export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences, i18n: i18nOptions, mediaElementSetup, audioMseLoaderFactory, resolveCoverUrl, listen, ...props }: ReaderComponentProps<any, any>) => {
   const [resolvedPlugins, setResolvedPlugins] = useState<ThPlugin[] | undefined>(undefined);
 
-  const pendingFactory = profile === "epub" ? plugins?.epub
+  // Divina has no read aloud
+  const pendingFactory = listen && profile !== "divina" ? plugins?.listen
+    : profile === "epub" ? plugins?.epub
     : profile === "webPub" ? plugins?.webPub
     : profile === "audio" ? plugins?.audio
     : profile === "divina" ? plugins?.divina
@@ -209,9 +214,13 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
           adapter={ readAloudPreferences?.adapter as ThReadAloudPreferencesAdapter<any> | undefined }
         >
           <ThI18nProvider { ...i18nOptions }>
-            <StatefulLoader isLoading={ isLoading ?? false }>
-              <StatefulReaderContent profile={ profile } { ...props } listen={ listen } coverUrl={ coverUrl } plugins={ resolvedPlugins } />
-            </StatefulLoader>
+            { /* Divina has no read aloud */ }
+            { listen && profile !== "divina"
+              ? <StatefulReadAloudStandaloneContent profile={ profile === "epub" ? "epub" : "webPub" } { ...props } coverUrl={ coverUrl } plugins={ resolvedPlugins } externalLoading={ isLoading ?? false } />
+              : <StatefulLoader isLoading={ isLoading ?? false }>
+                  <StatefulReaderContent profile={ profile } { ...props } coverUrl={ coverUrl } plugins={ resolvedPlugins } />
+                </StatefulLoader>
+            }
           </ThI18nProvider>
         </ThReadAloudPreferencesProvider>
       </ThPreferencesProvider>
@@ -278,6 +287,66 @@ const StatefulAudioContent = ({ publication, localDataKey, positionStorage, publ
   );
 };
 
+// ─── Read aloud standalone inner content ──────────────────────────────────────
+
+interface ReadAloudStandaloneContentProps {
+  profile: "epub" | "webPub";
+  publication: Publication;
+  localDataKey: string | null;
+  positionStorage?: PositionStorage;
+  publicationKey?: string | null;
+  settingsStorage?: SettingsStorage;
+  readAloud?: ReadAloudConfig;
+  plugins?: ThPlugin[];
+  coverUrl?: string;
+  externalLoading: boolean;
+}
+
+// Themed as the audio player, with its own themes and slot
+const StatefulReadAloudStandaloneContent = ({ coverUrl, externalLoading, ...props }: ReadAloudStandaloneContentProps) => {
+  const { preferences } = usePreferences();
+  const { preferences: readAloudPreferences } = useReadAloudPreferences();
+  const themeObject = useAppSelector(state => state.theming.theme);
+  const dispatch = useAppDispatch();
+
+  const { coverBlobUrl, coverReady } = useCoverBlobUrl(coverUrl);
+
+  const { themes } = readAloudPreferences.standalone.theming;
+
+  const { themeResolved, setContainerRef } = useTheming<ThemeKeyType>({
+    theme: themeObject.readAloudStandalone ?? "auto",
+    themeKeys: themes.keys,
+    systemKeys: themes.systemThemes,
+    breakpointsMap: preferences.theming.breakpoints,
+    coverUrl: coverBlobUrl,
+    autoThemeSource: "cover",
+    initProps: {
+      ...propsToCSSVars(preferences.theming.icon, { prefix: prefixString("icon") }),
+      ...propsToCSSVars(preferences.theming.layout, {
+        prefix: prefixString("layout"),
+        exclude: ["ui"]
+      })
+    },
+    onCoverThemeGenerated: (themeTokens) => dispatch(setCoverTheme(themeTokens)),
+    onBreakpointChange: (breakpoint) => dispatch(setBreakpoint(breakpoint)),
+    onContainerBreakpointChange: (breakpoint) => dispatch(setContainerBreakpoint(breakpoint)),
+    onColorSchemeChange: (colorScheme) => dispatch(setColorScheme(colorScheme)),
+    onContrastChange: (contrast) => dispatch(setContrast(contrast)),
+    onForcedColorsChange: (forcedColors) => dispatch(setForcedColors(forcedColors)),
+    onMonochromeChange: (isMonochrome) => dispatch(setMonochrome(isMonochrome)),
+    onReducedMotionChange: (reducedMotion) => dispatch(setReducedMotion(reducedMotion)),
+    onReducedTransparencyChange: (reducedTransparency) => dispatch(setReducedTransparency(reducedTransparency))
+  });
+
+  return (
+    <StatefulLoader isLoading={ externalLoading || !themeResolved || !coverReady }>
+      <Suspense>
+        <StatefulReadAloudStandalone { ...props } containerRefSetter={ setContainerRef } />
+      </Suspense>
+    </StatefulLoader>
+  );
+};
+
 // ─── Reader inner content ─────────────────────────────────────────────────────
 
 interface ReaderContentProps {
@@ -288,12 +357,11 @@ interface ReaderContentProps {
   publicationKey?: string | null;
   settingsStorage?: SettingsStorage;
   readAloud?: ReadAloudConfig;
-  listen?: boolean;
   plugins?: ThPlugin[];
   coverUrl?: string;
 }
 
-const StatefulReaderContent = ({ profile, publication, plugins, coverUrl, listen, ...props }: ReaderContentProps) => {
+const StatefulReaderContent = ({ profile, publication, plugins, coverUrl, ...props }: ReaderContentProps) => {
   const { preferences, resolveFontLanguage } = usePreferences();
   const themeObject = useAppSelector(state => state.theming.theme);
   const isFXL = useAppSelector(state => state.publication.isFXL);
@@ -339,11 +407,6 @@ const StatefulReaderContent = ({ profile, publication, plugins, coverUrl, listen
     onReducedMotionChange: (reducedMotion) => dispatch(setReducedMotion(reducedMotion)),
     onReducedTransparencyChange: (reducedTransparency) => dispatch(setReducedTransparency(reducedTransparency))
   });
-
-  // Divina has no read aloud
-  if (listen && profile !== "divina") {
-    return <Suspense><StatefulReadAloudStandalone profile={ profile === "epub" ? "epub" : "webPub" } publication={ publication } { ...props } plugins={ plugins } containerRefSetter={ setContainerRef } /></Suspense>;
-  }
 
   switch (profile) {
     case "epub":

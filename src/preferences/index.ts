@@ -11,6 +11,7 @@ export * from "./defaultPreferences";
 export * from "./ThPreferencesProvider";
 export * from "./readAloudPreferences";
 export * from "./ThReadAloudPreferencesContext";
+export * from "./ThReadAloudStandaloneContext";
 export * from "./ThReadAloudPreferencesProvider";
 export * from "./adapters";
 export * from "./helpers";

@@ -4,8 +4,8 @@ import { useCallback } from "react";
 
 import { ThSettingsRangeVariant } from "@/preferences/models";
 import { StatefulSliderWithPresets } from "../../../Settings/StatefulSliderWithPresets";
-import { ThSlider } from "@/core/Components/Settings/ThSlider";
-import { ThNumberField } from "@/core/Components/Settings/ThNumberField";
+import { StatefulSlider } from "../../../Settings/StatefulSlider";
+import { StatefulNumberField } from "../../../Settings/StatefulNumberField";
 import { StatefulActionContainerProps } from "../../../Actions/models/actions";
 
 import { useI18n } from "@/i18n/useI18n";
@@ -41,11 +41,13 @@ export const StatefulPlaybackRateContainer = ({ triggerRef, placement = "top", c
   }, [dispatch, profile, actionKey]);
 
   const renderContent = () => {
-    if (config.variant === ThSettingsRangeVariant.slider) {
+    if (config.variant === ThSettingsRangeVariant.slider || config.variant === ThSettingsRangeVariant.incrementedSlider) {
       return (
         <div className={ compounds.slider.className }>
-          <ThSlider
-            aria-label={ t("reader.playback.preferences.playbackRate.descriptive") }
+          <StatefulSlider
+            standalone
+            displayTicks={ config.variant === ThSettingsRangeVariant.incrementedSlider }
+            label={ t("reader.playback.preferences.playbackRate.descriptive") }
             range={ range }
             step={ config.step }
             value={ playbackRate }
@@ -58,12 +60,19 @@ export const StatefulPlaybackRateContainer = ({ triggerRef, placement = "top", c
     if (config.variant === ThSettingsRangeVariant.numberField) {
       return (
         <div className={ compounds.numberField.className }>
-          <ThNumberField
-            aria-label={ t("reader.playback.preferences.playbackRate.descriptive") }
+          <StatefulNumberField
+            standalone
+            label={ t("reader.playback.preferences.playbackRate.descriptive") }
             range={ range }
             step={ config.step }
             value={ playbackRate }
-            onChange={ updatePreference }
+            onChange={ (v) => updatePreference(v as number) }
+            steppers={{
+              decrementLabel: t("common.actions.decrease"),
+              incrementLabel: t("common.actions.increase")
+            }}
+            isWheelDisabled={ true }
+            isVirtualKeyboardDisabled={ true }
           />
         </div>
       );

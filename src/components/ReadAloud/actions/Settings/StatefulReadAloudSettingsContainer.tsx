@@ -34,7 +34,14 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setActionOpen } from "@/lib/actionsReducer";
 import { setReadAloudSettingsContainer } from "@/lib/readAloudPlayerReducer";
 
-export const StatefulReadAloudSettingsContainer = ({ triggerRef, placement = "top" }: StatefulActionContainerProps) => {
+export const StatefulReadAloudSettingsContainer = (props: StatefulActionContainerProps) => {
+  const { preferences } = useReadAloudPreferences();
+
+  return <StatefulReadAloudSettingsPanel { ...props } order={ preferences.settings.order } />;
+};
+
+// The settings of `order`, with the groups' subpanels
+export const StatefulReadAloudSettingsPanel = ({ triggerRef, placement = "top", order }: StatefulActionContainerProps & { order: string[] }) => {
   const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { settingsComponentsMap } = usePlugins();
@@ -45,7 +52,7 @@ export const StatefulReadAloudSettingsContainer = ({ triggerRef, placement = "to
 
   const docking = useDocking(ThReadAloudActionKeys.settings);
 
-  const settingItems = preferences.settings.order;
+  const settingItems = order;
   const voicePrefs = preferences.settings.voice;
   const highlightPrefs = preferences.settings.highlight;
   const prosodyPrefs = preferences.settings.prosody;

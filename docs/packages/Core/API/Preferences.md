@@ -188,6 +188,10 @@ interface Props<K extends CustomizableKeys = DefaultKeys> {
 }
 ```
 
+### ThReadAloudStandaloneContext
+
+`true` under standalone, which `StatefulReadAloudStandalone` provides. `useActionsPreferences` then adds the `standalone.actions` keys to the actions’ tokens, and `useSharedPreferences` gives the `standalone.theming.themes`, so that their shortcuts and tooltips stay out of a reader. Provide it when composing standalone from its components.
+
 Without `initialPreferences`, it uses `defaultReadAloudPreferences`.
 
 ### StatefulReadAloudPreferencesProvider
@@ -217,7 +221,9 @@ Must be used within a `<ThReadAloudPreferencesProvider>`.
 
 Helper to create a validated `ThReadAloudPref` object. Validates at runtime:
 - Keys in the players’ display orders are present in `actions.keys`
-- Keys in `standalone.actions.secondary.displayOrder` are present in its `keys`
+- Keys in `standalone.actions.primary.displayOrder` and `standalone.actions.secondary.displayOrder` are present in their `keys`
+- Theme keys referenced in `standalone.theming.themes.readAloudStandaloneOrder` exist in its `keys`
+- `publicationMetadata.order` has a single title variant
 - `settings.highlight.themes.default` is present in its `keys`
 - Highlight and prosody presets in their `order` are present in their `keys`
 - Slider presets are reachable given the configured `range` and `step`

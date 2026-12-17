@@ -4,6 +4,7 @@ import readAloudStyles from "./assets/styles/thorium-web.readAloud.module.css";
 
 import { StatefulReadAloudCover } from "./StatefulReadAloudCover";
 import { StatefulReadAloudMetadata } from "./StatefulReadAloudMetadata";
+import { StatefulReadAloudChapter } from "./StatefulReadAloudChapter";
 import { StatefulReadAloudPlaybackControls } from "./StatefulReadAloudPlaybackControls";
 import { StatefulReadAloudMediaActions } from "./StatefulReadAloudMediaActions";
 
@@ -15,7 +16,9 @@ export const StatefulReadAloudPlayer = () => {
   return (
     <div className={ readAloudStyles.player }>
       <StatefulReadAloudCover />
-      <StatefulReadAloudMetadata />
+      <StatefulReadAloudMetadata>
+        <StatefulReadAloudChapter />
+      </StatefulReadAloudMetadata>
       <StatefulReadAloudPlaybackControls />
       <StatefulReadAloudMediaActions displayOrder={ preferences.actions.expanded.displayOrder } />
     </div>

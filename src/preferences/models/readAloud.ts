@@ -1,10 +1,10 @@
 import { ThCollapsibilityVisibility } from "@/core/Components/Actions/hooks/useCollapsibility";
 import { BreakpointsMap } from "@/core/Hooks/useBreakpoints";
-import { ThActionsKeys, ThActionsTokens, ThAudioActionsTokens, ThDockingTypes, defaultFullscreenAction, ThSheetHeaderVariant, ThSheetTypes, TEXT_INPUT_SELECTORS } from "./actions";
+import { ThActionsTokens, ThAudioActionsTokens, ThDockingTypes, ThSheetHeaderVariant, ThSheetTypes, TEXT_INPUT_SELECTORS } from "./actions";
 import { ThSettingsTimerPref, ThSettingsTimerVariant } from "./audio";
-import { ThBreakpoints, ThNavigationAffordance, ThReadAloudProgressBarVariant, ThReadAloudStandaloneComponent } from "./ui";
-import { ThThemeKeys } from "./theme";
-import { ThSettingsRangePrefRequired, ThSettingsRangeVariant, ThSettingsRangePlaceholder } from "./settings";
+import { ThAudioPublicationMetadataComponent, ThBreakpoints, ThPublicationMetadataOrder, ThNavigationAffordance, ThReadAloudProgressBarVariant, ThReadAloudStandaloneComponent } from "./ui";
+import { ThThemeKeys, lightTheme, darkTheme } from "./theme";
+import { ThSettingsKeys, ThSettingsRangePrefRequired, ThSettingsRangeVariant, ThSettingsRangePlaceholder } from "./settings";
 import { CSSColor } from "./CSSValues";
 
 import { BuiltinDecorationStyle, DecorationStyleType, ReadAloudAutoPause } from "@readium/navigator";
@@ -242,6 +242,74 @@ export const defaultReadAloudTocAction: ThAudioActionsTokens = {
   }
 };
 
+// Standalone actions, with the audio player's tokens and shortcuts
+export const defaultReadAloudStandaloneVolumeAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.always,
+  shortcut: null,
+  sheet: {
+    defaultSheet: ThSheetTypes.compactPopover,
+    breakpoints: {}
+  },
+  docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudStandaloneRateAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.always,
+  shortcut: {
+    label: "R",
+    keyCombos: [{ keyCode: 82, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  },
+  sheet: {
+    defaultSheet: ThSheetTypes.compactPopover,
+    breakpoints: { [ThBreakpoints.compact]: ThSheetTypes.bottomSheet }
+  },
+  snapped: {
+    minHeight: "content-height"
+  },
+  docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudStandaloneSleepTimerAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.partially,
+  shortcut: {
+    label: "S",
+    keyCombos: [{ keyCode: 83, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  },
+  sheet: {
+    defaultSheet: ThSheetTypes.modal,
+    breakpoints: {
+      [ThBreakpoints.compact]: ThSheetTypes.bottomSheet,
+      [ThBreakpoints.medium]: ThSheetTypes.bottomSheet
+    }
+  },
+  snapped: {
+    minHeight: "content-height"
+  },
+  docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudStandaloneTocAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.partially,
+  shortcut: {
+    label: "T",
+    keyCombos: [{ keyCode: 84, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  },
+  sheet: {
+    defaultSheet: ThSheetTypes.modal,
+    breakpoints: {
+      [ThBreakpoints.compact]: ThSheetTypes.fullscreen,
+      [ThBreakpoints.medium]: ThSheetTypes.fullscreen
+    }
+  },
+  docked: {
+    dockable: ThDockingTypes.both,
+    dragIndicator: false,
+    width: 360,
+    minWidth: 320,
+    maxWidth: 450
+  }
+};
+
 // Popover rather than compact popover, its header holds the back button of the submenus
 export const defaultReadAloudSettingsAction: ThActionsTokens = {
   visibility: ThCollapsibilityVisibility.partially,
@@ -260,16 +328,25 @@ export const defaultReadAloudSettingsAction: ThActionsTokens = {
   docked: { dockable: ThDockingTypes.none }
 };
 
+export const defaultReadAloudStandaloneSettingsAction: ThActionsTokens = {
+  ...defaultReadAloudSettingsAction,
+  shortcut: {
+    label: "P",
+    keyCombos: [{ keyCode: 80, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  }
+};
+
 export const defaultReadAloudReattachAction: ThActionsTokens = {
   visibility: ThCollapsibilityVisibility.always,
   shortcut: null
 };
 
 export const defaultReadAloudRate: ThSettingsRangePrefRequired = {
-  variant: ThSettingsRangeVariant.slider,
+  variant: ThSettingsRangeVariant.sliderWithPresets,
   range: [0.5, 4],
   step: 0.05,
-  placeholder: ThSettingsRangePlaceholder.range
+  placeholder: ThSettingsRangePlaceholder.range,
+  presets: [0.75, 1, 1.25, 1.5, 1.75, 2]
 };
 
 export const defaultReadAloudPitch: ThSettingsRangePrefRequired = {
@@ -506,19 +583,35 @@ export const defaultReadAloudPreferences = {
           ThReadAloudActionKeys.volume,
           ThReadAloudActionKeys.rate,
           ThReadAloudActionKeys.toc,
-          ThReadAloudActionKeys.sleepTimer,
-          ThReadAloudActionKeys.settings
-        ]
+          ThReadAloudActionKeys.sleepTimer
+        ],
+        keys: {
+          [ThReadAloudActionKeys.volume]: defaultReadAloudStandaloneVolumeAction,
+          [ThReadAloudActionKeys.rate]: defaultReadAloudStandaloneRateAction,
+          [ThReadAloudActionKeys.toc]: defaultReadAloudStandaloneTocAction,
+          [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudStandaloneSleepTimerAction
+        }
       },
       secondary: {
         displayOrder: [
-          ThActionsKeys.fullscreen
+          ThReadAloudActionKeys.settings
         ],
-        collapse: true,
+        collapse: {
+          [ThBreakpoints.compact]: 2,
+          [ThBreakpoints.medium]: 3
+        },
         keys: {
-          [ThActionsKeys.fullscreen]: defaultFullscreenAction
+          [ThReadAloudActionKeys.settings]: defaultReadAloudStandaloneSettingsAction
         }
       }
+    },
+    settings: {
+      order: [
+        ThSettingsKeys.theme,
+        ThReadAloudKeys.voiceGroup,
+        ThReadAloudKeys.prosodyGroup,
+        ThReadAloudKeys.verbosityGroup
+      ]
     },
     theming: {
       layout: {
@@ -545,8 +638,28 @@ export const defaultReadAloudPreferences = {
         progressBar: {
           variant: ThReadAloudProgressBarVariant.segmented
         }
+      },
+      themes: {
+        readAloudStandaloneOrder: [
+          "auto",
+          ThThemeKeys.light,
+          ThThemeKeys.dark
+        ],
+        systemThemes: {
+          light: ThThemeKeys.light,
+          dark: ThThemeKeys.dark
+        },
+        keys: {
+          [ThThemeKeys.light]: lightTheme,
+          [ThThemeKeys.dark]: darkTheme
+        }
       }
     }
+  },
+  publicationMetadata: {
+    order: [
+      ThAudioPublicationMetadataComponent.titleWithSubtitle
+    ] as ThPublicationMetadataOrder
   },
   affordances: {
     previous: ThNavigationAffordance.toc,

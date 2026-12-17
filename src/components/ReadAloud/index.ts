@@ -1,5 +1,6 @@
 "use client";
 
+export * from "./StatefulReadAloudChapter";
 export * from "./StatefulReadAloudContainer";
 export * from "./StatefulReadAloudCover";
 export * from "./StatefulReadAloudMetadata";

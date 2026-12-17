@@ -336,6 +336,8 @@ You can set the display order of themes for formats/renditions the Reader suppor
 
 Divina shares the Fixed-Layout theme order and the theme selected by users, since both render images or fixed pages.
 
+The audio player and read aloud standalone have their own themes, with `audioOrder` in the audio preferences and `standalone.theming.themes.readAloudStandaloneOrder` in the read aloud preferences.
+
 Note value `"auto"` is a special case that maps the theme to the OS’ preference (light or dark), it’s not a theme *per se.* It is **required** `systemThemes` is defined for it to work properly.
 
 For instance, to provide light and dark mode (and the `auto` option mentioned above) for Fixed-Layout EPUB:

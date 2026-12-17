@@ -8,9 +8,10 @@ import readerHeaderStyles from "../assets/styles/thorium-web.reader.header.modul
 import overflowMenuStyles from "../Actions/assets/styles/thorium-web.overflow.module.css";
 
 import { Locator, Publication, TimelineItem } from "@readium/shared";
-import { HeadlessNavigator, HeadlessNavigatorListeners } from "@readium/navigator";
+import { HeadlessNavigator, HeadlessNavigatorListeners, KeyboardPeripheralEventData } from "@readium/navigator";
 import { PositionStorage, ReadAloudConfig, SettingsStorage } from "../Reader/StatefulReaderWrapper";
-import { ThReadAloudStandaloneComponent } from "@/preferences/models";
+import { ThDockingKeys, ThReadAloudStandaloneComponent } from "@/preferences/models";
+import { ThReadAloudStandaloneContext } from "@/preferences/ThReadAloudStandaloneContext";
 
 import { ThPlugin, ThPluginRegistry } from "../Plugins/PluginRegistry";
 import { ThPluginProvider } from "../Plugins/PluginProvider";
@@ -26,6 +27,8 @@ import { StatefulReadAloudMediaActions } from "./StatefulReadAloudMediaActions";
 
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud";
 import { useReadAloudInit, useReadAloudMetadata, useReadAloudState } from "./Hooks";
+import { useReadAloudStandaloneKeyboardPeripherals } from "./Hooks/useReadAloudStandaloneKeyboardPeripherals";
+import { useFocusedDockableKey } from "../Docking/hooks/useFocusedDockableKey";
 import { usePositionStorage } from "@/hooks/usePositionStorage";
 import { useSettingsStorage } from "@/hooks/useSettingsStorage";
 import { useDocumentTitle } from "@/core/Hooks/useDocumentTitle";
@@ -40,10 +43,12 @@ import { useI18n } from "@/i18n/useI18n";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setLoading } from "@/lib/readerReducer";
 import { setProgress } from "@/lib/publicationReducer";
+import { dockAction, toggleActionOpen } from "@/lib/actionsReducer";
 
 import { resolveDocumentTitle } from "@/helpers/resolveDocumentTitle";
+import { fromActionPeripheralType, fromDockingPeripheralType } from "@/helpers/peripherals";
 
-import { createDefaultPlugin } from "../Plugins/helpers/createDefaultPlugin";
+import { createReadAloudStandaloneDefaultPlugin } from "../Plugins/helpers/createReadAloudStandaloneDefaultPlugin";
 import classNames from "classnames";
 
 const coverMetadataGroup: [ThReadAloudStandaloneComponent, ThReadAloudStandaloneComponent] = [
@@ -78,7 +83,7 @@ export const StatefulReadAloudStandalone = ({
   const isSettingsHydrated = useSettingsStorage(publicationKey ?? null, profile, settingsStorage);
 
   useLayoutEffect(() => {
-    const registeredPlugins = plugins && plugins.length > 0 ? plugins : [createDefaultPlugin()];
+    const registeredPlugins = plugins && plugins.length > 0 ? plugins : [createReadAloudStandaloneDefaultPlugin()];
     registeredPlugins.forEach(plugin => {
       ThPluginRegistry.register(plugin);
     });
@@ -97,15 +102,17 @@ export const StatefulReadAloudStandalone = ({
   }
 
   return (
-    <ThPluginProvider>
-      <StatefulReadAloudStandaloneInner
-        publication={ publication }
-        localDataKey={ localDataKey }
-        positionStorage={ positionStorage }
-        readAloud={ readAloud }
-        containerRefSetter={ containerRefSetter }
-      />
-    </ThPluginProvider>
+    <ThReadAloudStandaloneContext.Provider value={ true }>
+      <ThPluginProvider>
+        <StatefulReadAloudStandaloneInner
+          publication={ publication }
+          localDataKey={ localDataKey }
+          positionStorage={ positionStorage }
+          readAloud={ readAloud }
+          containerRefSetter={ containerRefSetter }
+        />
+      </ThPluginProvider>
+    </ThReadAloudStandaloneContext.Provider>
   );
 };
 
@@ -131,15 +138,19 @@ const StatefulReadAloudStandaloneInner = ({
 
   const { setLocalData, getLocalData, localData } = usePositionStorage(localDataKey, positionStorage);
   const positionsList = useAppSelector(state => state.publication.positionsList);
+  const profile = useAppSelector(state => state.reader.profile);
+  const getFocusedDockableKey = useFocusedDockableKey();
+  const keyboardPeripherals = useReadAloudStandaloneKeyboardPeripherals();
 
   // Created once, so that storing positions doesn't restart it, its listeners read through this
-  const headlessListeners = useRef<HeadlessNavigatorListeners>({ positionChanged: () => {}, timelineItemChanged: () => {} });
+  const headlessListeners = useRef<HeadlessNavigatorListeners>({ positionChanged: () => {}, timelineItemChanged: () => {}, peripheral: () => {} });
   const [navigator] = useState(() => {
     const stored = getLocalData();
     return new HeadlessNavigator(publication, {
       positionChanged: (locator) => headlessListeners.current.positionChanged(locator),
-      timelineItemChanged: (item) => headlessListeners.current.timelineItemChanged(item)
-    }, (stored && Locator.deserialize(stored)) ?? undefined);
+      timelineItemChanged: (item) => headlessListeners.current.timelineItemChanged(item),
+      peripheral: (data) => headlessListeners.current.peripheral(data)
+    }, (stored && Locator.deserialize(stored)) ?? undefined, { keyboardPeripherals });
   });
   const getNavigator = useCallback(() => navigator, [navigator]);
   const getNavigatorTimeline = useCallback(() => navigator.timeline, [navigator]);
@@ -163,9 +174,25 @@ const StatefulReadAloudStandaloneInner = ({
     }
   }, [updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
 
+  const peripheral = useCallback((data: KeyboardPeripheralEventData) => {
+    const actionKey = fromActionPeripheralType(data.type);
+    if (actionKey && profile) {
+      dispatch(toggleActionOpen({ key: actionKey, profile }));
+      return;
+    }
+
+    const dockingKey = fromDockingPeripheralType(data.type);
+    if (dockingKey && profile) {
+      const focused = getFocusedDockableKey(dockingKey as ThDockingKeys);
+      if (focused) {
+        dispatch(dockAction({ key: focused.key, dockingKey: dockingKey as ThDockingKeys, profile, reserved: focused.reserved }));
+      }
+    }
+  }, [profile, dispatch, getFocusedDockableKey]);
+
   useEffect(() => {
-    headlessListeners.current = { positionChanged: setLocalData, timelineItemChanged: followItem };
-  }, [setLocalData, followItem]);
+    headlessListeners.current = { positionChanged: setLocalData, timelineItemChanged: followItem, peripheral };
+  }, [setLocalData, followItem, peripheral]);
 
   // Reports where reading starts before anything is read, as the other navigators do once loaded
   useEffect(() => {
@@ -203,8 +230,8 @@ const StatefulReadAloudStandaloneInner = ({
   useReadAloudMetadata(publication);
   useTocTreeBuilder(publication, true, getNavigatorTimeline);
 
-  const { secondary } = preferences.standalone.actions;
   const { layout } = preferences.standalone.theming;
+  const { primary, secondary } = preferences.standalone.actions;
 
   const renderComponent = useCallback((component: ThReadAloudStandaloneComponent) => {
     switch (component) {
@@ -217,9 +244,9 @@ const StatefulReadAloudStandaloneInner = ({
       case ThReadAloudStandaloneComponent.progressBar:
         return <StatefulReadAloudProgressBar key={ component } publication={ publication } locator={ localData } />;
       case ThReadAloudStandaloneComponent.mediaActions:
-        return <StatefulReadAloudMediaActions key={ component } displayOrder={ preferences.standalone.actions.primary.displayOrder } />;
+        return <StatefulReadAloudMediaActions key={ component } displayOrder={ primary.displayOrder } />;
     }
-  }, [preferences.standalone.actions.primary.displayOrder, publication, localData]);
+  }, [primary.displayOrder, publication, localData]);
 
   return (
     <NavigatorProvider readAloudNavigator={ readAloudNavigator }>

@@ -15,6 +15,8 @@ import { useI18n } from "@/i18n/useI18n";
 import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useSharedPreferences } from "@/preferences/hooks/useSharedPreferences";
 
+import { useAppSelector } from "@/lib/hooks";
+
 const range = { min: 0, max: 100 };
 
 // Covers the resource being read, as the audio progress bar covers its track, by the progression
@@ -30,6 +32,8 @@ export const StatefulReadAloudProgressBar = ({
   const { preferences } = useReadAloudPreferences();
   const { theming } = useSharedPreferences();
   const { readAloud } = useNavigator();
+
+  const chapter = useAppSelector(state => state.readAloudPlayer.navigation.chapter);
 
   const href = locator?.href.split("#")[0] ?? publication.readingOrder.items[0]?.href;
 
@@ -89,12 +93,16 @@ export const StatefulReadAloudProgressBar = ({
       hoverLabel={ hoverLabel }
       onHoverProgression={ handleHoverProgression }
       segments={ segments }
+      currentChapter={ chapter || "​" } // Zero-width space to prevent shift
       compounds={{
         wrapper: {
           className: readAloudProgressBarStyles.wrapper,
           onKeyDown: (e: React.KeyboardEvent) => {
             if (e.key === "Escape") (document.activeElement as HTMLElement)?.blur();
           }
+        },
+        current: {
+          className: readAloudProgressBarStyles.current
         },
         slider: {
           className: readAloudProgressBarStyles.slider,

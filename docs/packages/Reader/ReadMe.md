@@ -190,7 +190,7 @@ const epubPlugins = async (): Promise<ThPlugin[]> => {
 
 Besides `actions` and `settings`, `components` accepts `primaryAudioActions` for the audio player’s media bar, and `readAloudActions` for the read-aloud players. Read-aloud actions are Trigger/Target pairs like reader actions, keyed by the `readAloudAction` custom key (see [Read Aloud](../../customization/ReadAloud.md#extending-read-aloud)).
 
-The wrapper will not mount the reader until the factory has resolved, ensuring the plugin registry is initialised with the correct plugins from the start. Only the factory matching the active profile is called — unused factories are never loaded.
+The wrapper will not mount the reader until the factory has resolved, ensuring the plugin registry is initialised with the correct plugins from the start. Only the factory matching the active profile is called — unused factories are never loaded. With `listen`, it is `listen`, for read aloud standalone, whose default plugin is `createReadAloudStandaloneDefaultPlugin`: like the audio player’s, it registers its settings in `actions`, for its header, with the read-aloud actions and the reader’s settings components.
 
 ### ReaderPlugins Interface
 
@@ -202,6 +202,7 @@ interface ReaderPlugins {
   webPub?: ThPluginFactory;
   audio?: ThPluginFactory;
   divina?: ThPluginFactory;
+  listen?: ThPluginFactory; // Read aloud standalone, for EPUB and WebPub
 }
 ```
 

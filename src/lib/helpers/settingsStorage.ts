@@ -90,7 +90,8 @@ const FIELD_SETTINGS: { [S in SettingsSlice]: Partial<Record<keyof RootState[S],
 const THEME_SCOPES: Record<ThemeKey, SettingsScope[]> = {
   reflow: ["reflow"],
   fxl: ["fxl", "divina"],
-  audio: ["audio"]
+  audio: ["audio"],
+  readAloudStandalone: ["readAloud"]
 };
 
 const strategyOf = (strategies: ThSettingsStorageStrategies, scope: SettingsScope, setting: string) => {

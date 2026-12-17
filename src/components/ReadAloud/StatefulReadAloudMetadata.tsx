@@ -1,16 +1,19 @@
 "use client";
 
+import { ReactNode } from "react";
+
 import readAloudStyles from "./assets/styles/thorium-web.readAloud.module.css";
 
 import { ThPublicationMetadata } from "@/core/Components/Playback/ThPublicationMetadata";
 
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
+
 import { useAppSelector } from "@/lib/hooks";
 
-export const StatefulReadAloudMetadata = () => {
+export const StatefulReadAloudMetadata = ({ children }: { children?: ReactNode }) => {
+  const { preferences } = useReadAloudPreferences();
   const metadata = useAppSelector(state => state.readAloudPlayer.metadata);
   const progress = useAppSelector(state => state.publication.progress);
-
-  const chapter = useAppSelector(state => state.readAloudPlayer.navigation.chapter);
 
   return (
     <ThPublicationMetadata
@@ -18,8 +21,8 @@ export const StatefulReadAloudMetadata = () => {
       title={ metadata?.title ?? progress?.title ?? "" }
       subtitle={ metadata?.subtitle }
       authors={ metadata?.authors }
-      order={ ["titleWithSubtitle", "authors"] }
-      extra={ chapter && <p className={ readAloudStyles.playerChapter }>{ chapter }</p> }
+      order={ preferences.publicationMetadata.order }
+      extra={ children }
       compounds={ {
         titleGroup: { className: readAloudStyles.playerMetadataTitleGroup },
         title: { className: readAloudStyles.playerMetadataTitle },

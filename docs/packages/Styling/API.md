@@ -325,6 +325,7 @@ This document outlines the available styling classes and custom properties for t
 The cover, metadata, playback controls and actions use the expanded player’s classes.
 
 - `.thorium_web_readAloudProgressBar_wrapper` - Progress bar container
+- `.thorium_web_readAloudProgressBar_current` - Current chapter label
 - `.thorium_web_readAloudProgressBar_slider` - Progress slider
 - `.thorium_web_readAloudProgressBar_track` - Progress slider track
 - `.thorium_web_readAloudProgressBar_thumb` - Progress slider thumb
