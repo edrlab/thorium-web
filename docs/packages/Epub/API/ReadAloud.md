@@ -217,7 +217,7 @@ The dropdown both are built with, for one `language` with its `label`. Voices ar
 
 ### StatefulReadAloudRate, StatefulReadAloudPitch, StatefulReadAloudVolume, StatefulReadAloudPauseDuration
 
-Range settings, rendered according to their `variant` in `settings.keys`. Their range is limited to what the TS-Toolkit supports, and they show the navigator’s value until the user sets one. Rate and pitch are disabled when the current voice doesn’t support changing them.
+Range settings, rendered according to their `variant` in `settings.keys`. Their range is limited to what the TS-Toolkit supports, and they show the navigator’s value until the user sets one. Rate and pitch are disabled when the current voice doesn’t support changing them. Volume is disabled with media overlays on iOS, which ignores media element volume changes.
 
 ### StatefulReadAloudAutoPause, StatefulReadAloudLanguage
 
