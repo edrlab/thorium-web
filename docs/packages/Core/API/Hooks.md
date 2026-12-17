@@ -296,6 +296,7 @@ function useReadAloudNavigator(): {
   ReadAloudNavigatorDestroy: (cb?: Function) => Promise<void>;
   isLoaded: boolean;
   play: (from?: Locator) => Promise<void>;
+  go: (to: Locator) => Promise<boolean>;
   readFromPointer: (event: FrameClickEvent) => Promise<boolean>;
   pause: () => void;
   stop: () => void;
@@ -319,6 +320,7 @@ function useReadAloudNavigator(): {
 - A single instance shared by every caller; `isLoaded` re-renders components when it is loaded or destroyed
 - Loading destroys the previous instance first, and a load superseded by another one is dropped
 - Playback by utterance: `next` and `previous` move to the adjacent utterance, there is no time-based seeking
+- `go` moves to a locator as `play` does, reading on only when playing, and resolves `false` when there is nothing to read there
 - `readFromPointer` starts reading from the utterance under a click or tap, and resolves `false` when it doesn’t handle it: the `readFromPointer` preference is off, or the press isn’t on content read aloud or is on an interactive element
 - `isDetachable` tells whether the reader can move away from the spoken text while reading, `true` until loaded; `isDetached` tells whether it did; `reattach` goes back to it and follows it again without changing playback, and returns `false` when nothing is being read
 - Voices filtered and sorted by the toolkit (`getVoices({ languages })`); the voice is set with the `voice` preference, and `getSetting("voice")` falls back to the navigator’s own voice when it is unset

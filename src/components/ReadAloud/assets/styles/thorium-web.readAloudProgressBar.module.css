@@ -1,22 +1,10 @@
 .wrapper {
   width: 100%;
   max-width: 600px;
-  display: grid;
-  grid-template-areas:
-    "progress progress progress"
-    "start . end";
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  gap: 0.5rem;
   container-type: inline-size;
 }
 
-.slider {
-  grid-area: progress;
-}
-
 .track {
-  grid-area: progress;
   position: relative;
   height: 30px;
   width: auto;
@@ -54,11 +42,6 @@
   background: var(--th-theme-disable);
 }
 
-.slider[data-disabled] .startLabel,
-.slider[data-disabled] .endLabel {
-  color: var(--th-theme-disable);
-}
-
 .thumb[data-dragging] {
   background: var(--th-theme-subdue);
 }
@@ -91,18 +74,4 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-}
-
-.startLabel {
-  grid-area: start;
-  justify-self: start;
-  font-size: 0.875rem;
-  color: var(--th-theme-text);
-}
-
-.endLabel {
-  grid-area: end;
-  justify-self: end;
-  font-size: 0.875rem;
-  color: var(--th-theme-text);
 }

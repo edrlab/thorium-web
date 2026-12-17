@@ -107,7 +107,8 @@ interface ThPlaybackProgressProps {
   maxValue: number;
   onSeek: (value: number) => void;              // Called once the user releases the thumb
   seekTolerance: number;                        // How close the value must get to the seek target to end the drag
-  formatLabels: (value: number) => { start: string; end: string }; // Labels at both ends, for the shown value
+  formatLabels?: (value: number) => { start: string; end: string }; // Labels at both ends, for the shown value; none without it
+  formatDescription?: (value: number) => string; // Describes the shown value to assistive technologies, and is announced while seeking
   currentChapter?: string;                      // Optional chapter label shown above the slider
   seekableRanges?: SeekableRange[];             // Optional seekable ranges, e.g. buffered audio
   hoverLabel?: string;                          // Label shown in the tooltip when hovering

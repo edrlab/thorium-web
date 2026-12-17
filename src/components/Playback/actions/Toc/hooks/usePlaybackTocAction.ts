@@ -21,13 +21,13 @@ export const usePlaybackTocAction = () => {
   const actionKey = isAudio ? ThAudioActionKeys.toc : ThReadAloudActionKeys.toc;
   const isDisabled = isAudio ? isLoading : !readAloud || isLoading;
 
-  // Read aloud can only be moved by reading from there
+  // Read aloud moves as audio does: reading on only when playing
   const goToEntry = useCallback((href: string, cb: () => void) => {
     const link = new Link({ href });
     if (isAudio) {
       navigator.unified.goLink(link, true, cb);
     } else if (readAloud) {
-      readAloud.play(link.locator).then(cb);
+      readAloud.go(link.locator).then(cb);
     }
   }, [isAudio, navigator, readAloud]);
 

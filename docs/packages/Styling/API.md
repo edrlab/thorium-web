@@ -330,8 +330,6 @@ The cover, metadata, playback controls and actions use the expanded player’s c
 - `.thorium_web_readAloudProgressBar_thumb` - Progress slider thumb
 - `.thorium_web_readAloudProgressBar_tick` - Tick marking where a section of the resource starts, in the segmented variant
 - `.thorium_web_readAloudProgressBar_tooltip` - Tooltip shown when hovering the slider
-- `.thorium_web_readAloudProgressBar_startLabel` - Current position, or percentage in the resource without positions
-- `.thorium_web_readAloudProgressBar_endLabel` - Positions left in the resource
 
 ### Mini Player
 

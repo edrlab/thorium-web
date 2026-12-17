@@ -8,7 +8,7 @@ import readerHeaderStyles from "../assets/styles/thorium-web.reader.header.modul
 import overflowMenuStyles from "../Actions/assets/styles/thorium-web.overflow.module.css";
 
 import { Locator, Publication, TimelineItem } from "@readium/shared";
-import { HeadlessNavigator } from "@readium/navigator";
+import { HeadlessNavigator, HeadlessNavigatorListeners } from "@readium/navigator";
 import { PositionStorage, ReadAloudConfig, SettingsStorage } from "../Reader/StatefulReaderWrapper";
 import { ThReadAloudStandaloneComponent } from "@/preferences/models";
 
@@ -132,10 +132,14 @@ const StatefulReadAloudStandaloneInner = ({
   const { setLocalData, getLocalData, localData } = usePositionStorage(localDataKey, positionStorage);
   const positionsList = useAppSelector(state => state.publication.positionsList);
 
-  // Created once, so that storing positions doesn't restart it
+  // Created once, so that storing positions doesn't restart it, its listeners read through this
+  const headlessListeners = useRef<HeadlessNavigatorListeners>({ positionChanged: () => {}, timelineItemChanged: () => {} });
   const [navigator] = useState(() => {
     const stored = getLocalData();
-    return new HeadlessNavigator(publication, (stored && Locator.deserialize(stored)) ?? undefined);
+    return new HeadlessNavigator(publication, {
+      positionChanged: (locator) => headlessListeners.current.positionChanged(locator),
+      timelineItemChanged: (item) => headlessListeners.current.timelineItemChanged(item)
+    }, (stored && Locator.deserialize(stored)) ?? undefined);
   });
   const getNavigator = useCallback(() => navigator, [navigator]);
   const getNavigatorTimeline = useCallback(() => navigator.timeline, [navigator]);
@@ -148,8 +152,7 @@ const StatefulReadAloudStandaloneInner = ({
   const { updateCurrentTocEntry, clearCurrentTocEntry } = useTocEntryTracking(getNavigatorTimeline, tocTree);
   const { updateAdjacentItems, clearAdjacentItems } = useTimelineAdjacency(getNavigatorTimeline);
 
-  const locate = useCallback((locator: Locator) => {
-    const item = navigator.timeline.locate(locator);
+  const followItem = useCallback((item: TimelineItem | undefined) => {
     setCurrentTimelineItem(item);
     if (item) {
       updateAdjacentItems(item);
@@ -158,17 +161,22 @@ const StatefulReadAloudStandaloneInner = ({
       clearAdjacentItems();
       clearCurrentTocEntry();
     }
-  }, [updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry, navigator]);
+  }, [updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
 
+  useEffect(() => {
+    headlessListeners.current = { positionChanged: setLocalData, timelineItemChanged: followItem };
+  }, [setLocalData, followItem]);
+
+  // Reports where reading starts before anything is read, as the other navigators do once loaded
+  useEffect(() => {
+    navigator.load();
+  }, [navigator]);
+
+  // The navigator moves resource by resource, the utterances read within one
   const positionChanged = useCallback((locator: Locator) => {
     setLocalData(locator);
-    locate(locator);
-  }, [setLocalData, locate]);
-
-  // Where reading starts, before anything is read
-  useEffect(() => {
-    locate(navigator.currentLocator);
-  }, [locate, navigator]);
+    followItem(navigator.timeline.locate(locator));
+  }, [setLocalData, followItem, navigator]);
 
   const position = localData?.locations?.position;
 

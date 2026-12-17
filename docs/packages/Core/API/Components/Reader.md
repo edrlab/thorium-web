@@ -38,7 +38,7 @@ interface ThLoaderProps extends Omit<HTMLAttributesWithRef<HTMLDivElement>, "ari
 
 - Automatic ARIA attributes management
 - Conditional rendering of loader content
-- Live region support for screen readers
+- Live region for screen readers while loading only, so the content it wraps is not announced once loaded
 
 ## ThInteractiveOverlay
 

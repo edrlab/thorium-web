@@ -64,7 +64,7 @@ The pieces of the expanded player and of standalone: the cover, the title, autho
 
 ### StatefulReadAloudPreviousButton, StatefulReadAloudNextButton
 
-The previous and next chapter buttons of the players, moving by `affordances.previous` and `affordances.next` from the text being read (see [Previous and Next Chapter](../../../customization/ReadAloud.md#previous-and-next-chapter)). They read aloud from the start of the previous or next item, are labelled with its title, else “Previous resource” or “Next resource”, and are disabled when there is none.
+The previous and next chapter buttons of the players, moving by `affordances.previous` and `affordances.next` from the text being read (see [Previous and Next Chapter](../../../customization/ReadAloud.md#previous-and-next-chapter)). They move reading to the start of the previous or next item, reading on only when playing, are labelled with its title, else “Previous resource” or “Next resource”, and are disabled when there is none.
 
 ```typescript
 interface StatefulReadAloudPreviousButtonProps {
@@ -74,13 +74,13 @@ interface StatefulReadAloudPreviousButtonProps {
 
 ### StatefulReadAloudStandalone
 
-Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, and stores the position of each utterance read. Its settings are stored with the reader’s.
+Read aloud standalone, without a reader, which the reader wrapper renders with `listen`. It reads the publication aloud through a `HeadlessNavigator`, without displaying it, starting from the stored position, which its progress bar, TOC entry and document title show before anything is read, and stores the position of each utterance read. Its settings are stored with the reader’s.
 
 It renders the `standalone.actions.secondary` actions and the `standalone.theming.layout` components with the shared [`StatefulPlayerHeader` and `StatefulPlayerLayout`](../../Audio/API/Controls.md#statefulplayerlayout), inside the reader’s docking. The current TOC entry, progress bar and document title follow the position read.
 
 ### StatefulReadAloudProgressBar
 
-The standalone progress bar, rendered with [`ThPlaybackProgress`](../../Core/API/Components/Playback.md#thplaybackprogress). Like the audio progress bar over its track, it covers the resource being read by the percentage speech and media overlays report, and shows that percentage. Seeking reads aloud from there. Hovering shows the timeline’s section at that point, and the `segmented` variant ticks where each section the timeline can place starts.
+The standalone progress bar, rendered with [`ThPlaybackProgress`](../../Core/API/Components/Playback.md#thplaybackprogress). Like the audio progress bar over its track, it covers the resource being read by the percentage read, as speech and media overlays report it, without labels: percentages don’t read as a player’s times. Assistive technologies get the percentage as its description, announced while seeking. Seeking moves reading there, reading on only when playing. Hovering shows the timeline’s section at that point, and the `segmented` variant ticks where each section the timeline can place starts.
 
 ```typescript
 interface StatefulReadAloudProgressBarProps {

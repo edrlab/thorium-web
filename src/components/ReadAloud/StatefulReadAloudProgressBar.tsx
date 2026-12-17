@@ -68,13 +68,13 @@ export const StatefulReadAloudProgressBar = ({
     setHoverLabel(sections.findLast(section => section.value <= x * 100)?.title ?? resourceTitle);
   }, [sections, resourceTitle]);
 
+  const formatDescription = useCallback((v: number) => t("reader.progression.percentage", { percentage: v }), [t]);
+
   const handleSeek = useCallback((v: number) => {
     const link = href ? publication.readingOrder.findWithHref(href) : undefined;
     const target = link?.locator.copyWithLocations(new LocatorLocations({ progression: v / 100 }));
-    if (target) readAloud?.play(target);
+    if (target) readAloud?.go(target);
   }, [href, publication, readAloud]);
-
-  const formatLabels = useCallback((v: number) => ({ start: `${ v }%`, end: "" }), []);
 
   return (
     <ThPlaybackProgress
@@ -82,9 +82,9 @@ export const StatefulReadAloudProgressBar = ({
       minValue={ range.min }
       maxValue={ range.max }
       onSeek={ handleSeek }
+      formatDescription={ formatDescription }
       // Read aloud only moves once it reads from there, so any change ends the drag
       seekTolerance={ Infinity }
-      formatLabels={ formatLabels }
       isDisabled={ !readAloud }
       hoverLabel={ hoverLabel }
       onHoverProgression={ handleHoverProgression }
@@ -105,12 +105,6 @@ export const StatefulReadAloudProgressBar = ({
         },
         thumb: {
           className: readAloudProgressBarStyles.thumb
-        },
-        startLabel: {
-          className: readAloudProgressBarStyles.startLabel
-        },
-        endLabel: {
-          className: readAloudProgressBarStyles.endLabel
         },
         fragmentTick: {
           className: readAloudProgressBarStyles.tick

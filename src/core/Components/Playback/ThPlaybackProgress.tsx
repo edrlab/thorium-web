@@ -10,7 +10,7 @@ import {
   SliderTrack,
   SliderTrackProps
 } from "react-aria-components";
-import { useOverlayPosition, OverlayContainer, OverlayContainerProps, PositionProps, useObjectRef } from "react-aria";
+import { useOverlayPosition, OverlayContainer, OverlayContainerProps, PositionProps, useObjectRef, useId, VisuallyHidden } from "react-aria";
 
 import { WithRef } from "../customTypes";
 
@@ -33,7 +33,9 @@ export interface ThPlaybackProgressProps {
   onSeek: (value: number) => void;
   // How close the value must get to a seek target before it replaces the dragged value
   seekTolerance: number;
-  formatLabels: (value: number) => { start: string; end: string };
+  formatLabels?: (value: number) => { start: string; end: string };
+  // Describes the value to assistive technologies, and is announced while seeking
+  formatDescription?: (value: number) => string;
   currentChapter?: string;
   seekableRanges?: SeekableRange[];
   hoverLabel?: string;
@@ -62,6 +64,7 @@ export const ThPlaybackProgress = ({
   onSeek,
   seekTolerance,
   formatLabels,
+  formatDescription,
   currentChapter,
   seekableRanges,
   hoverLabel,
@@ -98,7 +101,9 @@ export const ThPlaybackProgress = ({
   });
 
   const displayValue = isDragging ? dragValue : value;
-  const labels = formatLabels(displayValue);
+  const labels = formatLabels?.(displayValue);
+  const description = formatDescription?.(displayValue);
+  const descriptionId = useId();
 
   const span = maxValue - minValue;
 
@@ -182,7 +187,10 @@ export const ThPlaybackProgress = ({
             style={{ position: "absolute", left: "0%", width: 0, height: "100%", top: 0 }}
             aria-hidden="true"
           />
-          <SliderThumb { ...compounds?.thumb } />
+          <SliderThumb
+            { ...compounds?.thumb }
+            aria-describedby={ [description && descriptionId, compounds?.thumb?.["aria-describedby"]].filter(Boolean).join(" ") || undefined }
+          />
         </SliderTrack>
       </Slider>
       { isOpen && hoverLabel && (
@@ -196,8 +204,18 @@ export const ThPlaybackProgress = ({
           </div>
         </OverlayContainer>
       ) }
-      <span { ...compounds?.startLabel } aria-hidden="true">{ labels.start }</span>
-      <span { ...compounds?.endLabel } aria-hidden="true">{ labels.end }</span>
+      { description && (
+        <>
+          <VisuallyHidden id={ descriptionId }>{ description }</VisuallyHidden>
+          <VisuallyHidden aria-live="polite">{ isDragging ? description : "" }</VisuallyHidden>
+        </>
+      ) }
+      { labels && (
+        <>
+          <span { ...compounds?.startLabel } aria-hidden="true">{ labels.start }</span>
+          <span { ...compounds?.endLabel } aria-hidden="true">{ labels.end }</span>
+        </>
+      ) }
     </div>
   );
 };

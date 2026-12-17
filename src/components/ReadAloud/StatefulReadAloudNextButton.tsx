@@ -37,7 +37,7 @@ export const StatefulReadAloudNextButton = ({ isDisabled }: { isDisabled?: boole
     ? nextItem.title
     : t("reader.actions.goToNextResource.descriptive");
 
-  const handlePress = () => nextItem && readAloud?.play(new Link({ href: nextItem.href }).locator);
+  const handlePress = () => nextItem && readAloud?.go(new Link({ href: nextItem.href }).locator);
 
   return (
     <StatefulActionIcon
