@@ -5,7 +5,6 @@ import { useContext, useEffect, useMemo, useRef } from "react";
 import { Link, Locator, Publication, TimelineItem } from "@readium/shared";
 import {
   getVoiceId,
-  HeadlessNavigator,
   IReadAloudDefaults,
   MediaOverlays,
   PublicationGuidedNavigationProvider,
@@ -318,9 +317,6 @@ export const useReadAloudInit = ({
     const engineFactory = configRef.current?.engine;
     const { readFromPointerRules, contextualizationOverrides, segmentationOverrides, substitutions } = configRef.current ?? {};
 
-    // Nothing is on screen to keep awake
-    const isHeadless = navigator instanceof HeadlessNavigator;
-
     let cancelled = false;
 
     // Fixed layout splits sentences into positioned text fragments
@@ -361,7 +357,7 @@ export const useReadAloudInit = ({
         engine,
         mediaOverlays,
         positionsList,
-        keepAwake: keepAwake && !isHeadless,
+        keepAwake,
         readFromPointerRules,
         contextualizationOverrides,
         segmentationOverrides,
