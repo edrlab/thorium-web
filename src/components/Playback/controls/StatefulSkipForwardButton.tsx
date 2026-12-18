@@ -9,7 +9,6 @@ import { StatefulActionIcon } from "../../Actions/Triggers/StatefulActionIcon";
 
 import { useNavigator } from "@/core/Navigator";
 import { useAppSelector } from "@/lib/hooks";
-import { useI18n } from "@/i18n/useI18n";
 
 const forwardIconMap: Record<number, React.ElementType> = {
   5: Forward5Icon,
@@ -17,17 +16,23 @@ const forwardIconMap: Record<number, React.ElementType> = {
   30: Forward30Icon,
 };
 
-export const StatefulSkipForwardButton = ({ className, isDisabled }: { className: string, isDisabled?: boolean }) => {
-  const { t } = useI18n();
+export interface StatefulSkipForwardButtonProps {
+  className: string;
+  label: string;
+  isDisabled?: boolean;
+}
+
+export const StatefulSkipForwardButton = ({
+  className,
+  label,
+  isDisabled
+}: StatefulSkipForwardButtonProps) => {
   const { playback } = useNavigator();
   const { skipForward } = playback;
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
   const skipForwardInterval = useAppSelector(state => state.audioSettings.skipForwardInterval);
 
   const Icon = isAudio ? forwardIconMap[skipForwardInterval] ?? ForwardIcon : ForwardIcon;
-  const label = isAudio
-    ? t("reader.playback.actions.skipForward.descriptive")
-    : t("reader.actions.goToNextSentence.descriptive");
 
   return (
     <StatefulActionIcon

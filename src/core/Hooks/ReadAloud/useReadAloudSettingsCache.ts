@@ -13,6 +13,8 @@ export interface ReadAloudSettingsObject {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -38,6 +40,8 @@ export const useReadAloudSettingsCache = (
   segmentation: ReadAloudSettings["segmentation"] | null,
   pauseDuration: number | null,
   autoPause: ReadAloudSettings["autoPause"] | null,
+  previousStep: ReadAloudSettings["previousStep"] | null,
+  nextStep: ReadAloudSettings["nextStep"] | null,
   rate: number | null,
   pitch: number | null,
   volume: number | null,
@@ -59,6 +63,8 @@ export const useReadAloudSettingsCache = (
       segmentation,
       pauseDuration,
       autoPause,
+      previousStep,
+      nextStep,
       rate,
       pitch,
       volume,
@@ -82,6 +88,8 @@ export const useReadAloudSettingsCache = (
       segmentation,
       pauseDuration,
       autoPause,
+      previousStep,
+      nextStep,
       rate,
       pitch,
       volume,
@@ -102,6 +110,8 @@ export const useReadAloudSettingsCache = (
     segmentation,
     pauseDuration,
     autoPause,
+    previousStep,
+    nextStep,
     rate,
     pitch,
     volume,

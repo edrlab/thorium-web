@@ -58,6 +58,9 @@ import { StatefulReadAloudKeepCentered } from "../../ReadAloud/Settings/Highligh
 import { StatefulReadAloudHighlightGroup } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightGroup";
 import { StatefulReadAloudHighlightPresets } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightPresets";
 import { StatefulReadAloudAutoPause } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPause";
+import { StatefulReadAloudPreviousStep } from "../../ReadAloud/Settings/Navigation/StatefulReadAloudPreviousStep";
+import { StatefulReadAloudNextStep } from "../../ReadAloud/Settings/Navigation/StatefulReadAloudNextStep";
+import { StatefulReadAloudStep } from "../../ReadAloud/Settings/Navigation/StatefulReadAloudStep";
 import { StatefulReadAloudAutoPlay } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPlay";
 import { StatefulReadAloudProsodyGroup } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyGroup";
 import { StatefulReadAloudProsodyPresets } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyPresets";
@@ -260,6 +263,15 @@ export const createDefaultPlugin = (): ThPlugin => {
         },
         [ThReadAloudKeys.autoPlay]: {
           Comp: StatefulReadAloudAutoPlay
+        },
+        [ThReadAloudKeys.step]: {
+          Comp: StatefulReadAloudStep
+        },
+        [ThReadAloudKeys.previousStep]: {
+          Comp: StatefulReadAloudPreviousStep
+        },
+        [ThReadAloudKeys.nextStep]: {
+          Comp: StatefulReadAloudNextStep
         },
         [ThReadAloudKeys.prosodyGroup]: {
           Comp: StatefulReadAloudProsodyGroup

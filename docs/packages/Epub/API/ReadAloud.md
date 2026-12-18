@@ -228,6 +228,10 @@ Range settings, rendered according to their `variant` in `settings.keys`. Their 
 
 Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing after each page in scroll mode, and leaves out pausing after each resource in fixed layout, where each resource is a page. Language, which switches voices for passages in other languages, is disabled while media overlays are read.
 
+### StatefulReadAloudPreviousStep, StatefulReadAloudNextStep, StatefulReadAloudStep
+
+Radio groups of the steps supported by the TS-Toolkit, sentence or paragraph, for skipping backward, forward, or both, as the audio skip intervals’ presets. They store `readAloudSettings.previousStep` and `nextStep`, and are disabled while media overlays are read.
+
 ### StatefulReadAloudAutoPlay
 
 Standalone’s toggle for continuous play, as the audio player’s. It renders the shared [`StatefulAutoPlay`](../../Audio/API/Settings.md#statefulautoplay) and stores `readAloudSettings.standaloneAutoPlay`, which standalone turns into the navigator’s `autoPause`, so it is not submitted itself and can be changed before read aloud loads. Players in a reader don’t use it: they pause with the auto pause setting.
@@ -355,6 +359,10 @@ Activating restores the layout read aloud was in when it was stopped (mini or ex
 ### useReadAloudMiniPlayerType
 
 Returns what the mini player shows at the current breakpoint, from enum `ThMiniPlayerTypes` (`withMetadata` or `controlsOnly`).
+
+### useReadAloudSkipLabels
+
+Returns the `skipBackward` and `skipForward` labels of the read aloud players’ skip buttons: previous or next sentence, or paragraph when its step moves by paragraph. Media overlays always read sentence.
 
 ### usePlayPauseFocus
 

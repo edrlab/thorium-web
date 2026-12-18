@@ -343,6 +343,8 @@ interface ReadAloudSettingsObject {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -363,6 +365,8 @@ function useReadAloudSettingsCache(
   segmentation: ReadAloudSettings["segmentation"] | null,
   pauseDuration: number | null,
   autoPause: ReadAloudSettings["autoPause"] | null,
+  previousStep: ReadAloudSettings["previousStep"] | null,
+  nextStep: ReadAloudSettings["nextStep"] | null,
   rate: number | null,
   pitch: number | null,
   volume: number | null,

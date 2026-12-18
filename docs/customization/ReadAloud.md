@@ -354,7 +354,7 @@ The header’s `collapse` shows at most 2 actions at the compact breakpoint and 
 
 ### Settings
 
-`standalone.settings.order` orders the standalone settings. They are the audio player’s, theme and auto play, with the voice group: the theme uses the [standalone themes](#themes), and auto play, enabled by default, goes on from one chapter to the next. Disabled, standalone pauses where the next button goes, as `affordances.next` sets (see [Previous and Next Chapter](#previous-and-next-chapter)), as the audio player does. Standalone pauses only there: the auto pause setting and the prosody presets’ pauses apply to the players in a reader.
+`standalone.settings.order` orders the standalone settings. They are the audio player’s, theme, skip steps and auto play, with the voice group: the theme uses the [standalone themes](#themes), the skip steps are those of [Display Order](#display-order), and auto play, enabled by default, goes on from one chapter to the next. Disabled, standalone pauses where the next button goes, as `affordances.next` sets (see [Previous and Next Chapter](#previous-and-next-chapter)), as the audio player does. Standalone pauses only there: the auto pause setting and the prosody presets’ pauses apply to the players in a reader.
 
 ```typescript
 standalone: {
@@ -362,6 +362,8 @@ standalone: {
     order: [
       ThSettingsKeys.theme,
       ThReadAloudKeys.voiceGroup,
+      ThReadAloudKeys.previousStep,
+      ThReadAloudKeys.nextStep,
       ThReadAloudKeys.autoPlay
     ]
   }
@@ -495,6 +497,13 @@ settings: {
 - `prosodyGroup`: the prosody presets, with a subpanel for the rate, pause duration and auto pause, see [Prosody](#prosody).
 - `highlightGroup`: the highlight presets, with a subpanel for the highlight styles and keeping the sentence centered, see [Highlight](#highlight).
 - `verbosityGroup`: the verbosity, with a subpanel for the verbosity, abbreviations, notes, glossary, bibliography and page breaks, see [Verbosity](#verbosity).
+
+The skip backward and forward buttons move by sentence by default. These settings change it, and are only in [standalone’s](#settings) default order:
+
+- `previousStep` and `nextStep`: whether skipping backward and forward moves by sentence or by paragraph, each on its own;
+- `step`: both at once.
+
+Use either `step` or the pair `previousStep` and `nextStep`, not both. The buttons’ labels follow the step. Media overlays move by their own fragments, so these settings are disabled while they are read.
 
 The options of these settings come from what the TS-Toolkit supports. The segmentation (by sentence) and the text format (plain) are pinned by Thorium and aren’t offered as settings. Sentences split across elements are joined in fixed layout only.
 
@@ -790,6 +799,7 @@ settings: {
 - a key in `standalone.actions.primary.displayOrder` or `standalone.actions.secondary.displayOrder` has no entry in its `keys`;
 - a theme in `standalone.theming.themes.readAloudStandaloneOrder` has no entry in its `keys`, except `auto`;
 - `publicationMetadata.order` has more than one title variant, keeping the first;
+- `settings.order` or `standalone.settings.order` has both `step` and `previousStep` or `nextStep`;
 - a preset in `highlight.presets.order` has no entry in its `keys`, except `none` and `custom`;
 - a preset in `prosody.presets.order` has no entry in its `keys`, except `default` and `custom`;
 - `highlight.themes.default` has no entry in `highlight.themes.keys`;

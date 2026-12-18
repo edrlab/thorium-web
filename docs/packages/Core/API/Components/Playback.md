@@ -59,24 +59,17 @@ interface ThPublicationMetadataProps extends React.HTMLAttributes<HTMLElement> {
 
 ## ThPlaybackControls
 
-An actions bar laying out playback buttons in a fixed order: previous, skip backward, play/pause, skip forward, next.
+An actions bar for playback buttons, passed as children in the order they are shown.
 
 ### Props
 
 ```typescript
-interface ThPlaybackControlsProps extends Omit<ThActionsBarProps, "children"> {
-  previous?: React.ReactNode;
-  skipBackward?: React.ReactNode;
-  playPause: React.ReactNode;
-  skipForward?: React.ReactNode;
-  next?: React.ReactNode;
-}
+type ThPlaybackControlsProps = ThActionsBarProps;
 ```
 
 ### Features
 
 - Always laid out left to right, whatever the UI direction, as media controls are
-- Each slot takes your own button, only `playPause` is required
 
 ## ThPlaybackProgress
 

@@ -7,6 +7,7 @@ import {
   ThNavigationAffordance,
   ThPublicationMetadataOrder,
   ThReadAloudHighlightPresetKeys,
+  ThReadAloudKeys,
   ThReadAloudProgressBarVariant,
   ThReadAloudProsodyPresetKeys,
   ThReadAloudStandaloneComponent,
@@ -202,6 +203,22 @@ export const createReadAloudPreferences = <K extends CustomizableKeys = {}>(
       }) as ThPublicationMetadataOrder;
     }
   }
+
+  // Validate step mutual exclusivity
+  [
+    { path: "settings.order", order: params.settings?.order },
+    { path: "standalone.settings.order", order: params.standalone?.settings?.order }
+  ].forEach(({ path, order }) => {
+    if (!order) return;
+    const keys = order as string[];
+    const hasStep = keys.includes(ThReadAloudKeys.step);
+    const hasSplitSteps = keys.includes(ThReadAloudKeys.previousStep) || keys.includes(ThReadAloudKeys.nextStep);
+    if (hasStep && hasSplitSteps) {
+      console.warn(
+        `${ path } contains both "${ ThReadAloudKeys.step }" and split step keys. Use one or the other.`
+      );
+    }
+  });
 
   // Validate highlight themes
   if (params.settings?.highlight?.themes) {

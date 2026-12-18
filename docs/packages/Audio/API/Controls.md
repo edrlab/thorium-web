@@ -81,26 +81,28 @@ interface StatefulNextTrackButtonProps {
 
 ### StatefulSkipBackwardButton
 
-In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence, with the generic replay icon.
+In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence or paragraph, with the generic replay icon.
 
-Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class or label of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton` and “Skip backward”, the read aloud players the label of `useReadAloudSkipLabels`.
 
 ```typescript
 interface StatefulSkipBackwardButtonProps {
   className: string;
+  label: string;
   isDisabled?: boolean;
 }
 ```
 
 ### StatefulSkipForwardButton
 
-In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence, with the generic forward icon.
+In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence or paragraph, with the generic forward icon.
 
-Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class or label of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton` and “Skip forward”, the read aloud players the label of `useReadAloudSkipLabels`.
 
 ```typescript
 interface StatefulSkipForwardButtonProps {
   className: string;
+  label: string;
   isDisabled?: boolean;
 }
 ```

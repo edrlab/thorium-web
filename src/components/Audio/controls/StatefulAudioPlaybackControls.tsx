@@ -22,11 +22,23 @@ export const StatefulAudioPlaybackControls = () => {
     <ThPlaybackControls
       className={ audioStyles.audioControls }
       aria-label={ t("audio.player.controls") }
-      previous={ <StatefulPreviousButton isDisabled={ !isTrackReady || isStalled } /> }
-      skipBackward={ <StatefulSkipBackwardButton className={ audioStyles.audioSkipBackwardButton } isDisabled={ !isTrackReady || isStalled } /> }
-      playPause={ <StatefulPlayPauseButton className={ audioStyles.audioPlayPauseButton } isDisabled={ !isTrackReady || isStalled } /> }
-      skipForward={ <StatefulSkipForwardButton className={ audioStyles.audioSkipForwardButton } isDisabled={ !isTrackReady || isStalled } /> }
-      next={ <StatefulNextButton isDisabled={ !isTrackReady || isStalled } /> }
-    />
+    >
+      <StatefulPreviousButton isDisabled={ !isTrackReady || isStalled } />
+      <StatefulSkipBackwardButton
+        className={ audioStyles.audioSkipBackwardButton }
+        label={ t("reader.playback.actions.skipBackward.descriptive") }
+        isDisabled={ !isTrackReady || isStalled }
+      />
+      <StatefulPlayPauseButton
+        className={ audioStyles.audioPlayPauseButton }
+        isDisabled={ !isTrackReady || isStalled }
+      />
+      <StatefulSkipForwardButton
+        className={ audioStyles.audioSkipForwardButton }
+        label={ t("reader.playback.actions.skipForward.descriptive") }
+        isDisabled={ !isTrackReady || isStalled }
+      />
+      <StatefulNextButton isDisabled={ !isTrackReady || isStalled } />
+    </ThPlaybackControls>
   );
 };

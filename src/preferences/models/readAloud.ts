@@ -28,6 +28,9 @@ export enum ThReadAloudKeys {
   pauseDuration = "pauseDuration",
   autoPause = "autoPause",
   autoPlay = "autoPlay",
+  previousStep = "previousStep",
+  nextStep = "nextStep",
+  step = "step",
   segmentation = "segmentation",
   verbosity = "verbosity",
   language = "language",
@@ -632,6 +635,8 @@ export const defaultReadAloudPreferences = {
       order: [
         ThSettingsKeys.theme,
         ThReadAloudKeys.voiceGroup,
+        ThReadAloudKeys.previousStep,
+        ThReadAloudKeys.nextStep,
         ThReadAloudKeys.autoPlay
       ]
     },

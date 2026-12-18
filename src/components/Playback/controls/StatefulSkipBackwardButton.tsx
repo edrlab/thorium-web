@@ -9,7 +9,6 @@ import { StatefulActionIcon } from "../../Actions/Triggers/StatefulActionIcon";
 
 import { useNavigator } from "@/core/Navigator";
 import { useAppSelector } from "@/lib/hooks";
-import { useI18n } from "@/i18n/useI18n";
 
 const replayIconMap: Record<number, React.ElementType> = {
   5: Replay5Icon,
@@ -17,17 +16,23 @@ const replayIconMap: Record<number, React.ElementType> = {
   30: Replay30Icon,
 };
 
-export const StatefulSkipBackwardButton = ({ className, isDisabled }: { className: string, isDisabled?: boolean }) => {
-  const { t } = useI18n();
+export interface StatefulSkipBackwardButtonProps {
+  className: string;
+  label: string;
+  isDisabled?: boolean;
+}
+
+export const StatefulSkipBackwardButton = ({
+  className,
+  label,
+  isDisabled
+}: StatefulSkipBackwardButtonProps) => {
   const { playback } = useNavigator();
   const { skipBackward } = playback;
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
   const skipBackwardInterval = useAppSelector(state => state.audioSettings.skipBackwardInterval);
 
   const Icon = isAudio ? replayIconMap[skipBackwardInterval] ?? ReplayIcon : ReplayIcon;
-  const label = isAudio
-    ? t("reader.playback.actions.skipBackward.descriptive")
-    : t("reader.actions.goToPreviousSentence.descriptive");
 
   return (
     <StatefulActionIcon

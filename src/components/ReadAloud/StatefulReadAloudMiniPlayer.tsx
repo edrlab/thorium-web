@@ -28,6 +28,7 @@ import { useSharedPreferences } from "@/preferences/hooks/useSharedPreferences";
 import { usePlugins } from "@/components/Plugins/PluginProvider";
 import { useReadAloudLanguage } from "./Hooks/useReadAloudLanguage";
 import { useReadAloudState } from "./Hooks/useReadAloudState";
+import { useReadAloudSkipLabels } from "./Hooks/useReadAloudSkipLabels";
 import { useReadAloudMiniPlayerType } from "./Hooks/useReadAloudMiniPlayerType";
 import { usePlayPauseFocus } from "./Hooks/usePlayPauseFocus";
 import { useI18n } from "@/i18n/useI18n";
@@ -69,6 +70,7 @@ export const StatefulReadAloudMiniPlayer = ({
   const isDisabled = !readAloud || isLoading;
   const isControlsOnly = miniPlayerType === ThMiniPlayerTypes.controlsOnly;
   const playPauseRef = usePlayPauseFocus(isDisabled);
+  const skipLabels = useReadAloudSkipLabels();
 
   const actionItems = useMemo(() => {
     const actionsItems: ThActionEntry<string>[] = [];
@@ -136,19 +138,26 @@ export const StatefulReadAloudMiniPlayer = ({
         <ThPlaybackControls
           className={ readAloudStyles.miniPlayerPlaybackControls }
           aria-label={ t("audio.player.controls") }
-          previous={ <StatefulReadAloudPreviousButton isDisabled={ isDisabled } /> }
-          skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
-          playPause={
-            <StatefulPlayPauseButton
-              ref={ playPauseRef }
-              className={ readAloudStyles.playPauseButton }
-              loadingClassName={ readAloudStyles.playPauseButtonLoading }
-              isDisabled={ isDisabled }
-            />
-          }
-          skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
-          next={ <StatefulReadAloudNextButton isDisabled={ isDisabled } /> }
-        />
+        >
+          <StatefulReadAloudPreviousButton isDisabled={ isDisabled } />
+          <StatefulSkipBackwardButton
+            className={ readAloudStyles.skipBackwardButton }
+            label={ skipLabels.skipBackward }
+            isDisabled={ isDisabled }
+          />
+          <StatefulPlayPauseButton
+            ref={ playPauseRef }
+            className={ readAloudStyles.playPauseButton }
+            loadingClassName={ readAloudStyles.playPauseButtonLoading }
+            isDisabled={ isDisabled }
+          />
+          <StatefulSkipForwardButton
+            className={ readAloudStyles.skipForwardButton }
+            label={ skipLabels.skipForward }
+            isDisabled={ isDisabled }
+          />
+          <StatefulReadAloudNextButton isDisabled={ isDisabled } />
+        </ThPlaybackControls>
       }
       actions={
         <StatefulCollapsibleActionsBar

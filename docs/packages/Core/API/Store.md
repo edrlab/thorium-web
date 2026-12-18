@@ -150,6 +150,8 @@ interface ReadAloudSettingsReducerState {
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
   standaloneAutoPlay: boolean;        // Standalone’s only, as the audio player’s: the players in a reader pause with autoPause
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;

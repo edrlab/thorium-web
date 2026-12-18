@@ -86,7 +86,7 @@ import {
 
 - `ThCover`: A publication cover with a placeholder and an optional loading indicator.
 - `ThMiniPlayer`: A compact player with metadata and an optional cover, optionally a button expanding the player, and slots for player actions, controls and actions.
-- `ThPlaybackControls`: An actions bar laying out playback buttons in a fixed, left-to-right order.
+- `ThPlaybackControls`: An actions bar laying out playback buttons left to right.
 - `ThPlaybackProgress`: A seekable progress bar over any range of values, with labels at both ends, a hover tooltip and tick marks.
 - `ThPublicationMetadata`: Title, subtitle and authors in a configurable order.
 

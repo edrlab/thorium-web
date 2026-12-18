@@ -182,12 +182,33 @@
   },
   "_pendingThoriumLocales": {
     "reader": {
+      "actions": {
+        "goToPreviousParagraph": {
+          "compact": "Previous",
+          "descriptive": "Previous paragraph"
+        },
+        "goToNextParagraph": {
+          "compact": "Next",
+          "descriptive": "Next paragraph"
+        }
+      },
       "playback": {
         "preferences": {
           "readAloud": {
             "autoPause": {
               "resource": "After each resource",
               "timelineItem": "After each chapter"
+            },
+            "previousStep": {
+              "title": "Skip backward by"
+            },
+            "nextStep": {
+              "title": "Skip forward by"
+            },
+            "step": {
+              "title": "Skip by",
+              "utterance": "Sentence",
+              "block": "Paragraph"
             }
           }
         }

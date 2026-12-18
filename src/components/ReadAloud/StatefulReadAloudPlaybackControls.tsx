@@ -11,6 +11,7 @@ import { StatefulReadAloudNextButton } from "./StatefulReadAloudNextButton";
 
 import { useNavigator } from "@/core/Navigator";
 import { usePlayPauseFocus } from "./Hooks/usePlayPauseFocus";
+import { useReadAloudSkipLabels } from "./Hooks/useReadAloudSkipLabels";
 import { useI18n } from "@/i18n/useI18n";
 
 import { useAppSelector } from "@/lib/hooks";
@@ -24,23 +25,31 @@ export const StatefulReadAloudPlaybackControls = () => {
 
   const isDisabled = !readAloud || isLoading;
   const playPauseRef = usePlayPauseFocus(isDisabled);
+  const skipLabels = useReadAloudSkipLabels();
 
   return (
     <ThPlaybackControls
       className={ readAloudStyles.playerPlaybackControls }
       aria-label={ t("audio.player.controls") }
-      previous={ <StatefulReadAloudPreviousButton isDisabled={ isDisabled } /> }
-      skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
-      playPause={
-        <StatefulPlayPauseButton
-          ref={ playPauseRef }
-          id={ PLAY_PAUSE_ID }
-          className={ readAloudStyles.playPauseButton }
-          isDisabled={ isDisabled }
-        />
-      }
-      skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
-      next={ <StatefulReadAloudNextButton isDisabled={ isDisabled } /> }
-    />
+    >
+      <StatefulReadAloudPreviousButton isDisabled={ isDisabled } />
+      <StatefulSkipBackwardButton
+        className={ readAloudStyles.skipBackwardButton }
+        label={ skipLabels.skipBackward }
+        isDisabled={ isDisabled }
+      />
+      <StatefulPlayPauseButton
+        ref={ playPauseRef }
+        id={ PLAY_PAUSE_ID }
+        className={ readAloudStyles.playPauseButton }
+        isDisabled={ isDisabled }
+      />
+      <StatefulSkipForwardButton
+        className={ readAloudStyles.skipForwardButton }
+        label={ skipLabels.skipForward }
+        isDisabled={ isDisabled }
+      />
+      <StatefulReadAloudNextButton isDisabled={ isDisabled } />
+    </ThPlaybackControls>
   );
 };
