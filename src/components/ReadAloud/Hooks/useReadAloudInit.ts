@@ -43,6 +43,7 @@ import { getAdjacentTimelineItems } from "@/core/Hooks/useTimelineAdjacency";
 import { resolveChapterTitle } from "@/helpers/timelineFallback";
 import { isWebKit } from "@/helpers/browser";
 import { useSleepTimerCountdown } from "../../Playback/actions/SleepTimer/hooks/useSleepTimerCountdown";
+import { getPlaybackAutoPause } from "../../Playback/helpers/getPlaybackAutoPause";
 import { getMainVoiceId } from "../helpers/getMainVoiceId";
 import { getVoiceControls, mediaOverlayControls } from "../helpers/getVoiceControls";
 import { readAloudDefaults } from "../helpers/readAloudDefaults";
@@ -73,6 +74,8 @@ const navigationOf = (publication: Publication, item: TimelineItem | undefined):
 
 interface UseReadAloudInitProps {
   navigatorReady: boolean;
+  // The standalone player pauses as the audio player does, and reads what its own verbosity and interruptions set
+  standalone: boolean;
   config?: ReadAloudConfig;
   getNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null;
   positionChanged?: (locator: Locator) => void;
@@ -80,6 +83,7 @@ interface UseReadAloudInitProps {
 
 export const useReadAloudInit = ({
   navigatorReady,
+  standalone,
   config,
   getNavigator,
   positionChanged
@@ -94,11 +98,12 @@ export const useReadAloudInit = ({
   const format = useAppSelector(state => state.readAloudSettings.format);
   const interruptions = useAppSelector(state => state.readAloudSettings.interruptions);
   const keepCentered = useAppSelector(state => state.readAloudSettings.keepCentered);
-  const { verbosity } = useReadAloudVerbosity();
+  const { verbosity, verbosityKey } = useReadAloudVerbosity();
   const language = useAppSelector(state => state.readAloudSettings.language);
   const segmentation = useAppSelector(state => state.readAloudSettings.segmentation);
   const pauseDuration = useAppSelector(state => state.readAloudSettings.pauseDuration);
   const autoPause = useAppSelector(state => state.readAloudSettings.autoPause);
+  const autoPlay = useAppSelector(state => state.readAloudSettings.autoPlay);
   const rate = useAppSelector(state => state.readAloudSettings.rate);
   const pitch = useAppSelector(state => state.readAloudSettings.pitch);
   const volume = useAppSelector(state => state.readAloudSettings.volume);
@@ -137,9 +142,22 @@ export const useReadAloudInit = ({
     voiceControls,
     publicationLanguage
   );
-  const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake } = useReadAloudPreferences().preferences;
+  const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, affordances, standalone: standalonePrefs } = useReadAloudPreferences().preferences;
 
-  const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isLoaded, isDetachable, getVoices, getSetting } = useReadAloudNavigator();
+  const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isLoaded, isDetachable, getVoices, getSetting, submitPreferences } = useReadAloudNavigator();
+
+  const standaloneAutoPause = getPlaybackAutoPause({
+    autoPlay,
+    nextAffordance: affordances.next,
+    sleepOnFragmentEnd: false,
+    sleepOnTrackEnd: false
+  });
+  const standaloneVerbosity = standalonePrefs.verbosity[verbosityKey === "fxl" ? "fxl" : "reflow"];
+  // Read at load time, as the other settings
+  const standaloneRef = useRef({ autoPause: standaloneAutoPause, verbosity: standaloneVerbosity, interruptions: standalonePrefs.interruptions });
+  useEffect(() => {
+    standaloneRef.current = { autoPause: standaloneAutoPause, verbosity: standaloneVerbosity, interruptions: standalonePrefs.interruptions };
+  }, [standaloneAutoPause, standaloneVerbosity, standalonePrefs.interruptions]);
 
   const status = useAppSelector(state => state.readAloudPlayer.status);
   const shownChapter = useAppSelector(state => state.publication.progress?.progression?.currentChapter);
@@ -165,8 +183,12 @@ export const useReadAloudInit = ({
 
   // Pausing after each spread becomes pausing after each sentence outside fixed layout
   useEffect(() => {
-    applyLayout();
-  }, [applyLayout]);
+    if (!standalone) applyLayout();
+  }, [standalone, applyLayout]);
+
+  useEffect(() => {
+    if (standalone && isLoaded) submitPreferences({ autoPause: standaloneAutoPause });
+  }, [standalone, isLoaded, standaloneAutoPause, submitPreferences]);
 
   useEffect(() => {
     if (!navigatorReady || !isActive || !hasMetadata) return;
@@ -175,7 +197,10 @@ export const useReadAloudInit = ({
     if (!navigator) return;
 
     // Read at load time only: settings changes are submitted to the loaded navigator
-    const { settings: preferences } = cache.current;
+    const { settings } = cache.current;
+    const preferences = standalone
+      ? { ...settings, autoPause: standaloneRef.current.autoPause, verbosity: standaloneRef.current.verbosity, interruptions: standaloneRef.current.interruptions }
+      : settings;
 
     // Persisted with the player state, but only valid for the navigator they came from
     dispatch(resetReadAloudPlayer());
@@ -298,6 +323,7 @@ export const useReadAloudInit = ({
     };
   }, [
     navigatorReady,
+    standalone,
     isActive,
     hasMetadata,
     setActive,

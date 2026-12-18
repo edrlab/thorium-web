@@ -53,6 +53,17 @@ const {
 - `duration`: the seconds the running sleep timer started with, to tell which preset is selected
 - `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
 
+### useAutoPlaySetting
+
+State and setter of the auto play setting, used by the shared [`StatefulAutoPlay`](./Settings.md#statefulautoplay).
+
+```typescript
+const { autoPlay, setAutoPlay } = useAutoPlaySetting();
+```
+
+- `autoPlay`: `audioSettings.autoPlay` in audio, `readAloudSettings.autoPlay` in read aloud
+- `setAutoPlay`: stores a new value. The player turns it into the navigator’s `autoPause`
+
 ### useRemotePlaybackAction
 
 State of the remote playback action, used by its shared trigger.

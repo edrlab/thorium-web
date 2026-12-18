@@ -65,6 +65,7 @@ const FIELD_SETTINGS: { [S in SettingsSlice]: Partial<Record<keyof RootState[S],
   },
   readAloudSettings: {
     autoPause: ThReadAloudKeys.autoPause,
+    autoPlay: ThReadAloudKeys.autoPlay,
     classNames: ThReadAloudKeys.classNames,
     format: ThReadAloudKeys.format,
     highlight: ThReadAloudKeys.highlightPresets,

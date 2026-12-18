@@ -1,3 +1,5 @@
+import { GndRole, Interruption, VerbosityPreset } from "@readium/navigator";
+
 import {
   ThActionsTokens,
   ThAudioActionsTokens,
@@ -35,6 +37,13 @@ import {
 } from "./preferences";
 import { validateObjectKeys, validateRangePresets } from "./helpers";
 
+export interface ThReadAloudStandaloneVerbosity {
+  reflow: Exclude<VerbosityPreset, "custom">;
+  fxl: Exclude<VerbosityPreset, "custom">;
+}
+
+export type ThReadAloudStandaloneInterruptions = Record<Extract<GndRole, "noteref" | "pagebreak" | "abbreviation" | "glossref" | "biblioref">, Interruption>;
+
 export type ThReadAloudStandaloneThemeKeys = ThThemeKeys.light | ThThemeKeys.dark;
 
 // As the audio player's: light and dark, plus custom themes, not the reader's other built-in ones
@@ -62,6 +71,10 @@ export interface ThReadAloudPref<K extends CustomizableKeys = DefaultKeys> {
     keys: Record<ReadAloudActionKey<K>, ThAudioActionsTokens | ThActionsTokens>;
   };
   standalone: {
+    /** What is read, set by the player as there is no verbosity setting: nothing is shown to refer to. */
+    verbosity: ThReadAloudStandaloneVerbosity;
+    /** How notes, page breaks, abbreviations, glossary and bibliography references are read, set by the player as for verbosity. */
+    interruptions: ThReadAloudStandaloneInterruptions;
     /** As the audio player's: media actions (primary) and header actions (secondary), with their own keys. */
     actions: {
       primary: {

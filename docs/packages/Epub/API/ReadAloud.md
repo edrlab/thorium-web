@@ -223,6 +223,10 @@ Range settings, rendered according to their `variant` in `settings.keys`. Their 
 
 Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing after each page in scroll mode.
 
+### StatefulReadAloudAutoPlay
+
+Standalone’s toggle for continuous play, as the audio player’s. It renders the shared [`StatefulAutoPlay`](../../Audio/API/Settings.md#statefulautoplay) and stores `readAloudSettings.autoPlay`, which standalone turns into the navigator’s `autoPause`, so it is not submitted itself and can be changed before read aloud loads. Players in a reader don’t use it: they pause with the auto pause setting.
+
 ### StatefulReadAloudLanguageOverride
 
 A dropdown of the languages the TS-Toolkit’s `getLanguages()` lists, after the publication’s declared language. Picking one corrects the publication’s language: the voices listed, and the language its content is spoken in, follow it.

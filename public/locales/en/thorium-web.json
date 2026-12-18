@@ -179,5 +179,19 @@
         "remaining": "Pausing in {{ remaining }}"
       }
     }
+  },
+  "_pendingThoriumLocales": {
+    "reader": {
+      "playback": {
+        "preferences": {
+          "readAloud": {
+            "autoPause": {
+              "resource": "After each resource",
+              "timelineItem": "After each chapter"
+            }
+          }
+        }
+      }
+    }
   }
 }

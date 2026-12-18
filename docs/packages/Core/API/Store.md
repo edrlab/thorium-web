@@ -30,7 +30,7 @@ Settings are stored according to a strategy, from enum `ThSettingsStorageStrateg
 
 Publications are only told apart with a `publicationKey` or a `settingsStorage` on the reader, see [SettingsStorage Interface](../../Reader/ReadMe.md#settingsstorage-interface). Without them, every setting is global.
 
-`ThSettingsStorageStrategies` maps settings keys to strategies, per scope, like the settings orders (`reflowOrder`, `fxlOrder`, `webPubOrder`, `divinaOrder`): `reflow`, `fxl`, `webPub` and `divina` take `ThSettingsKeys`, `audio` takes `ThAudioKeys` and `readAloud` takes `ThReadAloudKeys`. A setting left out is global. `defaultSettingsStorageStrategies` follows Thorium Mobile: reflowable settings are glocal but the theme, which is always global; fixed-layout and Divina settings are glocal, theme included; audio settings are global; read aloud’s voice, volume and pitch are global, its language override, media overlay and class names are local, while switching voices for other languages, highlights, prosody and verbosity are glocal.
+`ThSettingsStorageStrategies` maps settings keys to strategies, per scope, like the settings orders (`reflowOrder`, `fxlOrder`, `webPubOrder`, `divinaOrder`): `reflow`, `fxl`, `webPub` and `divina` take `ThSettingsKeys`, `audio` takes `ThAudioKeys` and `readAloud` takes `ThReadAloudKeys`. A setting left out is global. `defaultSettingsStorageStrategies` follows Thorium Mobile: reflowable settings are glocal but the theme, which is always global; fixed-layout and Divina settings are glocal, theme included; audio settings are global; read aloud’s voice, volume, pitch and auto play are global, its language override, media overlay and class names are local, while switching voices for other languages, highlights, prosody and verbosity are glocal.
 
 Spread the defaults in your own file, and pass it to `ThStoreProvider`, or to `makeStore(storageKey, externalReducers, settingsStorageStrategies)` for a custom store:
 
@@ -149,6 +149,7 @@ interface ReadAloudSettingsReducerState {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  autoPlay: boolean;                  // Standalone’s, as the audio player’s: the player turns it into where the navigator pauses
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -161,7 +162,7 @@ interface ReadAloudSettingsReducerState {
 
 **Actions:**
 - `setReadAloudVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
-- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudEnableMediaSession`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`: Set the matching preference
+- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudEnableMediaSession`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`, `setReadAloudAutoPlay`: Set the matching preference
 - `setReadAloudVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
 - `setReadAloudRate`, `setReadAloudPauseDuration`, `setReadAloudAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
 - `setReadAloudUtteranceStyle`, `setReadAloudWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles

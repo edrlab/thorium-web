@@ -354,7 +354,7 @@ The header’s `collapse` shows at most 2 actions at the compact breakpoint and 
 
 ### Settings
 
-`standalone.settings.order` orders the standalone settings. Like the audio player’s, they start with the theme, using the [standalone themes](#themes), and leave out the highlight group, as nothing is highlighted:
+`standalone.settings.order` orders the standalone settings. They are the audio player’s, theme and auto play, with the voice group: the theme uses the [standalone themes](#themes), and auto play, enabled by default, goes on from one chapter to the next. Disabled, standalone pauses where the next button goes, as `affordances.next` sets (see [Previous and Next Chapter](#previous-and-next-chapter)), as the audio player does. Standalone pauses only there: the auto pause setting and the prosody presets’ pauses apply to the players in a reader.
 
 ```typescript
 standalone: {
@@ -362,9 +362,29 @@ standalone: {
     order: [
       ThSettingsKeys.theme,
       ThReadAloudKeys.voiceGroup,
-      ThReadAloudKeys.prosodyGroup,
-      ThReadAloudKeys.verbosityGroup
+      ThReadAloudKeys.autoPlay
     ]
+  }
+}
+```
+
+Standalone has no verbosity settings, as nothing is on screen for content to refer to:
+
+- `standalone.verbosity` sets what it reads, with one of the TS-Toolkit’s verbosity presets except `custom`, for reflowable (`reflow`) and fixed-layout (`fxl`) publications. By default, reflowable publications are read at `none`, without asides, figures, images or tables, and fixed-layout ones at `few`, so that their images, such as the panels of a comic, are read.
+- `standalone.interruptions` sets how notes (`noteref`), page breaks (`pagebreak`), abbreviations (`abbreviation`), glossary (`glossref`) and bibliography (`biblioref`) references are read: `never`, `inline` where they interrupt the text, or `after` the sentence. By default, only abbreviations are, followed by their expansion: the others make sense only announced, as a footnote is.
+
+```typescript
+standalone: {
+  verbosity: {
+    reflow: "none",
+    fxl: "few"
+  },
+  interruptions: {
+    noteref: "never",
+    pagebreak: "never",
+    abbreviation: "after",
+    glossref: "never",
+    biblioref: "never"
   }
 }
 ```

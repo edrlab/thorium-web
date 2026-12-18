@@ -33,7 +33,9 @@ export const StatefulReadAloudAutoPause = ({ standalone = true }: StatefulSettin
 
   const items = supportedValues.map((value) => ({
     id: value,
-    label: t(`reader.playback.preferences.readAloud.autoPause.${ value }`)
+    label: value === ReadAloudAutoPause.resource || value === ReadAloudAutoPause.timelineItem
+      ? t(`_pendingThoriumLocales.reader.playback.preferences.readAloud.autoPause.${ value }`)
+      : t(`reader.playback.preferences.readAloud.autoPause.${ value }`)
   }));
 
   // There are no pages to pause at when scrolling

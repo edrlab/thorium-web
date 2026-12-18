@@ -58,6 +58,7 @@ import { StatefulReadAloudKeepCentered } from "../../ReadAloud/Settings/Highligh
 import { StatefulReadAloudHighlightGroup } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightGroup";
 import { StatefulReadAloudHighlightPresets } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightPresets";
 import { StatefulReadAloudAutoPause } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPause";
+import { StatefulReadAloudAutoPlay } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPlay";
 import { StatefulReadAloudProsodyGroup } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyGroup";
 import { StatefulReadAloudProsodyPresets } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyPresets";
 import { StatefulReadAloudVerbosity } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudVerbosity";
@@ -256,6 +257,9 @@ export const createDefaultPlugin = (): ThPlugin => {
         [ThReadAloudKeys.autoPause]: {
           Comp: StatefulReadAloudAutoPause,
           type: "readAloudProsody"
+        },
+        [ThReadAloudKeys.autoPlay]: {
+          Comp: StatefulReadAloudAutoPlay
         },
         [ThReadAloudKeys.prosodyGroup]: {
           Comp: StatefulReadAloudProsodyGroup

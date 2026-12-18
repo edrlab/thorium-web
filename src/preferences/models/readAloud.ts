@@ -27,6 +27,7 @@ export enum ThReadAloudKeys {
   volume = "volume",
   pauseDuration = "pauseDuration",
   autoPause = "autoPause",
+  autoPlay = "autoPlay",
   segmentation = "segmentation",
   verbosity = "verbosity",
   language = "language",
@@ -584,6 +585,19 @@ export const defaultReadAloudPreferences = {
     }
   },
   standalone: {
+    // Fixed layouts read images, so image-only comics can be listened to
+    verbosity: {
+      reflow: "none",
+      fxl: "few"
+    },
+    // Only abbreviations make sense without an announcement of what is read
+    interruptions: {
+      noteref: "never",
+      pagebreak: "never",
+      abbreviation: "after",
+      glossref: "never",
+      biblioref: "never"
+    },
     actions: {
       primary: {
         displayOrder: [
@@ -618,8 +632,7 @@ export const defaultReadAloudPreferences = {
       order: [
         ThSettingsKeys.theme,
         ThReadAloudKeys.voiceGroup,
-        ThReadAloudKeys.prosodyGroup,
-        ThReadAloudKeys.verbosityGroup
+        ThReadAloudKeys.autoPlay
       ]
     },
     theming: {
