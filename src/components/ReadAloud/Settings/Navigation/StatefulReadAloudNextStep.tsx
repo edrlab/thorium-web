@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 
-import { ReadAloudSettings } from "@readium/navigator";
+import { NavigationStep } from "@readium/navigator";
 import { ThReadAloudKeys } from "@/preferences";
 import { getPreferenceKey } from "../../../Settings/helpers/settingsKeyMapping";
 
@@ -37,7 +37,7 @@ export const StatefulReadAloudNextStep = ({ standalone = true }: StatefulSetting
 
   const updatePreference = useCallback(async (value: string) => {
     if (!readAloud) return;
-    await readAloud.submitPreferences({ [prefKey]: value as ReadAloudSettings["nextStep"] });
+    await readAloud.submitPreferences({ [prefKey]: value as NavigationStep });
     dispatch(setReadAloudNextStep(readAloud.getSetting(prefKey)));
   }, [prefKey, readAloud, dispatch]);
 
