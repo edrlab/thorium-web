@@ -97,7 +97,8 @@ Sheet components provide different types of overlays and panels:
 
 Read-aloud components read the publication with text-to-speech, highlight what is read, and provide a mini player and an expanded player:
 
-- `StatefulReadAloudMiniPlayer`, `StatefulReadAloudPlayer`: the players
+- `StatefulReadAloudMiniPlayer`, `StatefulReadAloudPlayer`, `StatefulReadAloudStandalone`: the players
+- `StatefulReadAloudCover`, `StatefulReadAloudMetadata`, `StatefulReadAloudPlaybackControls`: the pieces of the expanded player and standalone
 - `StatefulReadAloudMediaActions` and `StatefulReadAloudSettingsTrigger` / `StatefulReadAloudSettingsContainer`: the player’s actions
 - `StatefulReadAloudVoice`, `StatefulReadAloudRate`, `StatefulReadAloudHighlightGroup`, etc.: its settings
 

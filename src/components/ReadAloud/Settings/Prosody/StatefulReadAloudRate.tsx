@@ -11,7 +11,7 @@ import { StatefulNumberField } from "../../../Settings/StatefulNumberField";
 import { StatefulSlider } from "../../../Settings/StatefulSlider";
 import { StatefulSliderWithPresets } from "../../../Settings/StatefulSliderWithPresets";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
 import { usePlaceholder } from "../../../Settings/hooks/usePlaceholder";
@@ -21,10 +21,10 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setReadAloudRate } from "@/lib/readAloudSettingsReducer";
 
 export const StatefulReadAloudRate = ({ standalone = true }: StatefulSettingsItemProps) => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
 
-  const config = preferences.readAloud.settings.keys[ThReadAloudKeys.rate];
+  const config = preferences.settings.keys[ThReadAloudKeys.rate];
 
   const readAloud = useNavigator().readAloud;
   const rate = useAppSelector(state => state.readAloudSettings.rate);

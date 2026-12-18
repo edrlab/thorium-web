@@ -65,14 +65,19 @@ const FIELD_SETTINGS: { [S in SettingsSlice]: Partial<Record<keyof RootState[S],
   },
   readAloudSettings: {
     autoPause: ThReadAloudKeys.autoPause,
+    standaloneAutoPlay: ThReadAloudKeys.autoPlay,
+    classNames: ThReadAloudKeys.classNames,
     format: ThReadAloudKeys.format,
     highlight: ThReadAloudKeys.highlightPresets,
     interruptions: ThReadAloudKeys.verbosity,
     keepCentered: ThReadAloudKeys.keepCentered,
     language: ThReadAloudKeys.language,
     languageOverride: ThReadAloudKeys.languageOverride,
+    mediaOverlay: ThReadAloudKeys.mediaOverlay,
+    nextStep: ThReadAloudKeys.nextStep,
     pauseDuration: ThReadAloudKeys.pauseDuration,
     pitch: ThReadAloudKeys.pitch,
+    previousStep: ThReadAloudKeys.previousStep,
     prosody: ThReadAloudKeys.prosodyPresets,
     rate: ThReadAloudKeys.rate,
     segmentation: ThReadAloudKeys.segmentation,
@@ -88,7 +93,8 @@ const FIELD_SETTINGS: { [S in SettingsSlice]: Partial<Record<keyof RootState[S],
 const THEME_SCOPES: Record<ThemeKey, SettingsScope[]> = {
   reflow: ["reflow"],
   fxl: ["fxl", "divina"],
-  audio: ["audio"]
+  audio: ["audio"],
+  readAloudStandalone: ["readAloud"]
 };
 
 const strategyOf = (strategies: ThSettingsStorageStrategies, scope: SettingsScope, setting: string) => {

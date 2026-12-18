@@ -19,6 +19,9 @@ import { StatefulReadAloudSleepTimerContainer } from "../../ReadAloud/actions/Sl
 import { StatefulReadAloudSettingsTrigger } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsTrigger";
 import { StatefulReadAloudSettingsContainer } from "../../ReadAloud/actions/Settings/StatefulReadAloudSettingsContainer";
 import { StatefulReadAloudReattachTrigger } from "../../ReadAloud/actions/Reattach/StatefulReadAloudReattachTrigger";
+import { StatefulReadAloudTocTrigger } from "../../ReadAloud/actions/Toc/StatefulReadAloudTocTrigger";
+import { StatefulReadAloudRemotePlaybackTrigger } from "../../ReadAloud/actions/RemotePlayback/StatefulReadAloudRemotePlaybackTrigger";
+import { StatefulReadAloudTocContainer } from "../../ReadAloud/actions/Toc/StatefulReadAloudTocContainer";
 
 import { StatefulColumns } from "../../Epub/Settings/StatefulColumns";
 import { StatefulDivinaQuality } from "../../Divina/Settings/StatefulDivinaQuality";
@@ -55,6 +58,10 @@ import { StatefulReadAloudKeepCentered } from "../../ReadAloud/Settings/Highligh
 import { StatefulReadAloudHighlightGroup } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightGroup";
 import { StatefulReadAloudHighlightPresets } from "../../ReadAloud/Settings/Highlight/StatefulReadAloudHighlightPresets";
 import { StatefulReadAloudAutoPause } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPause";
+import { StatefulReadAloudPreviousStep } from "../../ReadAloud/Settings/Navigation/StatefulReadAloudPreviousStep";
+import { StatefulReadAloudNextStep } from "../../ReadAloud/Settings/Navigation/StatefulReadAloudNextStep";
+import { StatefulReadAloudStep } from "../../ReadAloud/Settings/Navigation/StatefulReadAloudStep";
+import { StatefulReadAloudAutoPlay } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudAutoPlay";
 import { StatefulReadAloudProsodyGroup } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyGroup";
 import { StatefulReadAloudProsodyPresets } from "../../ReadAloud/Settings/Prosody/StatefulReadAloudProsodyPresets";
 import { StatefulReadAloudVerbosity } from "../../ReadAloud/Settings/Verbosity/StatefulReadAloudVerbosity";
@@ -115,6 +122,13 @@ export const createDefaultPlugin = (): ThPlugin => {
         },
         [ThReadAloudActionKeys.reattach]: {
           Trigger: StatefulReadAloudReattachTrigger
+        },
+        [ThReadAloudActionKeys.remotePlayback]: {
+          Trigger: StatefulReadAloudRemotePlaybackTrigger
+        },
+        [ThReadAloudActionKeys.toc]: {
+          Trigger: StatefulReadAloudTocTrigger,
+          Target: StatefulReadAloudTocContainer
         }
       },
       settings: {
@@ -246,6 +260,18 @@ export const createDefaultPlugin = (): ThPlugin => {
         [ThReadAloudKeys.autoPause]: {
           Comp: StatefulReadAloudAutoPause,
           type: "readAloudProsody"
+        },
+        [ThReadAloudKeys.autoPlay]: {
+          Comp: StatefulReadAloudAutoPlay
+        },
+        [ThReadAloudKeys.step]: {
+          Comp: StatefulReadAloudStep
+        },
+        [ThReadAloudKeys.previousStep]: {
+          Comp: StatefulReadAloudPreviousStep
+        },
+        [ThReadAloudKeys.nextStep]: {
+          Comp: StatefulReadAloudNextStep
         },
         [ThReadAloudKeys.prosodyGroup]: {
           Comp: StatefulReadAloudProsodyGroup

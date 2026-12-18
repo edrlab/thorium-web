@@ -2,22 +2,7 @@
 
 ## ThAudioProgress
 
-A seekable progress bar for audio playback. Displays elapsed time, remaining time, an optional chapter label, and optional seekable range indicators.
-
-### Types
-
-```typescript
-interface SeekableRange {
-  start: number;
-  end: number;
-}
-
-interface TimelineSegment {
-  title?: string;     // Optional label for the segment
-  timestamp: number;  // Position in seconds
-  percentage: number; // Pre-computed position as a percentage of total duration
-}
-```
+A seekable progress bar for audio playback. Displays elapsed time, remaining time, an optional chapter label, and optional seekable range indicators. It renders [`ThPlaybackProgress`](./Playback.md#thplaybackprogress) over time, whose `SeekableRange` and `TimelineSegment` types it takes.
 
 ### Props
 
@@ -26,6 +11,7 @@ interface ThAudioProgressProps {
   isDisabled?: boolean;
   currentTime: number;                          // Current playback position in seconds
   duration: number;                             // Total duration in seconds
+  playbackRate?: number;                        // Divides the times shown, 1 by default
   onSeek: (time: number) => void;               // Callback when user seeks to a position
   currentChapter?: string;                      // Optional chapter label shown above the slider
   seekableRanges?: SeekableRange[];             // Optional buffered/seekable time ranges
@@ -34,14 +20,14 @@ interface ThAudioProgressProps {
   segments?: TimelineSegment[];                 // Optional segment tick marks along the timeline
   compounds?: {
     wrapper?: React.HTMLAttributes<HTMLDivElement>;
-    chapter?: React.HTMLAttributes<HTMLDivElement>;
+    current?: React.HTMLAttributes<HTMLDivElement>;
     slider?: WithRef<SliderProps, HTMLDivElement>;
     track?: WithRef<SliderTrackProps, HTMLDivElement>;
     thumb?: WithRef<SliderThumbProps, HTMLDivElement>;
     elapsedTime?: React.HTMLAttributes<HTMLSpanElement>;
     remainingTime?: React.HTMLAttributes<HTMLSpanElement>;
     seekableRange?: React.HTMLAttributes<HTMLDivElement>;
-    segmentTick?: React.HTMLAttributes<HTMLDivElement>;
+    fragmentTick?: React.HTMLAttributes<HTMLDivElement>;
     tooltip?: WithRef<PositionProps & React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
     overlayContainer?: OverlayContainerProps;
   };

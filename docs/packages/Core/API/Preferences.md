@@ -173,6 +173,92 @@ new ThAudioMemoryPreferencesAdapter<K>(initialPreferences: ThAudioPreferences<K>
 
 ---
 
+## Read Aloud Preferences
+
+Read aloud’s actions and settings, in a reader or standalone. The reader wrapper renders the provider, from its `preferences.readAloud`.
+
+### ThReadAloudPreferencesProvider
+
+**Props:**
+```typescript
+interface Props<K extends CustomizableKeys = DefaultKeys> {
+  adapter?: ThReadAloudPreferencesAdapter<K>;
+  initialPreferences?: ThReadAloudPref<K>;
+  children: React.ReactNode;
+}
+```
+
+### ThReadAloudStandaloneContext
+
+`true` under standalone, which `StatefulReadAloudStandalone` provides. `useActionsPreferences` then adds the `standalone.actions` keys to the actions’ tokens, and `useSharedPreferences` gives the `standalone.theming.themes`, so that their shortcuts and tooltips stay out of a reader. `useReadAloudInit` then reads and pauses as standalone does. Provide it when composing standalone from its components.
+
+Without `initialPreferences`, it uses `defaultReadAloudPreferences`.
+
+### StatefulReadAloudPreferencesProvider
+
+Redux-backed wrapper around `ThReadAloudPreferencesProvider`. Reads and writes the runtime preferences (`generateFromMarkup`, `readFromPointer`, `detachable`, `startInViewport`, `keepAwake`) through `readAloudPreferencesReducer`, so they are persisted to `localStorage`.
+
+```tsx
+import { StatefulReadAloudPreferencesProvider } from "@edrlab/thorium-web/reader";
+
+<StatefulReadAloudPreferencesProvider initialPreferences={ readAloudPrefs }>
+  { children }
+</StatefulReadAloudPreferencesProvider>
+```
+
+### useReadAloudPreferences
+
+```typescript
+function useReadAloudPreferences<K extends CustomizableKeys = DefaultKeys>(): {
+  preferences: ThReadAloudPref<K>;
+  updatePreferences: (prefs: ThReadAloudPref<K>) => void;
+}
+```
+
+Must be used within a `<ThReadAloudPreferencesProvider>`.
+
+### createReadAloudPreferences
+
+Helper to create a validated `ThReadAloudPref` object. Validates at runtime:
+- Keys in the players’ display orders are present in `actions.keys`
+- Keys in `standalone.actions.primary.displayOrder` and `standalone.actions.secondary.displayOrder` are present in their `keys`
+- Theme keys referenced in `standalone.theming.themes.readAloudStandaloneOrder` exist in its `keys`
+- `publicationMetadata.order` has a single title variant
+- `settings.highlight.themes.default` is present in its `keys`
+- Highlight and prosody presets in their `order` are present in their `keys`
+- Slider presets are reachable given the configured `range` and `step`
+
+```typescript
+function createReadAloudPreferences<K extends CustomizableKeys = {}>(
+  params: ThReadAloudPref<K>
+): ThReadAloudPref<K>
+```
+
+### ThReadAloudPreferencesAdapter
+
+Interface for implementing a custom read aloud preferences adapter.
+
+```typescript
+interface ThReadAloudPreferencesAdapter<T extends CustomizableKeys = CustomizableKeys> {
+  getPreferences(): ThReadAloudPref<T>;
+  setPreferences(prefs: ThReadAloudPref<T>): void;
+  subscribe(callback: (prefs: ThReadAloudPref<T>) => void): void;
+  unsubscribe(callback: (prefs: ThReadAloudPref<T>) => void): void;
+}
+```
+
+### ThReadAloudMemoryPreferencesAdapter
+
+In-memory implementation of `ThReadAloudPreferencesAdapter`. Used as the default adapter by `ThReadAloudPreferencesProvider`.
+
+```typescript
+new ThReadAloudMemoryPreferencesAdapter<K>(initialPreferences: ThReadAloudPref<K>)
+```
+
+### ThReduxReadAloudPreferencesAdapter
+
+Redux-backed implementation of `ThReadAloudPreferencesAdapter`. Reads `state.readAloudPreferences` and dispatches `updateFromPreferences`. Used internally by `StatefulReadAloudPreferencesProvider`.
+
 ## Core Components
 
 ### ThPreferencesProvider
@@ -220,18 +306,6 @@ function usePreferences<K extends CustomizableKeys = DefaultKeys>(): {
 - Automatic type inference for custom preferences
 - Font service integration for font management
 - Preferences update functionality
-
-### useReadAloudPreferences
-
-Hook for accessing the read-aloud preferences (`preferences.readAloud`).
-
-```typescript
-function useReadAloudPreferences<K extends CustomizableKeys = DefaultKeys>(): ThReadAloudPref<K>
-```
-
-**Features:**
-- Falls back to `defaultReadAloudPreferences` when `readAloud` isn’t set, or outside a `ThPreferencesProvider`
-- Never throws
 
 ### usePreferenceKeys
 

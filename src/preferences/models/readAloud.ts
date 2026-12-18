@@ -2,9 +2,9 @@ import { ThCollapsibilityVisibility } from "@/core/Components/Actions/hooks/useC
 import { BreakpointsMap } from "@/core/Hooks/useBreakpoints";
 import { ThActionsTokens, ThAudioActionsTokens, ThDockingTypes, ThSheetHeaderVariant, ThSheetTypes, TEXT_INPUT_SELECTORS } from "./actions";
 import { ThSettingsTimerPref, ThSettingsTimerVariant } from "./audio";
-import { ThBreakpoints } from "./ui";
-import { ThThemeKeys } from "./theme";
-import { ThSettingsRangePrefRequired, ThSettingsRangeVariant, ThSettingsRangePlaceholder } from "./settings";
+import { ThAudioPublicationMetadataComponent, ThBreakpoints, ThPublicationMetadataOrder, ThNavigationAffordance, ThReadAloudProgressBarVariant, ThReadAloudStandaloneComponent } from "./ui";
+import { ThThemeKeys, lightTheme, darkTheme } from "./theme";
+import { ThSettingsKeys, ThSettingsRangePrefRequired, ThSettingsRangeVariant, ThSettingsRangePlaceholder } from "./settings";
 import { CSSColor } from "./CSSValues";
 
 import { BuiltinDecorationStyle, DecorationStyleType, ReadAloudAutoPause } from "@readium/navigator";
@@ -14,7 +14,9 @@ export enum ThReadAloudActionKeys {
   rate = "readAloud.rate",
   sleepTimer = "readAloud.sleepTimer",
   settings = "readAloud.settings",
-  reattach = "readAloud.reattach"
+  reattach = "readAloud.reattach",
+  remotePlayback = "readAloud.remotePlayback",
+  toc = "readAloud.toc"
 }
 
 export enum ThReadAloudKeys {
@@ -25,10 +27,16 @@ export enum ThReadAloudKeys {
   volume = "volume",
   pauseDuration = "pauseDuration",
   autoPause = "autoPause",
+  autoPlay = "autoPlay",
+  previousStep = "previousStep",
+  nextStep = "nextStep",
+  step = "step",
   segmentation = "segmentation",
   verbosity = "verbosity",
   language = "language",
   languageOverride = "languageOverride",
+  mediaOverlay = "mediaOverlay",
+  classNames = "classNames",
   format = "format",
   notes = "notes",
   pageBreaks = "pageBreaks",
@@ -55,6 +63,7 @@ export enum ThReadAloudHighlightKeys {
 }
 
 export enum ThReadAloudHighlightPresetKeys {
+  authored = "authored",
   none = "none",
   sentenceAndWord = "sentenceAndWord",
   sentence = "sentence",
@@ -219,6 +228,93 @@ export const defaultReadAloudSleepTimerAction: ThAudioActionsTokens = {
   docked: { dockable: ThDockingTypes.none }
 };
 
+export const defaultReadAloudTocAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.partially,
+  shortcut: null,
+  sheet: {
+    defaultSheet: ThSheetTypes.modal,
+    breakpoints: {
+      [ThBreakpoints.compact]: ThSheetTypes.fullscreen,
+      [ThBreakpoints.medium]: ThSheetTypes.fullscreen
+    }
+  },
+  docked: {
+    dockable: ThDockingTypes.both,
+    dragIndicator: false,
+    width: 360,
+    minWidth: 320,
+    maxWidth: 450
+  }
+};
+
+// Standalone actions, with the audio player's tokens and shortcuts
+export const defaultReadAloudStandaloneVolumeAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.always,
+  shortcut: null,
+  sheet: {
+    defaultSheet: ThSheetTypes.compactPopover,
+    breakpoints: {}
+  },
+  docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudStandaloneRateAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.always,
+  shortcut: {
+    label: "R",
+    keyCombos: [{ keyCode: 82, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  },
+  sheet: {
+    defaultSheet: ThSheetTypes.compactPopover,
+    breakpoints: { [ThBreakpoints.compact]: ThSheetTypes.bottomSheet }
+  },
+  snapped: {
+    minHeight: "content-height"
+  },
+  docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudStandaloneSleepTimerAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.partially,
+  shortcut: {
+    label: "S",
+    keyCombos: [{ keyCode: 83, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  },
+  sheet: {
+    defaultSheet: ThSheetTypes.modal,
+    breakpoints: {
+      [ThBreakpoints.compact]: ThSheetTypes.bottomSheet,
+      [ThBreakpoints.medium]: ThSheetTypes.bottomSheet
+    }
+  },
+  snapped: {
+    minHeight: "content-height"
+  },
+  docked: { dockable: ThDockingTypes.none }
+};
+
+export const defaultReadAloudStandaloneTocAction: ThAudioActionsTokens = {
+  visibility: ThCollapsibilityVisibility.partially,
+  shortcut: {
+    label: "T",
+    keyCombos: [{ keyCode: 84, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  },
+  sheet: {
+    defaultSheet: ThSheetTypes.modal,
+    breakpoints: {
+      [ThBreakpoints.compact]: ThSheetTypes.fullscreen,
+      [ThBreakpoints.medium]: ThSheetTypes.fullscreen
+    }
+  },
+  docked: {
+    dockable: ThDockingTypes.both,
+    dragIndicator: false,
+    width: 360,
+    minWidth: 320,
+    maxWidth: 450
+  }
+};
+
 // Popover rather than compact popover, its header holds the back button of the submenus
 export const defaultReadAloudSettingsAction: ThActionsTokens = {
   visibility: ThCollapsibilityVisibility.partially,
@@ -237,16 +333,30 @@ export const defaultReadAloudSettingsAction: ThActionsTokens = {
   docked: { dockable: ThDockingTypes.none }
 };
 
+export const defaultReadAloudStandaloneSettingsAction: ThActionsTokens = {
+  ...defaultReadAloudSettingsAction,
+  shortcut: {
+    label: "P",
+    keyCombos: [{ keyCode: 80, shift: true, alt: true, suppressOnInteractiveElement: TEXT_INPUT_SELECTORS }]
+  }
+};
+
+export const defaultReadAloudRemotePlaybackAction: ThActionsTokens = {
+  visibility: ThCollapsibilityVisibility.always,
+  shortcut: null
+};
+
 export const defaultReadAloudReattachAction: ThActionsTokens = {
   visibility: ThCollapsibilityVisibility.always,
   shortcut: null
 };
 
 export const defaultReadAloudRate: ThSettingsRangePrefRequired = {
-  variant: ThSettingsRangeVariant.slider,
+  variant: ThSettingsRangeVariant.sliderWithPresets,
   range: [0.5, 4],
   step: 0.05,
-  placeholder: ThSettingsRangePlaceholder.range
+  placeholder: ThSettingsRangePlaceholder.range,
+  presets: [0.75, 1, 1.25, 1.5, 1.75, 2]
 };
 
 export const defaultReadAloudPitch: ThSettingsRangePrefRequired = {
@@ -314,6 +424,7 @@ export const defaultReadAloudHighlightSubpanel = [
 
 export const defaultReadAloudHighlightPresets = {
   order: [
+    ThReadAloudHighlightPresetKeys.authored,
     ThReadAloudHighlightPresetKeys.sentenceAndWord,
     ThReadAloudHighlightPresetKeys.sentence,
     ThReadAloudHighlightPresetKeys.word,
@@ -471,8 +582,115 @@ export const defaultReadAloudPreferences = {
       [ThReadAloudActionKeys.rate]: defaultReadAloudRateAction,
       [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudSleepTimerAction,
       [ThReadAloudActionKeys.settings]: defaultReadAloudSettingsAction,
-      [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction
+      [ThReadAloudActionKeys.reattach]: defaultReadAloudReattachAction,
+      [ThReadAloudActionKeys.remotePlayback]: defaultReadAloudRemotePlaybackAction,
+      [ThReadAloudActionKeys.toc]: defaultReadAloudTocAction
     }
+  },
+  standalone: {
+    // Fixed layouts read images, so image-only comics can be listened to
+    verbosity: {
+      reflow: "none",
+      fxl: "few"
+    },
+    // Only abbreviations make sense without an announcement of what is read
+    interruptions: {
+      noteref: "never",
+      pagebreak: "never",
+      abbreviation: "after",
+      glossref: "never",
+      biblioref: "never"
+    },
+    actions: {
+      primary: {
+        displayOrder: [
+          ThReadAloudActionKeys.volume,
+          ThReadAloudActionKeys.rate,
+          ThReadAloudActionKeys.toc,
+          ThReadAloudActionKeys.sleepTimer
+        ],
+        keys: {
+          [ThReadAloudActionKeys.volume]: defaultReadAloudStandaloneVolumeAction,
+          [ThReadAloudActionKeys.rate]: defaultReadAloudStandaloneRateAction,
+          [ThReadAloudActionKeys.toc]: defaultReadAloudStandaloneTocAction,
+          [ThReadAloudActionKeys.sleepTimer]: defaultReadAloudStandaloneSleepTimerAction
+        }
+      },
+      secondary: {
+        displayOrder: [
+          ThReadAloudActionKeys.remotePlayback,
+          ThReadAloudActionKeys.settings
+        ],
+        collapse: {
+          [ThBreakpoints.compact]: 2,
+          [ThBreakpoints.medium]: 3
+        },
+        keys: {
+          [ThReadAloudActionKeys.remotePlayback]: defaultReadAloudRemotePlaybackAction,
+          [ThReadAloudActionKeys.settings]: defaultReadAloudStandaloneSettingsAction
+        }
+      }
+    },
+    settings: {
+      order: [
+        ThSettingsKeys.theme,
+        ThReadAloudKeys.voiceGroup,
+        ThReadAloudKeys.previousStep,
+        ThReadAloudKeys.nextStep,
+        ThReadAloudKeys.autoPlay
+      ]
+    },
+    theming: {
+      layout: {
+        compact: {
+          order: [
+            ThReadAloudStandaloneComponent.cover,
+            ThReadAloudStandaloneComponent.metadata,
+            ThReadAloudStandaloneComponent.playbackControls,
+            ThReadAloudStandaloneComponent.progressBar,
+            ThReadAloudStandaloneComponent.mediaActions
+          ]
+        },
+        expanded: {
+          start: [
+            ThReadAloudStandaloneComponent.cover,
+            ThReadAloudStandaloneComponent.metadata
+          ],
+          end: [
+            ThReadAloudStandaloneComponent.playbackControls,
+            ThReadAloudStandaloneComponent.progressBar,
+            ThReadAloudStandaloneComponent.mediaActions
+          ]
+        },
+        progressBar: {
+          variant: ThReadAloudProgressBarVariant.segmented
+        }
+      },
+      themes: {
+        readAloudStandaloneOrder: [
+          "auto",
+          ThThemeKeys.light,
+          ThThemeKeys.dark
+        ],
+        systemThemes: {
+          light: ThThemeKeys.light,
+          dark: ThThemeKeys.dark
+        },
+        keys: {
+          [ThThemeKeys.light]: lightTheme,
+          [ThThemeKeys.dark]: darkTheme
+        }
+      }
+    }
+  },
+  publicationMetadata: {
+    order: [
+      ThAudioPublicationMetadataComponent.titleWithSubtitle
+    ] as ThPublicationMetadataOrder
+  },
+  affordances: {
+    previous: ThNavigationAffordance.toc,
+    next: ThNavigationAffordance.toc
   },
   settings: {
     order: [

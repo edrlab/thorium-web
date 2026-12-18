@@ -4,7 +4,7 @@ import { useCallback, useContext } from "react";
 
 import { ThAudioActionKeys, ThAudioKeys, ThReadAloudActionKeys, ThReadAloudKeys, defaultReadAloudRate } from "@/preferences/models";
 import { ThAudioPreferencesContext } from "@/preferences/ThAudioPreferencesContext";
-import { ThPreferencesContext } from "@/preferences/ThPreferencesContext";
+import { ThReadAloudPreferencesContext } from "@/preferences/ThReadAloudPreferencesContext";
 import { getPreferenceKey } from "../../../../Settings/helpers/settingsKeyMapping";
 
 import { useNavigator } from "@/core/Navigator";
@@ -15,10 +15,9 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setPlaybackRate } from "@/lib/audioSettingsReducer";
 import { setReadAloudRate } from "@/lib/readAloudSettingsReducer";
 
-// Read aloud has no audio preferences provider, the reader's one holds its preferences instead
 export const usePlaybackRateAction = () => {
   const audioContext = useContext(ThAudioPreferencesContext);
-  const readerContext = useContext(ThPreferencesContext);
+  const readAloudContext = useContext(ThReadAloudPreferencesContext);
   const isAudio = useAppSelector(state => state.reader.profile === "audio");
 
   const navigator = useNavigator();
@@ -33,7 +32,7 @@ export const usePlaybackRateAction = () => {
 
   const config = isAudio && audioContext
     ? audioContext.preferences.settings.keys[ThAudioKeys.playbackRate]
-    : readerContext?.preferences.readAloud?.settings.keys[ThReadAloudKeys.rate] ?? defaultReadAloudRate;
+    : readAloudContext?.preferences.settings.keys[ThReadAloudKeys.rate] ?? defaultReadAloudRate;
 
   const supportedRange = isAudio
     ? navigator.media.preferencesEditor?.playbackRate?.supportedRange

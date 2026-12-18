@@ -66,7 +66,7 @@ Core primitives for building audio player interfaces.
 import { ThAudioProgress } from "@edrlab/thorium-web/core/components";
 ```
 
-- `ThAudioProgress`: A seekable progress bar displaying elapsed time, remaining time, an optional chapter label, and seekable range overlays.
+- `ThAudioProgress`: A seekable progress bar displaying elapsed time, remaining time, an optional chapter label, and seekable range overlays. It renders `ThPlaybackProgress` over time.
 
 Please refer to the [Audio Components API documentation](./API/Components/Audio.md) for more information.
 
@@ -79,13 +79,15 @@ import {
   ThCover,
   ThMiniPlayer,
   ThPlaybackControls,
+  ThPlaybackProgress,
   ThPublicationMetadata
 } from "@edrlab/thorium-web/core/components";
 ```
 
 - `ThCover`: A publication cover with a placeholder and an optional loading indicator.
 - `ThMiniPlayer`: A compact player with metadata and an optional cover, optionally a button expanding the player, and slots for player actions, controls and actions.
-- `ThPlaybackControls`: An actions bar laying out playback buttons in a fixed, left-to-right order.
+- `ThPlaybackControls`: An actions bar laying out playback buttons left to right.
+- `ThPlaybackProgress`: A seekable progress bar over any range of values, with labels at both ends, a hover tooltip and tick marks.
 - `ThPublicationMetadata`: Title, subtitle and authors in a configurable order.
 
 Please refer to the [Playback Components API documentation](./API/Components/Playback.md) for more information.

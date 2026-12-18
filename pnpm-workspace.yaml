@@ -18,3 +18,9 @@ trustPolicyExclude:
   - "undici"
   - "eslint-import-resolver-typescript"
   - "semver"
+
+# @readium/speech pins the stable ranges of these packages, which beta versions don't satisfy.
+overrides:
+  "@readium/shared": "2.12.0-beta.1"
+  "@readium/decorator": "1.4.7-beta.1"
+  "@readium/guided-navigation": "1.7.1-beta.1"

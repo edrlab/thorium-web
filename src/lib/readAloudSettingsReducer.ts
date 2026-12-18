@@ -136,9 +136,17 @@ export interface ReadAloudSettingsReducerState {
   verbosity: ReadAloudVerbosityStateObject;
   language: ReadAloudSettings["language"] | null;
   languageOverride: string | null;
+  mediaOverlay: boolean | null;
+  // Whether the authored highlight preset was picked, kept apart from the presets of the other publications
+  classNames: boolean | null;
+  enableMediaSession: boolean | null;
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  // Standalone's only, as the audio player's: the players in a reader pause with autoPause
+  standaloneAutoPlay: boolean;
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -156,9 +164,15 @@ const initialState: ReadAloudSettingsReducerState = {
   verbosity: {},
   language: null,
   languageOverride: null,
+  mediaOverlay: null,
+  classNames: null,
+  enableMediaSession: null,
   segmentation: null,
   pauseDuration: null,
   autoPause: null,
+  standaloneAutoPlay: true,
+  previousStep: null,
+  nextStep: null,
   rate: null,
   pitch: null,
   volume: null,
@@ -188,6 +202,15 @@ export const readAloudSettingsSlice = createSlice({
     setReadAloudKeepCentered: (state, action) => {
       state.keepCentered = action.payload
     },
+    setReadAloudStandaloneAutoPlay: (state, action: PayloadAction<boolean>) => {
+      state.standaloneAutoPlay = action.payload
+    },
+    setReadAloudPreviousStep: (state, action) => {
+      state.previousStep = action.payload
+    },
+    setReadAloudNextStep: (state, action) => {
+      state.nextStep = action.payload
+    },
     setReadAloudVerbosity: (state, action: ReadAloudVerbosityChangePayload) => {
       // Persisted before verbosity was stored per format
       if (!state.verbosity || typeof state.verbosity !== "object") {
@@ -200,6 +223,15 @@ export const readAloudSettingsSlice = createSlice({
     },
     setReadAloudLanguageOverride: (state, action) => {
       state.languageOverride = action.payload
+    },
+    setReadAloudMediaOverlay: (state, action) => {
+      state.mediaOverlay = action.payload
+    },
+    setReadAloudClassNames: (state, action) => {
+      state.classNames = action.payload
+    },
+    setReadAloudEnableMediaSession: (state, action) => {
+      state.enableMediaSession = action.payload
     },
     setReadAloudSegmentation: (state, action) => {
       state.segmentation = action.payload
@@ -296,9 +328,15 @@ export const {
   setReadAloudVerbosity,
   setReadAloudLanguage,
   setReadAloudLanguageOverride,
+  setReadAloudMediaOverlay,
+  setReadAloudClassNames,
+  setReadAloudEnableMediaSession,
   setReadAloudSegmentation,
   setReadAloudPauseDuration,
   setReadAloudAutoPause,
+  setReadAloudStandaloneAutoPlay,
+  setReadAloudPreviousStep,
+  setReadAloudNextStep,
   setReadAloudRate,
   setReadAloudPitch,
   setReadAloudVolume,

@@ -111,6 +111,7 @@ function useEpubNavigator(): {
   go: (locator: Locator, animated: boolean, callback: (ok: boolean) => void) => void;
   navLayout: () => EPUBLayout | undefined;
   currentLocator: () => Locator | undefined;
+  firstVisibleElementLocator: () => Promise<Locator | undefined>; // The first block element on screen, with its CSS selector and text, in reflowable resources
   previousLocator: () => Locator | null;
   nextLocator: () => Locator | null;
   currentPositions: () => number[] | undefined;
@@ -195,6 +196,7 @@ function useWebPubNavigator(): {
   goLink: (link: Link, animated: boolean, callback: (ok: boolean) => void) => void;
   go: (locator: Locator, animated: boolean, callback: (ok: boolean) => void) => void;
   currentLocator: () => Locator | undefined;
+  firstVisibleElementLocator: () => Promise<Locator | undefined>; // The first block element on screen, with its CSS selector and text, in reflowable resources
   previousLocator: () => Locator | null;
   nextLocator: () => Locator | null;
   currentPositions: () => number[] | undefined;
@@ -281,6 +283,7 @@ interface ReadAloudNavigatorLoadProps {
   defaults?: IReadAloudDefaults;
   engine?: ReadiumSpeechPlaybackEngine;
   provider?: GuidedNavigationProvider;
+  positionsList?: SerializedLocator[]; // Gives the utterances' locators their position and total progression
   keepAwake?: boolean; // Keeps the screen awake while playing, true by default
   readFromPointerRules?: ReadFromPointerRule[]; // Content read from its start when pressed, defaultReadFromPointerRules by default
   contextualizationOverrides?: ContextualizationOverrides; // Wording, shapes and placeholders of announcements
@@ -293,6 +296,7 @@ function useReadAloudNavigator(): {
   ReadAloudNavigatorDestroy: (cb?: Function) => Promise<void>;
   isLoaded: boolean;
   play: (from?: Locator) => Promise<void>;
+  go: (to: Locator) => Promise<boolean>;
   readFromPointer: (event: FrameClickEvent) => Promise<boolean>;
   pause: () => void;
   stop: () => void;
@@ -306,6 +310,7 @@ function useReadAloudNavigator(): {
   getLanguages: () => Promise<string[]>;
   getPublicationLanguages: () => string[];
   preferencesEditor: ReadAloudPreferencesEditor | undefined;
+  remotePlayback: RemotePlayback | undefined;
   getSetting: <K extends keyof ReadAloudSettings>(settingKey: K) => ReadAloudSettings[K] | undefined;
   settings: () => Readonly<ReadAloudSettings> | undefined;
   submitPreferences: (preferences: IReadAloudPreferences) => Promise<void>;
@@ -316,7 +321,9 @@ function useReadAloudNavigator(): {
 - A single instance shared by every caller; `isLoaded` re-renders components when it is loaded or destroyed
 - Loading destroys the previous instance first, and a load superseded by another one is dropped
 - Playback by utterance: `next` and `previous` move to the adjacent utterance, there is no time-based seeking
+- `go` moves to a locator as `play` does, reading on only when playing, and resolves `false` when there is nothing to read there
 - `readFromPointer` starts reading from the utterance under a click or tap, and resolves `false` when it doesn’t handle it: the `readFromPointer` preference is off, or the press isn’t on content read aloud or is on an interactive element
+- `remotePlayback` is the `RemotePlayback` object of the media overlays’ audio while they are read, `undefined` with speech
 - `isDetachable` tells whether the reader can move away from the spoken text while reading, `true` until loaded; `isDetached` tells whether it did; `reattach` goes back to it and follows it again without changing playback, and returns `false` when nothing is being read
 - Voices filtered and sorted by the toolkit (`getVoices({ languages })`); the voice is set with the `voice` preference, and `getSetting("voice")` falls back to the navigator’s own voice when it is unset
 - The publication’s languages as voices are loaded for them, the language override in place of the declared one (`getPublicationLanguages()`)
@@ -336,6 +343,8 @@ interface ReadAloudSettingsObject {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -343,6 +352,8 @@ interface ReadAloudSettingsObject {
   wordStyle: ReadAloudSettings["wordStyle"] | null;
   voice: ReadAloudSettings["voice"] | null;
   primaryLanguageOverride: string | null;
+  mediaOverlay: boolean | null;
+  classNames: boolean | null;
 }
 
 function useReadAloudSettingsCache(
@@ -354,13 +365,18 @@ function useReadAloudSettingsCache(
   segmentation: ReadAloudSettings["segmentation"] | null,
   pauseDuration: number | null,
   autoPause: ReadAloudSettings["autoPause"] | null,
+  previousStep: ReadAloudSettings["previousStep"] | null,
+  nextStep: ReadAloudSettings["nextStep"] | null,
   rate: number | null,
   pitch: number | null,
   volume: number | null,
   utteranceStyle: ReadAloudSettings["utteranceStyle"] | null,
   wordStyle: ReadAloudSettings["wordStyle"] | null,
   voice: ReadAloudSettings["voice"] | null,
-  languageOverride: string | null
+  languageOverride: string | null,
+  mediaOverlay: boolean | null,
+  classNames: boolean | null,
+  enableMediaSession: boolean | null
 ): React.MutableRefObject<{ settings: ReadAloudSettingsObject }>
 ```
 
@@ -369,10 +385,10 @@ function useReadAloudSettingsCache(
 The EPUB and WebPub readers provide their visual navigator and the read-aloud navigator to Stateful Components, which read them with `useNavigator`.
 
 ```typescript
-const { visual, media, readAloud, playback, unified } = useNavigator();
+const { visual, media, hasVisual, hasMedia, readAloud, playback, unified } = useNavigator();
 ```
 
-- `visual` and `media` throw when their navigator isn’t provided.
+- `visual` and `media` throw when their navigator isn’t provided. `hasVisual` and `hasMedia` tell whether it is, e.g. for a component shared with read aloud standalone, which has neither.
 - `readAloud` returns `null` until the read-aloud navigator is loaded, as it loads after the reader. Disable controls depending on it rather than expecting it.
 - `playback` exposes `play`, `pause`, `skipBackward` and `skipForward` of the read-aloud navigator once it is loaded, otherwise of the media navigator. With neither, they do nothing. Playback controls such as `StatefulPlayPauseButton` use it, so they work in both the audio and read-aloud players.
 

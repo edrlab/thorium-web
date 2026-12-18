@@ -32,6 +32,8 @@ const App = () => {
 - `initialPreferences?`: Optional initial preferences object – note this will override the default preferences and the dev mode
 - `children`: Your application components
 
+Read aloud components read their own preferences from a `ThReadAloudPreferencesProvider`, rendered inside it (see [Read Aloud Preferences](./API/Preferences.md#read-aloud-preferences)).
+
 > [!IMPORTANT]
 > When using stateful components from `@edrlab/thorium-web/epub`, you must use the `<ThPreferencesProvider>` from that package, not from `@edrlab/thorium-web/core/preferences`. Otherwise, your app and components will use different preferences.
 

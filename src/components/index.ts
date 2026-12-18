@@ -9,6 +9,7 @@ export * from "./Settings";
 export * from "./Sheets";
 export * from "./StatefulPreferencesProvider";
 export * from "./StatefulGlobalPreferencesProvider";
+export * from "./StatefulReadAloudPreferencesProvider";
 
 // export * from "../StatefulReaderArrowButton";
 // export * from "../StatefulReaderFooter";

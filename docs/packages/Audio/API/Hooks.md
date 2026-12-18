@@ -48,10 +48,54 @@ const {
 ```
 
 - `actionKey`: the action key of the current profile, e.g. `ThAudioActionKeys.volume` or `ThReadAloudActionKeys.volume`
-- `config`: the action’s preferences. The read-aloud sleep timer’s has no `"endOfResource"` and `"endOfFragment"` presets
+- `config`: the action’s preferences
 - `range`: the configured range, narrowed to the range the navigator supports
 - `duration`: the seconds the running sleep timer started with, to tell which preset is selected
-- `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
+- `onTrackEnd`, `onFragmentEnd`: whether the end of resource or end of chapter preset is set
+
+### useAutoPlaySetting
+
+State and setter of the auto play setting, used by the shared [`StatefulAutoPlay`](./Settings.md#statefulautoplay).
+
+```typescript
+const { autoPlay, setAutoPlay } = useAutoPlaySetting();
+```
+
+- `autoPlay`: `audioSettings.autoPlay` in audio, `readAloudSettings.standaloneAutoPlay` in read aloud
+- `setAutoPlay`: stores a new value. The player turns it into the navigator’s `autoPause`
+
+### useRemotePlaybackAction
+
+State of the remote playback action, used by its shared trigger.
+
+```typescript
+const { actionKey, token, remotePlayback, remotePlaybackState, isProtected, setError } = useRemotePlaybackAction();
+```
+
+- `actionKey`: `ThAudioActionKeys.remotePlayback` or `ThReadAloudActionKeys.remotePlayback`
+- `token`: the action’s tokens
+- `remotePlayback`: the `RemotePlayback` object of the media element playing; in read aloud, only while media overlays are read
+- `remotePlaybackState`: `"connecting"`, `"connected"`, `"disconnected"`, `"error"` or `null`
+- `isProtected`: whether `contentProtection.disableRemotePlayback` is set, in audio
+- `setError()`: marks connecting as failed
+
+### usePlaybackTocAction
+
+```typescript
+const { actionKey, isDisabled, goToEntry } = usePlaybackTocAction();
+```
+
+- `actionKey`: `ThAudioActionKeys.toc` or `ThReadAloudActionKeys.toc`
+- `isDisabled`: in audio, the track is not ready or stalled; in read aloud, it has not loaded or is loading
+- `goToEntry(href, cb)`: in audio, goes to `href`; in read aloud, reads from it. Calls `cb` once there
+
+### usePlayerLayout
+
+```typescript
+const { isExpanded } = usePlayerLayout(wrapperRef, coverRef);
+```
+
+Whether the player switches to its expanded layout, as `StatefulPlayerLayout` does: when the content of `wrapperRef` overflows once the element in `coverRef` has shrunk down to its `min-height`. It switches back when the wrapper is taller than the compact layout needed.
 
 ### useSleepTimerCountdown
 

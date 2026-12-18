@@ -30,7 +30,7 @@ Settings are stored according to a strategy, from enum `ThSettingsStorageStrateg
 
 Publications are only told apart with a `publicationKey` or a `settingsStorage` on the reader, see [SettingsStorage Interface](../../Reader/ReadMe.md#settingsstorage-interface). Without them, every setting is global.
 
-`ThSettingsStorageStrategies` maps settings keys to strategies, per scope, like the settings orders (`reflowOrder`, `fxlOrder`, `webPubOrder`, `divinaOrder`): `reflow`, `fxl`, `webPub` and `divina` take `ThSettingsKeys`, `audio` takes `ThAudioKeys` and `readAloud` takes `ThReadAloudKeys`. A setting left out is global. `defaultSettingsStorageStrategies` follows Thorium Mobile: reflowable settings are glocal but the theme, which is always global; fixed-layout and Divina settings are glocal, theme included; audio settings are global; read aloud’s voice, volume and pitch are global, its language override is local, while switching voices for other languages, highlights, prosody and verbosity are glocal.
+`ThSettingsStorageStrategies` maps settings keys to strategies, per scope, like the settings orders (`reflowOrder`, `fxlOrder`, `webPubOrder`, `divinaOrder`): `reflow`, `fxl`, `webPub` and `divina` take `ThSettingsKeys`, `audio` takes `ThAudioKeys` and `readAloud` takes `ThReadAloudKeys`. A setting left out is global. `defaultSettingsStorageStrategies` follows Thorium Mobile: reflowable settings are glocal but the theme, which is always global; fixed-layout and Divina settings are glocal, theme included; audio settings are global; read aloud’s voice, volume, pitch and auto play are global, its language override, media overlay and class names are local, while switching voices for other languages, highlights, prosody and verbosity are glocal.
 
 Spread the defaults in your own file, and pass it to `ThStoreProvider`, or to `makeStore(storageKey, externalReducers, settingsStorageStrategies)` for a custom store:
 
@@ -143,9 +143,15 @@ interface ReadAloudSettingsReducerState {
   verbosity: Partial<Record<"reflow" | "fxl" | "divina", ReadAloudSettings["verbosity"]>>; // Per format, like the reading theme
   language: ReadAloudSettings["language"] | null;
   languageOverride: string | null;    // Local to the publication
+  mediaOverlay: boolean | null;       // Local to the publication, whether its media overlays are read in place of speech
+  classNames: boolean | null;         // Local to the publication, whether the authored highlight preset is picked
+  enableMediaSession: boolean | null; // Whether the browser’s media controls show and control read aloud, applied when it loads
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  standaloneAutoPlay: boolean;        // Standalone’s only, as the audio player’s: the players in a reader pause with autoPause
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -158,7 +164,7 @@ interface ReadAloudSettingsReducerState {
 
 **Actions:**
 - `setReadAloudVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
-- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`: Set the matching preference
+- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudEnableMediaSession`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`, `setReadAloudStandaloneAutoPlay`: Set the matching preference
 - `setReadAloudVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
 - `setReadAloudRate`, `setReadAloudPauseDuration`, `setReadAloudAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
 - `setReadAloudUtteranceStyle`, `setReadAloudWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles
@@ -198,7 +204,7 @@ interface ReadAloudPlayerReducerState {
   voiceControls: ReadAloudVoiceControls;
   navigatorVoice: ReadAloudSettings["voice"]; // The navigator's voice for each language, picked when none is stored
   anyVoiceHasBoundaries: boolean | null; // Any voice for the publication's language reports word boundaries, null until known
-  sleepTimer: { remainingSeconds: number | null; duration: number | null };
+  sleepTimer: { remainingSeconds: number | null; duration: number | null; onTrackEnd: boolean; onFragmentEnd: boolean };
   settingsContainer: ThReadAloudSettingsContainerKeys;
 }
 ```
@@ -279,6 +285,8 @@ interface PublicationReducerState {
   isRTL: boolean;
   scriptMode: ScriptMode; // "ltr" | "rtl" | "cjk-horizontal" | "cjk-vertical"
   hasDisplayTransformability: boolean;
+  hasMediaOverlays: boolean;
+  hasMediaOverlayActiveClass: boolean; // The media overlays declare an activeClass
   positionsList: SerializedLocator[];
   atPublicationStart: boolean;
   atPublicationEnd: boolean;
@@ -298,6 +306,8 @@ interface PublicationReducerState {
 - `setRTL`: Set publication as right-to-left
 - `setScriptMode`: Set the publication's script mode (`ScriptMode` from `@readium/navigator`)
 - `setHasDisplayTransformability`: Set display transformability flag
+- `setHasMediaOverlays`: Set whether the reading order has media overlays
+- `setHasMediaOverlayActiveClass`: Set whether the media overlays declare an `activeClass`
 - `setPositionsList`: Update positions list
 - `setPublicationStart`: Set at publication start state
 - `setPublicationEnd`: Set at publication end state
@@ -448,13 +458,6 @@ interface PreferencesReducerState {
     hideOnForwardScroll?: boolean;
     showOnBackwardScroll?: boolean;
   };
-  readAloud?: {
-    generateFromMarkup?: boolean;
-    readFromPointer?: boolean;
-    detachable?: boolean;
-    startInViewport?: boolean;
-    keepAwake?: boolean;
-  };
 }
 ```
 
@@ -464,7 +467,6 @@ interface PreferencesReducerState {
 - `setUI`: Update UI settings
 - `setScrollAffordances`: Configure scroll behavior
 - `setPaginatedAffordance`: Update paginated affordance settings
-- `setReadAloud`: Update read-aloud runtime preferences (generateFromMarkup, readFromPointer, detachable, startInViewport, keepAwake)
 - `updateFromPreferences`: Bulk update from a preferences object
 
 > [!NOTE]
@@ -485,6 +487,27 @@ interface GlobalPreferencesReducerState {
 - `setLocale`: Set the UI locale (`string | undefined`). Unsupported locales should be validated by `createGlobalPreferences` before dispatching.
 
 The locale is persisted to `localStorage` alongside the rest of the app state. Use `StatefulGlobalPreferencesProvider` to wire it automatically, or dispatch `setLocale` directly.
+
+### ReadAloudPreferences Reducer
+
+Manages read aloud’s runtime preferences independently of reader preferences.
+
+**State Interface:**
+```typescript
+interface ReadAloudPreferencesReducerState {
+  generateFromMarkup?: boolean;
+  readFromPointer?: boolean;
+  detachable?: boolean;
+  startInViewport?: boolean;
+  keepAwake?: boolean;
+}
+```
+
+**Actions:**
+- `setReadAloud`: Set one of them, with payload `{ key, value }`
+- `updateFromPreferences`: Bulk update from a read aloud preferences object
+
+They are persisted to `localStorage` alongside the rest of the app state. Use `StatefulReadAloudPreferencesProvider` to wire them automatically.
 
 ### DivinaSettings Reducer
 

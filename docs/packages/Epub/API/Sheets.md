@@ -56,11 +56,11 @@ interface UseBottomSheetSnapProps {
 function useBottomSheetSnap(props: UseBottomSheetSnapProps): {
   onSnapCallback: (index: number) => void;          // For ThBottomSheet’s onSnap
   onDragPressCallback: () => void;                  // For the drag indicator’s onPress: cycles through snap points
-  onDragKeyCallback: (e: KeyboardEvent) => void;    // For the drag indicator’s onKeyDown: ArrowUp/Down, PageUp/Down
+  onDragKeyCallback: (e: KeyboardEvent) => void;    // For the drag indicator’s onKeyDown: ArrowUp/Down, PageUp/Down; KeyboardEvent from react-aria-components
 }
 ```
 
-Without `onClosePress`, moving down from the lowest snap point does nothing, so the sheet can’t be closed from its drag indicator.
+Without `onClosePress`, moving down from the lowest snap point does nothing, so the sheet can’t be closed from its drag indicator. Escape is passed on to the sheet, which closes.
 
 ### StatefulModalSheet
 

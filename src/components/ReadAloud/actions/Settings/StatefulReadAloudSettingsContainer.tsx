@@ -25,7 +25,7 @@ import { StatefulReadAloudProsodyGroupContainer } from "../../Settings/Prosody/S
 import { StatefulReadAloudVoiceGroupContainer } from "../../Settings/Voice/StatefulReadAloudVoiceGroup";
 import { StatefulReadAloudVerbosityGroupContainer } from "../../Settings/Verbosity/StatefulReadAloudVerbosityGroup";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { usePlugins } from "@/components/Plugins/PluginProvider";
 import { useDocking } from "../../../Docking/hooks/useDocking";
 import { useI18n } from "@/i18n/useI18n";
@@ -34,8 +34,34 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setActionOpen } from "@/lib/actionsReducer";
 import { setReadAloudSettingsContainer } from "@/lib/readAloudPlayerReducer";
 
-export const StatefulReadAloudSettingsContainer = ({ triggerRef, placement = "top" }: StatefulActionContainerProps) => {
-  const { preferences } = usePreferences();
+export const StatefulReadAloudSettingsContainer = (props: StatefulActionContainerProps) => {
+  const { t } = useI18n();
+  const { preferences } = useReadAloudPreferences();
+
+  return (
+    <StatefulReadAloudSettingsPanel
+      { ...props }
+      order={ preferences.settings.order }
+      heading={ t("reader.playback.preferences.readAloud.title") }
+      uniformPanelHeight
+    />
+  );
+};
+
+// The settings of `order`, with the groups' subpanels, under `heading`.
+// `uniformPanelHeight` keeps the header in place when the sheet grows away from it, as in popovers opening upwards from the players.
+export const StatefulReadAloudSettingsPanel = ({
+  triggerRef,
+  placement = "top",
+  order,
+  heading,
+  uniformPanelHeight
+}: StatefulActionContainerProps & {
+  order: string[];
+  heading: string;
+  uniformPanelHeight: boolean;
+}) => {
+  const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { settingsComponentsMap } = usePlugins();
   const profile = useAppSelector(state => state.reader.profile);
@@ -45,11 +71,11 @@ export const StatefulReadAloudSettingsContainer = ({ triggerRef, placement = "to
 
   const docking = useDocking(ThReadAloudActionKeys.settings);
 
-  const settingItems = preferences.readAloud.settings.order;
-  const voicePrefs = preferences.readAloud.settings.voice;
-  const highlightPrefs = preferences.readAloud.settings.highlight;
-  const prosodyPrefs = preferences.readAloud.settings.prosody;
-  const verbosityPrefs = preferences.readAloud.settings.verbosity;
+  const settingItems = order;
+  const voicePrefs = preferences.settings.voice;
+  const highlightPrefs = preferences.settings.highlight;
+  const prosodyPrefs = preferences.settings.prosody;
+  const verbosityPrefs = preferences.settings.verbosity;
 
   const setOpen = useCallback((value: boolean) => {
     if (profile) {
@@ -128,9 +154,9 @@ export const StatefulReadAloudSettingsContainer = ({ triggerRef, placement = "to
 
       case ThReadAloudSettingsContainerKeys.initial:
       default:
-        return t("reader.playback.preferences.readAloud.title");
+        return heading;
     }
-  }, [contains, t]);
+  }, [contains, heading, t]);
 
   const getHeaderVariant = useCallback(() => {
     switch (contains) {
@@ -187,7 +213,7 @@ export const StatefulReadAloudSettingsContainer = ({ triggerRef, placement = "to
         resetFocus: contains,
         scrollTopOnFocus: true,
         dismissEscapeKeyClose: contains !== ThReadAloudSettingsContainerKeys.initial,
-        uniformPanelHeight: true
+        uniformPanelHeight
       } }
     >
       { renderSettings() }

@@ -10,7 +10,7 @@ import { StatefulSettingsItemProps } from "../../../Settings/models/settings";
 import { StatefulNumberField } from "../../../Settings/StatefulNumberField";
 import { StatefulSlider } from "../../../Settings/StatefulSlider";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
 import { usePlaceholder } from "../../../Settings/hooks/usePlaceholder";
@@ -20,10 +20,10 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setReadAloudPauseDuration } from "@/lib/readAloudSettingsReducer";
 
 export const StatefulReadAloudPauseDuration = ({ standalone = true }: StatefulSettingsItemProps) => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
 
-  const config = preferences.readAloud.settings.keys[ThReadAloudKeys.pauseDuration];
+  const config = preferences.settings.keys[ThReadAloudKeys.pauseDuration];
 
   const readAloud = useNavigator().readAloud;
   const pauseDuration = useAppSelector(state => state.readAloudSettings.pauseDuration);

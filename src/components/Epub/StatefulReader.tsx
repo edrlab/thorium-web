@@ -101,6 +101,7 @@ import { NavPeripheralType, PlaybackPeripheralType, fromActionPeripheralType, fr
 import { getPlatformModifier } from "@/core/Helpers/keyboardUtilities";
 import { getReaderClassNames } from "../Helpers/getReaderClassNames";
 import { resolveContentProtectionConfig } from "@/preferences/models/protection";
+import { withVisibleElement } from "@/helpers/withVisibleElement";
 
 // We need to register plugins before hooks run
 // otherwise we can’t access the values of spacing presets
@@ -291,6 +292,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     isScrollEnd,
     getCframes,
     submitPreferences,
+    firstVisibleElementLocator,
     timeline: getNavigatorTimeline
   } = epubNavigator;
 
@@ -444,7 +446,8 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     positionChanged: async function (locator: Locator): Promise<void> {
       const debouncedHandleProgression = debounce(
         async () => {
-          setLocalData(locator);
+          const visible = await firstVisibleElementLocator();
+          setLocalData(withVisibleElement(locator, visible));
           updatePublicationNavigationState();
         }, 250);
       debouncedHandleProgression();
@@ -555,7 +558,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
         }
       }
     },
-  }), [navLayout, setLocalData, dispatch, handlePointer, handleTap, handleClick, cache, preferences.affordances.scroll, isScrollStart, isScrollEnd, updatePublicationNavigationState, moveTo, goProgression, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
+  }), [navLayout, setLocalData, firstVisibleElementLocator, dispatch, handlePointer, handleTap, handleClick, cache, preferences.affordances.scroll, isScrollStart, isScrollEnd, updatePublicationNavigationState, moveTo, goProgression, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
   
   // getLocalData() returns a plain JSON.parse()'d object on cold load (not yet a real
   // Locator instance) — EpubNavigator calls Timeline.locate() on this at startup, which
@@ -595,7 +598,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
-  useReadAloudInit({ navigatorReady, config: readAloud, getVisualNavigator: epubNavigator.getInstance });
+  useReadAloudInit({ navigatorReady, config: readAloud, getNavigator: epubNavigator.getInstance });
   useReadAloudMetadata(publication);
 
   const applyConstraint = useCallback(async (value: number) => {

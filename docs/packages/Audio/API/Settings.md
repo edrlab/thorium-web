@@ -6,7 +6,7 @@ All components accept a `standalone` prop. When `true` (the default), the compon
 
 ## StatefulAudioAutoPlay
 
-Toggle for continuous play. When enabled, the player automatically loads and plays the next track when the current one ends. When disabled, the next track is loaded but playback does not start automatically.
+Toggle for continuous play. It renders the shared [`StatefulAutoPlay`](#statefulautoplay).
 
 ```typescript
 interface StatefulAudioAutoPlayProps {
@@ -14,7 +14,17 @@ interface StatefulAudioAutoPlayProps {
 }
 ```
 
-Reads and updates `audioSettings.autoPlay` in Redux, and submits `autoPlay` to the navigator preferences.
+## StatefulAutoPlay
+
+Shared by the audio player and read aloud standalone, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. When enabled, playback goes on from one fragment and track to the next. When disabled, it pauses where the next button goes, as `affordances.next` sets: at the next timeline item with `"timeline"` or `"toc"`, or at the end of the track with `"readingOrder"`.
+
+```typescript
+interface StatefulSettingsItemProps {
+  standalone?: boolean;
+}
+```
+
+It uses `useAutoPlaySetting`, which reads and updates `audioSettings.autoPlay` or `readAloudSettings.standaloneAutoPlay` from the reader profile. The player turns it, with the sleep timer, into the navigator's `autoPause`.
 
 ## StatefulAudioSkipInterval
 

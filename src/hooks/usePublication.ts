@@ -10,7 +10,9 @@ import {
   Layout, 
   ReadingProgression,
   Feature,
-  Profile
+  Profile,
+  getMediaOverlay,
+  hasMediaOverlays
 } from "@readium/shared";
 import { useAppDispatch } from "@/lib/hooks";
 import {
@@ -20,6 +22,8 @@ import {
   setScriptMode,
   setPositionsList,
   setHasDisplayTransformability,
+  setHasMediaOverlays,
+  setHasMediaOverlayActiveClass,
   resetPublication,
 } from "@/lib/publicationReducer";
 import { getScriptMode } from "@readium/navigator";
@@ -200,6 +204,10 @@ export const usePublication = ({
           feature => feature && feature.value === Feature.DISPLAY_TRANSFORMABILITY.value
         ) || false;
         dispatch(setHasDisplayTransformability(displayTransformability));
+
+        const mediaOverlays = hasMediaOverlays(pub);
+        dispatch(setHasMediaOverlays(mediaOverlays));
+        dispatch(setHasMediaOverlayActiveClass(mediaOverlays && !!getMediaOverlay(pub.metadata)?.activeClass));
 
         // FXL detection and positions (epub)
         const fxl = detectedProfile === "epub" && pub.metadata.effectiveLayout === Layout.fixed;

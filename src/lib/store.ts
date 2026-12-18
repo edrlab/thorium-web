@@ -9,6 +9,7 @@ import actionsReducer, { ActionsReducerState, ActionStateObject } from "@/lib/ac
 import publicationReducer, { PublicationReducerState } from "./publicationReducer";
 import preferencesReducer, { PreferencesReducerState } from "./preferencesReducer";
 import globalPreferencesReducer, { GlobalPreferencesReducerState } from "./globalPreferencesReducer";
+import readAloudPreferencesReducer, { ReadAloudPreferencesReducerState } from "./readAloudPreferencesReducer";
 import webPubSettingsReducer, { WebPubSettingsReducerState } from "./webPubSettingsReducer";
 import divinaSettingsReducer, { DivinaSettingsReducerState } from "./divinaSettingsReducer";
 import audioSettingsReducer, { AudioSettingsState } from "./audioSettingsReducer";
@@ -35,6 +36,7 @@ export type RootState = {
   publication: PublicationReducerState;
   preferences: PreferencesReducerState;
   globalPreferences: GlobalPreferencesReducerState;
+  readAloudPreferences: ReadAloudPreferencesReducerState;
   webPubSettings: WebPubSettingsReducerState;
   divinaSettings: DivinaSettingsReducerState;
   audioSettings: AudioSettingsState;
@@ -203,6 +205,7 @@ const loadState = (storageKey: string = DEFAULT_STORAGE_KEY) => {
         theming: undefined,
         preferences: undefined,
         globalPreferences: undefined,
+        readAloudPreferences: undefined,
         webPubSettings: undefined,
         audioSettings: undefined,
         readAloudSettings: undefined
@@ -241,6 +244,7 @@ const loadState = (storageKey: string = DEFAULT_STORAGE_KEY) => {
       theming: undefined,
       preferences: undefined,
       globalPreferences: undefined,
+      readAloudPreferences: undefined,
       webPubSettings: undefined
     };
   }
@@ -259,6 +263,7 @@ const saveState = (state: any, storageKey?: string, externalReducers: Record<str
     if (state.theming) stateToPersist.theming = state.theming;
     if (state.preferences) stateToPersist.preferences = state.preferences;
     if (state.globalPreferences) stateToPersist.globalPreferences = state.globalPreferences;
+    if (state.readAloudPreferences) stateToPersist.readAloudPreferences = state.readAloudPreferences;
     if (state.webPubSettings) stateToPersist.webPubSettings = state.webPubSettings;
     if (state.divinaSettings) stateToPersist.divinaSettings = state.divinaSettings;
     if (state.audioSettings) stateToPersist.audioSettings = state.audioSettings;
@@ -292,6 +297,7 @@ export const makeStore = (
     publication: publicationReducer,
     preferences: preferencesReducer,
     globalPreferences: globalPreferencesReducer,
+    readAloudPreferences: readAloudPreferencesReducer,
     webPubSettings: webPubSettingsReducer,
     divinaSettings: divinaSettingsReducer,
     audioSettings: audioSettingsReducer,
@@ -322,6 +328,8 @@ export const makeStore = (
     },
     preferences: persistedState.preferences,
     globalPreferences: persistedState.globalPreferences,
+    // Persisted with the reader preferences before they had a slice of their own
+    readAloudPreferences: persistedState.readAloudPreferences ?? persistedState.preferences?.readAloud,
     webPubSettings: withInitialState(webPubSettingsReducer, persistedState.webPubSettings),
     divinaSettings: withInitialState(divinaSettingsReducer, persistedState.divinaSettings),
     audioSettings: withInitialState(audioSettingsReducer, persistedState.audioSettings),

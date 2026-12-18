@@ -9,6 +9,7 @@ import {
   GuidedNavigationProvider,
   IReadAloudDefaults,
   IReadAloudPreferences,
+  MediaOverlays,
   ReadAloudListeners,
   ReadAloudNavigator,
   ReadAloudPreferences,
@@ -21,6 +22,8 @@ import {
   SegmentationOverrides,
   SubstitutionTable
 } from "@readium/navigator";
+
+import { SerializedLocator } from "@/helpers/serializePositions";
 
 // Module scoped, singleton instance of navigator
 let navigatorInstance: ReadAloudNavigator | null = null;
@@ -56,6 +59,8 @@ export interface ReadAloudNavigatorLoadProps {
   defaults?: IReadAloudDefaults;
   engine?: ReadiumSpeechPlaybackEngine;
   provider?: GuidedNavigationProvider;
+  mediaOverlays?: MediaOverlays;
+  positionsList?: SerializedLocator[];
   keepAwake?: boolean;
   readFromPointerRules?: ReadFromPointerRule[];
   contextualizationOverrides?: ContextualizationOverrides;
@@ -94,6 +99,8 @@ export const useReadAloudNavigator = () => {
         {
           engine: config.engine,
           provider: config.provider,
+          mediaOverlays: config.mediaOverlays,
+          positions: config.positionsList?.map((p) => Locator.deserialize(p)).filter((l): l is Locator => !!l),
           preferences: config.preferences || {},
           defaults: config.defaults || {},
           keepAwake: config.keepAwake,
@@ -121,6 +128,13 @@ export const useReadAloudNavigator = () => {
 
   const play = useCallback(async (from?: Locator) => {
     await navigatorInstance?.play(from).catch(warn);
+  }, []);
+
+  const go = useCallback(async (to: Locator): Promise<boolean> => {
+    return await navigatorInstance?.go(to).catch((error) => {
+      warn(error);
+      return false;
+    }) ?? false;
   }, []);
 
   const readFromPointer = useCallback(async (event: FrameClickEvent): Promise<boolean> => {
@@ -191,6 +205,7 @@ export const useReadAloudNavigator = () => {
     ReadAloudNavigatorDestroy,
     isLoaded,
     play,
+    go,
     readFromPointer,
     pause,
     stop,
@@ -204,6 +219,7 @@ export const useReadAloudNavigator = () => {
     getLanguages,
     getPublicationLanguages,
     preferencesEditor: navigatorInstance?.preferencesEditor,
+    remotePlayback: navigatorInstance?.remotePlayback,
     getSetting,
     settings,
     submitPreferences

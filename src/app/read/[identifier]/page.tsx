@@ -20,11 +20,13 @@ type Params = { identifier: string };
 
 type Props = {
   params: Promise<Params>;
+  searchParams: Promise<{ listen?: string }>;
 };
 
-export default function BookPage({ params }: Props) {
+export default function BookPage({ params, searchParams }: Props) {
   const [domainError, setDomainError] = useState<ProcessedError | null>(null);
   const identifier = use(params).identifier;
+  const listen = use(searchParams).listen !== undefined;
   const isLoading = useAppSelector(state => state.reader.isLoading);
   
   // Check predefined publications, fallback to direct URL
@@ -78,6 +80,7 @@ export default function BookPage({ params }: Props) {
           profile={ profile }
           publication={ publication }
           localDataKey={ localDataKey }
+          listen={ listen }
           publicationKey={ selfLink }
           isLoading={ isLoading || publicationLoading }
           resolveCoverUrl={ proxyCoverUrl }

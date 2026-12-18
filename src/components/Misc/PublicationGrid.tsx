@@ -1,6 +1,6 @@
 "use client";
 
-import React, { cloneElement, isValidElement } from "react";
+import React, { cloneElement, isValidElement, useId } from "react";
 
 import publicationGridStyles from "./assets/styles/thorium-web.publicationGrid.module.css";
 
@@ -24,12 +24,18 @@ export const DefaultImage = ({
   />
 );
 
+export interface PublicationAction {
+  label: string;
+  url: string;
+}
+
 export interface Publication {
   title: string;
   author: string;
   cover: string;
   url: string;
   rendition?: string;
+  actions?: PublicationAction[];
 }
 
 export interface PublicationGridProps {
@@ -77,29 +83,76 @@ export const PublicationGrid = ({
       columnWidth={ columnWidth }
       gap={ gap }
       renderItem={ (publication, index) => (
-        <Link
-          href={ publication.url }
+        <PublicationCard
           key={ index }
-          className={ publicationGridStyles.card }
-        >
-          <figure className={ publicationGridStyles.cover }>
-            { renderCoverWithClass(publication) }
-          </figure>
-          <div className={ publicationGridStyles.info }>
-            <h2 className={ publicationGridStyles.title }>
-              { publication.title }
-            </h2>
-            <p className={ publicationGridStyles.author }>
-              { publication.author }
-            </p>
-            { publication.rendition && (
-              <p className={ publicationGridStyles.rendition }>
-                { publication.rendition }
-              </p>
-            ) }
-          </div>
-        </Link>
+          publication={ publication }
+          cover={ renderCoverWithClass(publication) }
+        />
       ) }
     />
+  );
+};
+
+// With actions, the card holds their links instead of being one
+const PublicationCard = ({
+  publication,
+  cover
+}: {
+  publication: Publication;
+  cover: React.ReactElement;
+}) => {
+  const titleId = useId();
+  const hasActions = !!publication.actions?.length;
+
+  const content = (
+    <>
+    <figure className={ publicationGridStyles.cover }>
+      { cover }
+    </figure>
+    <div className={ publicationGridStyles.info }>
+      <h2 id={ titleId } className={ publicationGridStyles.title }>
+        { publication.title }
+      </h2>
+      <p className={ publicationGridStyles.author }>
+        { publication.author }
+      </p>
+      { publication.rendition && (
+        <p className={ publicationGridStyles.rendition }>
+          { publication.rendition }
+        </p>
+      ) }
+      { hasActions && (
+        <div className={ publicationGridStyles.actions }>
+          { publication.actions?.map((action) => (
+            <Link
+              key={ action.url }
+              href={ action.url }
+              className={ publicationGridStyles.action }
+              aria-describedby={ titleId }
+            >
+              { action.label }
+            </Link>
+          )) }
+        </div>
+      ) }
+    </div>
+    </>
+  );
+
+  if (hasActions) {
+    return (
+      <div className={ publicationGridStyles.card }>
+        { content }
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      href={ publication.url }
+      className={ publicationGridStyles.card }
+    >
+      { content }
+    </Link>
   );
 };

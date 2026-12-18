@@ -26,7 +26,7 @@ export const ThLoader = ({
       { ...props }
       style={{ position: "relative", ...props.style }}
       aria-busy={ isLoading }
-      aria-live="polite"
+      aria-live={ isLoading ? "polite" : undefined }
     >
       { children }
       { isLoading && (

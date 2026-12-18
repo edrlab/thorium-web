@@ -65,6 +65,10 @@ export const defaultSettingsStorageStrategies: ThSettingsStorageStrategies = {
     [ThReadAloudKeys.language]: ThSettingsStorageStrategy.glocal,
     // Corrects one publication's metadata, so never carried over to another
     [ThReadAloudKeys.languageOverride]: ThSettingsStorageStrategy.local,
+    // Only a publication with media overlays can be read with them
+    [ThReadAloudKeys.mediaOverlay]: ThSettingsStorageStrategy.local,
+    // The publication's own class names, so never carried over to another
+    [ThReadAloudKeys.classNames]: ThSettingsStorageStrategy.local,
     [ThReadAloudKeys.highlightPresets]: ThSettingsStorageStrategy.glocal,
     [ThReadAloudKeys.utteranceStyle]: ThSettingsStorageStrategy.glocal,
     [ThReadAloudKeys.wordStyle]: ThSettingsStorageStrategy.glocal,

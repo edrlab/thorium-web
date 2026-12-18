@@ -15,6 +15,7 @@ import { ListBox, ListBoxItem } from "react-aria-components";
 
 import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
+import { useReadAloudMediaOverlay } from "../../Hooks/useReadAloudMediaOverlay";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setReadAloudLanguage } from "@/lib/readAloudSettingsReducer";
@@ -26,6 +27,8 @@ export const StatefulReadAloudLanguage = ({ standalone = true }: StatefulSetting
   const dispatch = useAppDispatch();
 
   const readAloud = useNavigator().readAloud;
+  // Media overlays are recorded in their own language
+  const { isActive: readsMediaOverlay } = useReadAloudMediaOverlay();
 
   const supportedValues = readAloud?.preferencesEditor?.language.supportedValues ?? [];
 
@@ -48,7 +51,7 @@ export const StatefulReadAloudLanguage = ({ standalone = true }: StatefulSetting
       label={ t("reader.playback.preferences.readAloud.language.title") }
       selectedKey={ language ?? readAloud?.getSetting(prefKey) ?? null }
       onSelectionChange={ updatePreference }
-      isDisabled={ !readAloud || items.length === 0 }
+      isDisabled={ !readAloud || items.length === 0 || readsMediaOverlay }
       compounds={ {
         listbox: (
           <ListBox

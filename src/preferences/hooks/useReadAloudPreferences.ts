@@ -1,12 +1,19 @@
 "use client";
 
 import { useContext } from "react";
-import { ThPreferencesContext } from "../ThPreferencesContext";
-import { CustomizableKeys, DefaultKeys, ThReadAloudPref } from "../preferences";
-import { defaultReadAloudPreferences } from "../models";
+import { ThReadAloudPreferencesContext } from "../ThReadAloudPreferencesContext";
+import { CustomizableKeys, DefaultKeys } from "../preferences";
+import { ThReadAloudPref } from "../readAloudPreferences";
 
-export const useReadAloudPreferences = <K extends CustomizableKeys = DefaultKeys>(): ThReadAloudPref<K> => {
-  const context = useContext(ThPreferencesContext);
+export const useReadAloudPreferences = <K extends CustomizableKeys = DefaultKeys>() => {
+  const context = useContext(ThReadAloudPreferencesContext);
 
-  return (context?.preferences.readAloud ?? defaultReadAloudPreferences) as ThReadAloudPref<K>;
+  if (!context) {
+    throw new Error("useReadAloudPreferences must be used within a ThReadAloudPreferencesProvider");
+  }
+
+  return {
+    preferences: context.preferences as ThReadAloudPref<K>,
+    updatePreferences: context.updatePreferences as (prefs: ThReadAloudPref<K>) => void,
+  };
 };

@@ -311,6 +311,27 @@ This document outlines the available styling classes and custom properties for t
 
 ## Read Aloud Components
 
+### Standalone
+
+- `.thorium_web_readAloud_app_main` - Root container of read aloud standalone. Applied to the `<main>` element
+- `.thorium_web_readAloud_app_shell` - Inner shell container
+- `.thorium_web_readAloud_app_topBar` - Header bar
+- `.thorium_web_readAloudStandalone_wrapper` - Layout root in the compact (single-column) layout
+- `.thorium_web_readAloudStandalone_wrapperExpanded` - Layout root in the expanded (two-column) layout, activated when compact overflows
+- `.thorium_web_readAloudStandalone_expandedStart` - Inline-start column of the expanded layout
+- `.thorium_web_readAloudStandalone_expandedEnd` - Inline-end column of the expanded layout
+- `.thorium_web_readAloudStandalone_coverMetadataGroup` - Group wrapping cover and metadata when they are adjacent in the compact order
+
+The cover, metadata, playback controls and actions use the expanded player’s classes.
+
+- `.thorium_web_readAloudProgressBar_wrapper` - Progress bar container
+- `.thorium_web_readAloudProgressBar_current` - Current chapter label
+- `.thorium_web_readAloudProgressBar_slider` - Progress slider
+- `.thorium_web_readAloudProgressBar_track` - Progress slider track
+- `.thorium_web_readAloudProgressBar_thumb` - Progress slider thumb
+- `.thorium_web_readAloudProgressBar_tick` - Tick marking where a section of the resource starts, in the segmented variant
+- `.thorium_web_readAloudProgressBar_tooltip` - Tooltip shown when hovering the slider
+
 ### Mini Player
 
 - `.thorium_web_readAloud_miniPlayer` - Mini player root; an inline-size container whose zones are centered as a single unit
@@ -359,10 +380,12 @@ This document outlines the available styling classes and custom properties for t
 
 In both the mini and expanded players.
 
+- `.thorium_web_readAloud_previousButton` - Previous chapter button
 - `.thorium_web_readAloud_skipBackwardButton` - Previous sentence button
 - `.thorium_web_readAloud_playPauseButton` - Play/pause button
 - `.thorium_web_readAloud_playPauseButtonLoading` - Added to the mini player’s play/pause button while read aloud is loading or waiting for speech, drawing a ring around it
 - `.thorium_web_readAloud_skipForwardButton` - Next sentence button
+- `.thorium_web_readAloud_nextButton` - Next chapter button
 
 #### Custom Properties
 
@@ -374,6 +397,10 @@ In both the mini and expanded players.
 - `.thorium_web_readAloud_readAloudDialogSheet` - That sheet’s dialog, in modal and fullscreen sheets
 - `.thorium_web_readAloud_pinnedBottomBar` - Reader’s bottom bar while it holds the mini player
 - `.thorium_web_readAloud_pinnedBottomBarOffset` - Fixed-layout publication wrapper while the mini player is pinned in the layered UI
+
+### TOC Action
+
+- `.thorium_web_readAloudToc_button` - Table of contents button
 
 ### Volume Action
 
@@ -413,13 +440,15 @@ In both the mini and expanded players.
 ### Publication Grid
 
 - `.thorium_web_publicationGrid_wrapper` - Main container for the publication grid
-- `.thorium_web_publicationGrid_card` - Individual publication card with hover effects
+- `.thorium_web_publicationGrid_card` - Individual publication card, with hover effects when it is a link
 - `.thorium_web_publicationGrid_cover` - Container for publication cover image
 - `.thorium_web_publicationGrid_image` - Publication cover image element
 - `.thorium_web_publicationGrid_info` - Container for publication metadata
 - `.thorium_web_publicationGrid_title` - Publication title text
 - `.thorium_web_publicationGrid_author` - Publication author text
 - `.thorium_web_publicationGrid_rendition` - Rendition information badge
+- `.thorium_web_publicationGrid_actions` - Container of the publication’s action links
+- `.thorium_web_publicationGrid_action` - Action link
 
 ### Loader
 

@@ -1,5 +1,7 @@
 import { PreferencesReducerState } from "../preferencesReducer";
+import { ReadAloudPreferencesReducerState } from "../readAloudPreferencesReducer";
 import { ThPreferences, CustomizableKeys } from "@/preferences/preferences";
+import { ThReadAloudPref } from "@/preferences/readAloudPreferences";
 import { ThProgressionFormat, ThRunningHeadFormat, ThBreakpoints, ThPaginatedAffordancePrefValue } from "@/preferences/models";
 
 const mapRenditionFormat = <T>(
@@ -91,13 +93,6 @@ export const mapPreferencesToState = <T extends CustomizableKeys>(prefs: ThPrefe
       reflow: mapPaginatedAffordance(prefs.affordances?.paginated?.reflow),
       fxl: mapPaginatedAffordance(prefs.affordances?.paginated?.fxl),
       divina: mapPaginatedAffordance(prefs.affordances?.paginated?.divina)
-    },
-    readAloud: {
-      generateFromMarkup: prefs.readAloud?.generateFromMarkup,
-      readFromPointer: prefs.readAloud?.readFromPointer,
-      detachable: prefs.readAloud?.detachable,
-      startInViewport: prefs.readAloud?.startInViewport,
-      keepAwake: prefs.readAloud?.keepAwake
     }
   };
 }
@@ -247,12 +242,26 @@ export const mapStateToPreferences = <T extends CustomizableKeys = CustomizableK
           divina: updatePaginatedAffordance(state.paginatedAffordances.divina, currentPrefs.affordances?.paginated?.divina)
         }
       })
-    },
-    ...(state.readAloud && {
-      readAloud: {
-        ...currentPrefs.readAloud,
-        ...state.readAloud
-      }
-    })
+    }
+  };
+};
+
+export const mapReadAloudPreferencesToState = <T extends CustomizableKeys>(prefs: ThReadAloudPref<T>): ReadAloudPreferencesReducerState => {
+  return {
+    generateFromMarkup: prefs.generateFromMarkup,
+    readFromPointer: prefs.readFromPointer,
+    detachable: prefs.detachable,
+    startInViewport: prefs.startInViewport,
+    keepAwake: prefs.keepAwake
+  };
+};
+
+export const mapStateToReadAloudPreferences = <T extends CustomizableKeys = CustomizableKeys>(
+  state: ReadAloudPreferencesReducerState,
+  currentPrefs: ThReadAloudPref<T>
+): ThReadAloudPref<T> => {
+  return {
+    ...currentPrefs,
+    ...state
   };
 };

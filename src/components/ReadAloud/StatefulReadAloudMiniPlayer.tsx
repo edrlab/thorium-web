@@ -16,16 +16,19 @@ import { StatefulCollapsibleActionsBar } from "../Actions/StatefulCollapsibleAct
 import { ThMiniPlayer } from "@/core/Components/Playback/ThMiniPlayer";
 import { ThPlaybackControls } from "@/core/Components/Playback/ThPlaybackControls";
 import { ThCloseButton } from "@/core/Components/Buttons/ThCloseButton";
+import { StatefulReadAloudPreviousButton } from "./StatefulReadAloudPreviousButton";
 import { StatefulSkipBackwardButton } from "../Playback/controls/StatefulSkipBackwardButton";
 import { StatefulPlayPauseButton } from "../Playback/controls/StatefulPlayPauseButton";
 import { StatefulSkipForwardButton } from "../Playback/controls/StatefulSkipForwardButton";
+import { StatefulReadAloudNextButton } from "./StatefulReadAloudNextButton";
 
 import { useNavigator } from "@/core/Navigator";
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useSharedPreferences } from "@/preferences/hooks/useSharedPreferences";
 import { usePlugins } from "@/components/Plugins/PluginProvider";
 import { useReadAloudLanguage } from "./Hooks/useReadAloudLanguage";
 import { useReadAloudState } from "./Hooks/useReadAloudState";
+import { useReadAloudSkipLabels } from "./Hooks/useReadAloudSkipLabels";
 import { useReadAloudMiniPlayerType } from "./Hooks/useReadAloudMiniPlayerType";
 import { usePlayPauseFocus } from "./Hooks/usePlayPauseFocus";
 import { useI18n } from "@/i18n/useI18n";
@@ -46,19 +49,20 @@ export const StatefulReadAloudMiniPlayer = ({
   const { t } = useI18n();
   const { readAloud } = useNavigator();
   const progress = useAppSelector(state => state.publication.progress);
+  const chapter = useAppSelector(state => state.readAloudPlayer.navigation.chapter);
   const coverUrl = useAppSelector(state => state.readAloudPlayer.metadata?.coverUrl);
   const language = useReadAloudLanguage();
   const scriptMode = useAppSelector(state => state.publication.scriptMode);
   const isLoading = useAppSelector(state => state.readAloudPlayer.status === "loading");
   const { setActive, setExpanded } = useReadAloudState();
   const miniPlayerType = useReadAloudMiniPlayerType();
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { theming } = useSharedPreferences();
   const { readAloudActionsMap } = usePlugins();
   const resolveCoverUrl = useCoverUrlResolver();
 
-  const miniPlayerActions = preferences.readAloud.actions.miniPlayer;
-  const actionsKeys = preferences.readAloud.actions.keys;
+  const miniPlayerActions = preferences.actions.miniPlayer;
+  const actionsKeys = preferences.actions.keys;
 
   // The metadata follows the publication's script, not its reading progression, so vertical CJK stays ltr
   const metadataDir = scriptMode === "rtl" ? "rtl" : "ltr";
@@ -66,6 +70,7 @@ export const StatefulReadAloudMiniPlayer = ({
   const isDisabled = !readAloud || isLoading;
   const isControlsOnly = miniPlayerType === ThMiniPlayerTypes.controlsOnly;
   const playPauseRef = usePlayPauseFocus(isDisabled);
+  const skipLabels = useReadAloudSkipLabels();
 
   const actionItems = useMemo(() => {
     const actionsItems: ThActionEntry<string>[] = [];
@@ -88,7 +93,7 @@ export const StatefulReadAloudMiniPlayer = ({
       className={ classNames(readAloudStyles.miniPlayer, isControlsOnly && readAloudStyles.miniPlayerControlsOnly) }
       aria-label={ t("reader.actions.readAloud.compact") }
       heading={ isControlsOnly ? undefined : progress?.title || "" }
-      subheading={ isControlsOnly ? undefined : progress?.progression?.currentChapter }
+      subheading={ isControlsOnly ? undefined : chapter ?? undefined }
       onExpand={ () => setExpanded(true) }
       expandLabel={ t("reader.playback.actions.expandPlayer.descriptive") }
       cover={ isControlsOnly ? undefined : coverUrl
@@ -133,10 +138,26 @@ export const StatefulReadAloudMiniPlayer = ({
         <ThPlaybackControls
           className={ readAloudStyles.miniPlayerPlaybackControls }
           aria-label={ t("audio.player.controls") }
-          skipBackward={ <StatefulSkipBackwardButton className={ readAloudStyles.skipBackwardButton } isDisabled={ isDisabled } /> }
-          playPause={ <StatefulPlayPauseButton ref={ playPauseRef } className={ readAloudStyles.playPauseButton } loadingClassName={ readAloudStyles.playPauseButtonLoading } isDisabled={ isDisabled } /> }
-          skipForward={ <StatefulSkipForwardButton className={ readAloudStyles.skipForwardButton } isDisabled={ isDisabled } /> }
-        />
+        >
+          <StatefulReadAloudPreviousButton isDisabled={ isDisabled } />
+          <StatefulSkipBackwardButton
+            className={ readAloudStyles.skipBackwardButton }
+            label={ skipLabels.skipBackward }
+            isDisabled={ isDisabled }
+          />
+          <StatefulPlayPauseButton
+            ref={ playPauseRef }
+            className={ readAloudStyles.playPauseButton }
+            loadingClassName={ readAloudStyles.playPauseButtonLoading }
+            isDisabled={ isDisabled }
+          />
+          <StatefulSkipForwardButton
+            className={ readAloudStyles.skipForwardButton }
+            label={ skipLabels.skipForward }
+            isDisabled={ isDisabled }
+          />
+          <StatefulReadAloudNextButton isDisabled={ isDisabled } />
+        </ThPlaybackControls>
       }
       actions={
         <StatefulCollapsibleActionsBar
@@ -150,7 +171,11 @@ export const StatefulReadAloudMiniPlayer = ({
       }
       compounds={ {
         metadata: { className: readAloudStyles.miniPlayerMetadata, dir: metadataDir, lang: language },
-        expandButton: { className: classNames(readAloudStyles.miniPlayerMetadata, readAloudStyles.miniPlayerExpandButton), dir: metadataDir, lang: language },
+        expandButton: {
+          className: classNames(readAloudStyles.miniPlayerMetadata, readAloudStyles.miniPlayerExpandButton),
+          dir: metadataDir,
+          lang: language
+        },
         text: { className: readAloudStyles.miniPlayerText },
         heading: { className: readAloudStyles.miniPlayerHeading },
         subheading: { className: readAloudStyles.miniPlayerSubheading },

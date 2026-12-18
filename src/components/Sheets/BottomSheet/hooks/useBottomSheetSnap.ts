@@ -1,4 +1,6 @@
-import { KeyboardEvent, RefObject, useCallback, useRef } from "react";
+import { RefObject, useCallback, useRef } from "react";
+
+import { KeyboardEvent } from "react-aria-components";
 
 import { SheetRef } from "react-modal-sheet";
 
@@ -34,6 +36,13 @@ export const useBottomSheetSnap = ({
   }, [sheetRef, snapArray]);
 
   const onDragKeyCallback = useCallback((e: KeyboardEvent) => {
+    // React Aria stops a key's propagation unless continuePropagation() is called, and the sheet owns Escape:
+    // it closes. So Escape is passed on before the guard below, which would otherwise swallow it.
+    if (e.code === "Escape") {
+      e.continuePropagation();
+      return;
+    }
+
     if (snapIdx.current !== null) {
       switch(e.code) {
         case "PageUp":

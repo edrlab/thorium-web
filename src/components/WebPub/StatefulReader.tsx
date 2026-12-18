@@ -82,6 +82,7 @@ import { createDefaultPlugin } from "../Plugins/helpers/createDefaultPlugin";
 import { getReaderClassNames } from "../Helpers/getReaderClassNames";
 import { resolveContentProtectionConfig } from "@/preferences/models/protection";
 import { NavPeripheralType, PlaybackPeripheralType, fromActionPeripheralType, fromDockingPeripheralType } from "@/helpers/peripherals";
+import { withVisibleElement } from "@/helpers/withVisibleElement";
 
 export const ExperimentalWebPubStatefulReader = ({
   publication,
@@ -217,6 +218,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
     currentPositions,
     canGoBackward,
     canGoForward,
+    firstVisibleElementLocator,
     timeline: getNavigatorTimeline
   } = webPubNavigator;
 
@@ -275,7 +277,8 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
       updateCurrentTocEntry(item);
     },
     positionChanged: async function (locator: Locator): Promise<void> {
-      setLocalData(locator);
+      const visible = await firstVisibleElementLocator();
+      setLocalData(withVisibleElement(locator, visible));
 
       if (canGoBackward()) {
         dispatch(setPublicationStart(false));
@@ -360,7 +363,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
         }
       }
     },
-  }), [setLocalData, canGoBackward, canGoForward, dispatch, handlePointer, toggleIsImmersive, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
+  }), [setLocalData, firstVisibleElementLocator, canGoBackward, canGoForward, dispatch, handlePointer, toggleIsImmersive, zoomIn, zoomOut, profile, handleFullscreen, toggleReadAloud, toggleReadAloudPlayback, reattachReadAloud, getFocusedDockableKey, updateAdjacentItems, clearAdjacentItems, updateCurrentTocEntry, clearCurrentTocEntry]);
 
   // getLocalData() returns a plain JSON.parse()'d object on cold load (not yet a real
   // Locator instance) — the navigator calls Timeline.locate() on this at startup, which
@@ -393,7 +396,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
-  useReadAloudInit({ navigatorReady, config: readAloud, getVisualNavigator: webPubNavigator.getInstance });
+  useReadAloudInit({ navigatorReady, config: readAloud, getNavigator: webPubNavigator.getInstance });
   useReadAloudMetadata(publication);
 
   return (

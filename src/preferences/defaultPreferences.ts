@@ -29,7 +29,6 @@ import {
   defaultTocAction,
   defaultJumpToPositionAction,
   defaultReadAloudAction,
-  defaultReadAloudPreferences,
   defaultContentProtectionConfig,
   defaultFontCollection,
   defaultLetterSpacing,
@@ -364,7 +363,6 @@ export const defaultPreferences: ThPreferences<DefaultKeys> = createPreferences<
       [ThActionsKeys.readAloud]: defaultReadAloudAction,
     }
   },
-  readAloud: defaultReadAloudPreferences,
   docking: {
     displayOrder: [
       ThDockingKeys.transient,

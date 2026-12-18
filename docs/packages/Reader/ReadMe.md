@@ -58,9 +58,10 @@ The Reader expects the following props:
 - `publication`: `Publication` — the Readium Publication object
 - `localDataKey`: `string | null` — a unique key for storing local reading data (bookmarks, positions, etc.)
 - `publicationKey`: `string | null` (optional) — the publication’s key for its settings in IndexedDB, e.g. `usePublication`’s `selfLink`
-- `positionStorage`: `PositionStorage` (optional) — an interface for persisting reading positions
+- `positionStorage`: `PositionStorage` (optional) — an interface for persisting reading positions. EPUB and WebPub positions also carry the CSS selector and text of the first element on screen, so listening can start from it
 - `settingsStorage`: `SettingsStorage` (optional) — an interface for persisting each publication’s settings, instead of IndexedDB (see [SettingsStorage Interface](#settingsstorage-interface))
 - `readAloud`: `ReadAloudConfig` (optional) — factories for read aloud’s Guided Navigation provider and speech engine, and the read-aloud navigator’s configuration, for `"epub"` and `"webPub"` (see [Read Aloud](../../customization/ReadAloud.md#provider-and-engine))
+- `listen`: `boolean` (optional) — opens `"epub"` and `"webPub"` publications in read aloud standalone (`StatefulReadAloudStandalone`), which reads them aloud without displaying them, from the stored position. Positions are shared with reading
 - `plugins`: `ReaderPlugins` (optional) — per-profile plugin factories (see [Plugins](#plugins))
 - `i18n`: `Partial<InitOptions>` (optional) — i18next initialization options forwarded to `ThI18nProvider`. Use this to add extra namespaces, change the backend load path, or pass any other i18next config (see [i18n configuration](#i18n-configuration))
 - `resolveCoverUrl`: `(url: string) => string` (optional) — rewrites absolute http(s) cover URLs before they are fetched, e.g. to route them through a CORS proxy. Currently only the audio player fetches covers (see [Cover URLs](#cover-urls))
@@ -68,7 +69,8 @@ The Reader expects the following props:
 - `audioMseLoaderFactory`: `AudioMseLoaderFactory` (optional, audio only) — when provided, media reaches the playback element through Media Source Extensions: the navigator creates one loader per track with this factory, and the loader does all the fetching. Use it for EME-encrypted audio, which browsers poorly support through `src`
 - `preferences`: (optional) — profile-specific preferences to pass to the underlying provider. The shape depends on `profile`:
   - For `"audio"`: `{ initialPreferences?: ThAudioPreferences; adapter?: ThAudioPreferencesAdapter }`
-  - For `"epub"` / `"webPub"` / `"divina"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter }`
+  - For `"epub"` / `"webPub"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter; readAloud?: { initialPreferences?: ThReadAloudPref; adapter?: ThReadAloudPreferencesAdapter } }`. `readAloud` is passed to `ThReadAloudPreferencesProvider` (see [Read Aloud Preferences](../../customization/ReadAloud.md#read-aloud-preferences))
+  - For `"divina"`: `{ initialPreferences?: ThPreferences; adapter?: ThPreferencesAdapter }`
 
 ```tsx
 import { createAudioPreferences, createPreferences } from "@edrlab/thorium-web/core/preferences";
@@ -188,7 +190,7 @@ const epubPlugins = async (): Promise<ThPlugin[]> => {
 
 Besides `actions` and `settings`, `components` accepts `primaryAudioActions` for the audio player’s media bar, and `readAloudActions` for the read-aloud players. Read-aloud actions are Trigger/Target pairs like reader actions, keyed by the `readAloudAction` custom key (see [Read Aloud](../../customization/ReadAloud.md#extending-read-aloud)).
 
-The wrapper will not mount the reader until the factory has resolved, ensuring the plugin registry is initialised with the correct plugins from the start. Only the factory matching the active profile is called — unused factories are never loaded.
+The wrapper will not mount the reader until the factory has resolved, ensuring the plugin registry is initialised with the correct plugins from the start. Only the factory matching the active profile is called — unused factories are never loaded. With `listen`, it is `listen`, for read aloud standalone, whose default plugin is `createReadAloudStandaloneDefaultPlugin`: like the audio player’s, it registers its settings in `actions`, for its header, with the read-aloud actions and the reader’s settings components.
 
 ### ReaderPlugins Interface
 
@@ -200,6 +202,7 @@ interface ReaderPlugins {
   webPub?: ThPluginFactory;
   audio?: ThPluginFactory;
   divina?: ThPluginFactory;
+  listen?: ThPluginFactory; // Read aloud standalone, for EPUB and WebPub
 }
 ```
 

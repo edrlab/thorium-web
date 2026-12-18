@@ -9,12 +9,13 @@ export interface ThemeStateObject {
   reflow?: string;
   fxl?: string;
   audio?: string;
+  readAloudStandalone?: string;
 }
 
 export interface ThemeStateChangePayload {
   type: string;
   payload: {
-    key: "reflow" | "fxl" | "audio";
+    key: "reflow" | "fxl" | "audio" | "readAloudStandalone";
     value?: string;
   }
 }
@@ -37,7 +38,8 @@ const initialState: ThemeReducerState = {
   theme: {
     reflow: "auto",
     fxl: "auto",
-    audio: "auto"
+    audio: "auto",
+    readAloudStandalone: "auto"
   },
   prefersReducedMotion: false,
   prefersReducedTransparency: false, 

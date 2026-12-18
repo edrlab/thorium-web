@@ -46,7 +46,7 @@ interface StatefulAudioProgressBarProps {}
 
 ### StatefulPlayPauseButton
 
-Play/pause toggle. Icon and aria-label update based on current playback status.
+Play/pause toggle. Icon and aria-label update based on current playback status. Playing over a visual navigator enables immersive mode.
 
 Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioPlayPauseButton`.
 
@@ -81,26 +81,28 @@ interface StatefulNextTrackButtonProps {
 
 ### StatefulSkipBackwardButton
 
-In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence.
+In audio, skips backward by `skipBackwardInterval` seconds. Icon updates dynamically (replay 5/10/30s or generic) based on the configured interval. In read aloud, goes to the previous sentence or paragraph, with the generic replay icon.
 
-Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class or label of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipBackwardButton` and “Skip backward”, the read aloud players the label of `useReadAloudSkipLabels`.
 
 ```typescript
 interface StatefulSkipBackwardButtonProps {
   className: string;
+  label: string;
   isDisabled?: boolean;
 }
 ```
 
 ### StatefulSkipForwardButton
 
-In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence.
+In audio, skips forward by `skipForwardInterval` seconds. Icon updates dynamically (forward 5/10/30s or generic) based on the configured interval. In read aloud, goes to the next sentence or paragraph, with the generic forward icon.
 
-Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton`.
+Shared with the read-aloud players, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class or label of its own: `StatefulAudioPlaybackControls` passes `.thorium_web_audioPlayback_audioSkipForwardButton` and “Skip forward”, the read aloud players the label of `useReadAloudSkipLabels`.
 
 ```typescript
 interface StatefulSkipForwardButtonProps {
   className: string;
+  label: string;
   isDisabled?: boolean;
 }
 ```
@@ -164,9 +166,9 @@ Sleep timer button with preset or custom duration modes. Shows a remaining-time 
 Supports both duration-based presets (15, 30, 45, 60, 90 minutes) and content-based presets:
 
 - **endOfResource**: Pause at the end of the current track/resource
-- **endOfFragment**: Pause at the end of the current fragment when using timeline or toc affordances
+- **endOfFragment**: Pause at the end of the current fragment
 
-When `endOfFragment` is selected, the player monitors timeline changes and pauses playback when reaching the next fragment. This works in conjunction with the `affordances.next` preference setting - when set to `"timeline"` or `"toc"`, fragment-based pausing is enabled.
+Both pause through the navigator's `autoPause` preference, and are cleared once they have paused playback. `endOfFragment` pauses at the next timeline item when `affordances.next` is `"timeline"` or `"toc"`, and at the end of the track with `"readingOrder"`.
 
 They render the shared `StatefulSleepTimerTrigger` and `StatefulSleepTimerContainer` with the audio classes (`.thorium_web_sleepTimer_*`), and take the plugin’s `StatefulActionTriggerProps` and `StatefulActionContainerProps`.
 
@@ -200,23 +202,72 @@ interface StatefulSleepTimerContainerProps extends StatefulActionContainerProps 
 }
 ```
 
-### StatefulAudioTocAction
+### StatefulAudioRemotePlaybackTrigger
 
-Table of contents button. Opens a popover with a filterable, expandable TOC tree. Navigates to the selected section and enables immersive mode on selection. Supports RTL.
+Remote playback button of the header, casting the audio through the browser’s device picker. Its icon shows whether a device is connected, and whether connecting failed. Not rendered when no device is available, or with `contentProtection.disableRemotePlayback`. It renders the shared `StatefulRemotePlaybackTrigger`.
 
-```typescript
-interface StatefulAudioTocActionProps {
-  isDisabled: boolean;
-}
-```
+### StatefulRemotePlaybackTrigger
+
+Shared by the audio player and read aloud, and also exported from the `divina`, `epub`, `webpub` and `reader` packages. It renders no class of its own, and uses `useRemotePlaybackAction`, which reads the remote playback of the current profile. It takes the plugin’s `StatefulActionTriggerProps`.
+
+### StatefulAudioTocTrigger, StatefulAudioTocContainer
+
+Trigger and container of the `ThAudioActionKeys.toc` action. They render the shared `StatefulPlaybackTocTrigger` and `StatefulPlaybackTocContainer` with the audio class (`.thorium_web_audioToc_button`).
+
+### StatefulPlaybackTocTrigger, StatefulPlaybackTocContainer
+
+The table of contents button, and its sheet with a filterable, expandable TOC tree. Selecting an entry goes there, and enables immersive mode over a visual navigator. Supports RTL. The trigger requires a `className`.
+
+**Features:**
+- Through `usePlaybackTocAction`, the action key, disabled state and navigation of the current profile
+- In audio, goes to the selected entry, disabled while the track is not ready or stalled
+- In read aloud, reads from the selected entry, disabled until read aloud has loaded
 
 ## Shared with Read Aloud
 
-The volume, playback rate and sleep timer actions also make up the read-aloud player’s actions, and the playback buttons its controls, styled with read-aloud classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
+The volume, playback rate, sleep timer and TOC actions also make up the read-aloud player’s actions, and the playback buttons its controls, styled with read-aloud classes instead of the audio ones. They pick their context from the preferences provider they are rendered in:
 
 - **In the audio player** (`ThAudioPreferencesProvider`): audio preferences, the audio navigator and the `audioSettings` / `player` state, as described above.
-- **In a reader** (`ThPreferencesProvider`): `preferences.readAloud`, the read-aloud navigator and the `readAloudSettings` / `readAloudPlayer` state. They are disabled until read-aloud has loaded, and the playback rate also when the current voice can’t change its rate.
+- **With read aloud** (`ThReadAloudPreferencesProvider`): its preferences, the read-aloud navigator and the `readAloudSettings` / `readAloudPlayer` state. They are disabled until read-aloud has loaded, and the playback rate also when the current voice can’t change its rate.
 
 In read-aloud, the sleep timer only supports durations: the end of resource and end of fragment presets have no effect there, and its default presets don’t include them.
+
+### StatefulPlayerLayout
+
+The player’s compact and expanded layouts. It renders the components of `compact` in a single column while they fit, then those of `expanded.start` and `expanded.end` in two columns. Before switching, it shrinks the element in `coverRef` down to its `min-height`, through `--th-layout-constraints-cover`.
+
+```typescript
+interface StatefulPlayerLayoutProps<T extends string> {
+  compact: T[];
+  expanded: { start: T[]; end: T[] };
+  group: [T, T];                 // Wrapped together in the compact layout when adjacent
+  coverRef: RefObject<HTMLElement | null>;
+  renderComponent: (component: T) => React.ReactNode;
+  className: string;             // The compact layout
+  compounds: {
+    expanded: { className: string };
+    expandedStart: { className: string };
+    expandedEnd: { className: string };
+    group: { className: string };
+  };
+}
+```
+
+### StatefulPlayerHeader
+
+The player’s header: the back link when `theming.header.backLink` is set, then the collapsible actions in `prefs`.
+
+```typescript
+interface StatefulPlayerHeaderProps {
+  actionKeys: string[];
+  prefs: CollapsiblePref;        // displayOrder, collapse and keys
+  className: string;
+  compounds: {
+    backLink: { className: string };
+    actions: { className: string };
+    overflowMenu: { className: string };
+  };
+}
+```
 
 See [Read Aloud](../../../customization/ReadAloud.md) for configuring them.

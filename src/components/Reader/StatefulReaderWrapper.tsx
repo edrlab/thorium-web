@@ -6,8 +6,10 @@ import { ThThemeKeys, ThemeKeyType, useTheming } from "@/preferences";
 
 import { usePreferences } from "@/preferences/hooks/usePreferences";
 import { useAudioPreferences } from "@/preferences/hooks/useAudioPreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { ThAudioPreferencesProvider } from "@/preferences/ThAudioPreferencesProvider";
 import { ThPreferencesProvider } from "@/preferences/ThPreferencesProvider";
+import { ThReadAloudPreferencesProvider } from "@/preferences/ThReadAloudPreferencesProvider";
 import { ThI18nProvider } from "@/i18n/ThI18nProvider";
 
 import { useAppSelector, useAppDispatch } from "@/lib/hooks";
@@ -38,6 +40,8 @@ import { StatefulLoader } from "@/components/Misc";
 import { ThPreferences, CustomizableKeys } from "@/preferences/preferences";
 import { ThAudioPreferences } from "@/preferences/audioPreferences";
 import { ThPreferencesAdapter } from "@/preferences/adapters/ThPreferencesAdapter";
+import { ThReadAloudPreferencesAdapter } from "@/preferences/adapters/ThReadAloudPreferencesAdapter";
+import { ThReadAloudPref } from "@/preferences/readAloudPreferences";
 import { ThAudioPreferencesAdapter } from "@/preferences/adapters/ThAudioPreferencesAdapter";
 import { InitOptions } from "i18next";
 
@@ -45,6 +49,7 @@ const StatefulEpubReader = lazy(() => import("@/components/Epub").then(mod => ({
 const StatefulWebPubReader = lazy(() => import("@/components/WebPub").then(mod => ({ default: mod.ExperimentalWebPubStatefulReader })));
 const StatefulDivinaReader = lazy(() => import("@/components/Divina").then(mod => ({ default: mod.StatefulDivinaReader })));
 const StatefulPlayer = lazy(() => import("@/components/Audio").then(mod => ({ default: mod.StatefulPlayer })));
+const StatefulReadAloudStandalone = lazy(() => import("@/components/ReadAloud").then(mod => ({ default: mod.StatefulReadAloudStandalone })));
 
 export interface PositionStorage {
   get: () => Locator | undefined;
@@ -95,6 +100,8 @@ export interface ReaderPlugins {
   webPub?: ThPluginFactory;
   audio?: ThPluginFactory;
   divina?: ThPluginFactory;
+  /** Read aloud standalone, for EPUB and WebPub publications opened with `listen`. */
+  listen?: ThPluginFactory;
 }
 
 export interface ReaderComponentProps<
@@ -109,6 +116,11 @@ export interface ReaderComponentProps<
   publicationKey?: string | null;
   settingsStorage?: SettingsStorage;
   readAloud?: ReadAloudConfig;
+  /**
+   * EPUB and WebPub only: opens read aloud standalone, which reads the
+   * publication aloud without displaying it, from the stored position.
+   */
+  listen?: boolean;
   plugins?: ReaderPlugins;
   i18n?: Partial<InitOptions>;
   /**
@@ -134,17 +146,25 @@ export interface ReaderComponentProps<
   resolveCoverUrl?: ThCoverUrlResolver;
   preferences?: P extends "audio"
     ? { initialPreferences?: ThAudioPreferences<K>; adapter?: ThAudioPreferencesAdapter<K> }
-    : P extends "epub" | "webPub" | "divina"
+    : P extends "epub" | "webPub"
+    ? {
+        initialPreferences?: ThPreferences<K>;
+        adapter?: ThPreferencesAdapter<K>;
+        readAloud?: { initialPreferences?: ThReadAloudPref<K>; adapter?: ThReadAloudPreferencesAdapter<K> };
+      }
+    : P extends "divina"
     ? { initialPreferences?: ThPreferences<K>; adapter?: ThPreferencesAdapter<K> }
     : never;
 }
 
 // ─── Outer wrapper — selects provider based on profile ────────────────────────
 
-export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences, i18n: i18nOptions, mediaElementSetup, audioMseLoaderFactory, resolveCoverUrl, ...props }: ReaderComponentProps<any, any>) => {
+export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences, i18n: i18nOptions, mediaElementSetup, audioMseLoaderFactory, resolveCoverUrl, listen, ...props }: ReaderComponentProps<any, any>) => {
   const [resolvedPlugins, setResolvedPlugins] = useState<ThPlugin[] | undefined>(undefined);
 
-  const pendingFactory = profile === "epub" ? plugins?.epub
+  // Divina has no read aloud
+  const pendingFactory = listen && profile !== "divina" ? plugins?.listen
+    : profile === "epub" ? plugins?.epub
     : profile === "webPub" ? plugins?.webPub
     : profile === "audio" ? plugins?.audio
     : profile === "divina" ? plugins?.divina
@@ -180,6 +200,8 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
     );
   }
 
+  const readAloudPreferences = (preferences as ReaderComponentProps<"epub" | "webPub", any>["preferences"])?.readAloud;
+
   return (
     <ThCoverUrlResolverContext.Provider value={ resolveCoverUrl }>
       <ThPreferencesProvider
@@ -187,11 +209,20 @@ export const StatefulReaderWrapper = ({ profile, plugins, isLoading, preferences
         initialPreferences={ preferences?.initialPreferences as ThPreferences<any> | undefined }
         adapter={ preferences?.adapter as ThPreferencesAdapter<any> | undefined }
       >
-        <ThI18nProvider { ...i18nOptions }>
-          <StatefulLoader isLoading={ isLoading ?? false }>
-            <StatefulReaderContent profile={ profile } { ...props } coverUrl={ coverUrl } plugins={ resolvedPlugins } />
-          </StatefulLoader>
-        </ThI18nProvider>
+        <ThReadAloudPreferencesProvider
+          initialPreferences={ readAloudPreferences?.initialPreferences as ThReadAloudPref<any> | undefined }
+          adapter={ readAloudPreferences?.adapter as ThReadAloudPreferencesAdapter<any> | undefined }
+        >
+          <ThI18nProvider { ...i18nOptions }>
+            { /* Divina has no read aloud */ }
+            { listen && profile !== "divina"
+              ? <StatefulReadAloudStandaloneContent profile={ profile === "epub" ? "epub" : "webPub" } { ...props } coverUrl={ coverUrl } plugins={ resolvedPlugins } externalLoading={ isLoading ?? false } />
+              : <StatefulLoader isLoading={ isLoading ?? false }>
+                  <StatefulReaderContent profile={ profile } { ...props } coverUrl={ coverUrl } plugins={ resolvedPlugins } />
+                </StatefulLoader>
+            }
+          </ThI18nProvider>
+        </ThReadAloudPreferencesProvider>
       </ThPreferencesProvider>
     </ThCoverUrlResolverContext.Provider>
   );
@@ -251,6 +282,66 @@ const StatefulAudioContent = ({ publication, localDataKey, positionStorage, publ
     <StatefulLoader isLoading={ externalLoading || !themeResolved || !coverReady }>
       <Suspense>
         <StatefulPlayer publication={ publication } localDataKey={ localDataKey } positionStorage={ positionStorage } publicationKey={ publicationKey } settingsStorage={ settingsStorage } coverUrl={ coverBlobUrl } containerRefSetter={ setContainerRef } mediaElementSetup={ mediaElementSetup } audioMseLoaderFactory={ audioMseLoaderFactory } />
+      </Suspense>
+    </StatefulLoader>
+  );
+};
+
+// ─── Read aloud standalone inner content ──────────────────────────────────────
+
+interface ReadAloudStandaloneContentProps {
+  profile: "epub" | "webPub";
+  publication: Publication;
+  localDataKey: string | null;
+  positionStorage?: PositionStorage;
+  publicationKey?: string | null;
+  settingsStorage?: SettingsStorage;
+  readAloud?: ReadAloudConfig;
+  plugins?: ThPlugin[];
+  coverUrl?: string;
+  externalLoading: boolean;
+}
+
+// Themed as the audio player, with its own themes and slot
+const StatefulReadAloudStandaloneContent = ({ coverUrl, externalLoading, ...props }: ReadAloudStandaloneContentProps) => {
+  const { preferences } = usePreferences();
+  const { preferences: readAloudPreferences } = useReadAloudPreferences();
+  const themeObject = useAppSelector(state => state.theming.theme);
+  const dispatch = useAppDispatch();
+
+  const { coverBlobUrl, coverReady } = useCoverBlobUrl(coverUrl);
+
+  const { themes } = readAloudPreferences.standalone.theming;
+
+  const { themeResolved, setContainerRef } = useTheming<ThemeKeyType>({
+    theme: themeObject.readAloudStandalone ?? "auto",
+    themeKeys: themes.keys,
+    systemKeys: themes.systemThemes,
+    breakpointsMap: preferences.theming.breakpoints,
+    coverUrl: coverBlobUrl,
+    autoThemeSource: "cover",
+    initProps: {
+      ...propsToCSSVars(preferences.theming.icon, { prefix: prefixString("icon") }),
+      ...propsToCSSVars(preferences.theming.layout, {
+        prefix: prefixString("layout"),
+        exclude: ["ui"]
+      })
+    },
+    onCoverThemeGenerated: (themeTokens) => dispatch(setCoverTheme(themeTokens)),
+    onBreakpointChange: (breakpoint) => dispatch(setBreakpoint(breakpoint)),
+    onContainerBreakpointChange: (breakpoint) => dispatch(setContainerBreakpoint(breakpoint)),
+    onColorSchemeChange: (colorScheme) => dispatch(setColorScheme(colorScheme)),
+    onContrastChange: (contrast) => dispatch(setContrast(contrast)),
+    onForcedColorsChange: (forcedColors) => dispatch(setForcedColors(forcedColors)),
+    onMonochromeChange: (isMonochrome) => dispatch(setMonochrome(isMonochrome)),
+    onReducedMotionChange: (reducedMotion) => dispatch(setReducedMotion(reducedMotion)),
+    onReducedTransparencyChange: (reducedTransparency) => dispatch(setReducedTransparency(reducedTransparency))
+  });
+
+  return (
+    <StatefulLoader isLoading={ externalLoading || !themeResolved || !coverReady }>
+      <Suspense>
+        <StatefulReadAloudStandalone { ...props } containerRefSetter={ setContainerRef } />
       </Suspense>
     </StatefulLoader>
   );

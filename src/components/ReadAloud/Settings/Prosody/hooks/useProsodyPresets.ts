@@ -12,7 +12,7 @@ import {
 } from "@/preferences/models";
 import { getPreferenceKey } from "../../../../Settings/helpers/settingsKeyMapping";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useReadAloudNavigator } from "@/core/Hooks/ReadAloud/useReadAloudNavigator";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
@@ -36,7 +36,7 @@ const toValues = (preset: ThReadAloudProsodyPreset | ProsodyValues | undefined):
  * Pausing after each spread only applies to fixed layout, it pauses after each sentence otherwise
  */
 export const useProsodyPresets = () => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { isLoaded, submitPreferences } = useReadAloudNavigator();
 
   const isFXL = useAppSelector(state => state.publication.isFXL);
@@ -49,17 +49,17 @@ export const useProsodyPresets = () => {
   const pauseDurationPrefKey = getPreferenceKey(ThReadAloudKeys.pauseDuration, "readAloud");
   const autoPausePrefKey = getPreferenceKey(ThReadAloudKeys.autoPause, "readAloud");
 
-  const prosodyPrefs = preferences.readAloud.settings.prosody;
+  const prosodyPrefs = preferences.settings.prosody;
   const presets = prosodyPrefs?.presets ?? defaultReadAloudProsodyPresets;
 
   const preset = prosody?.preset ?? ThReadAloudProsodyPresetKeys.default;
 
   // Presets only apply when their component is displayed, like spacing presets
   const shouldApplyPresets = useMemo(() => {
-    if (!preferences.readAloud.settings.order.includes(ThReadAloudKeys.prosodyGroup)) return false;
+    if (!preferences.settings.order.includes(ThReadAloudKeys.prosodyGroup)) return false;
     const groupKeys = [...(prosodyPrefs?.main ?? []), ...(prosodyPrefs?.subPanel ?? [])];
     return groupKeys.includes(ThReadAloudProsodyKeys.prosodyPresets);
-  }, [preferences.readAloud.settings.order, prosodyPrefs]);
+  }, [preferences.settings.order, prosodyPrefs]);
 
   const hasCustomizableValues = useMemo(() => {
     const subPanel = prosodyPrefs?.subPanel ?? [];
@@ -83,7 +83,10 @@ export const useProsodyPresets = () => {
   }, [presets.keys, prosody?.custom]);
 
   const resolveAutoPause = useCallback((value: ReadAloudAutoPause | null) => {
-    return value === ReadAloudAutoPause.spread && !isFXL ? ReadAloudAutoPause.utterance : value;
+    if (value === ReadAloudAutoPause.spread && !isFXL) return ReadAloudAutoPause.utterance;
+    // In fixed layout, each resource is a page
+    if (value === ReadAloudAutoPause.resource && isFXL) return ReadAloudAutoPause.page;
+    return value;
   }, [isFXL]);
 
   // There are no pages to pause at when scrolling

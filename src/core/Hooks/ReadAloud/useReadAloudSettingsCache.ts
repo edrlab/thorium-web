@@ -13,6 +13,8 @@ export interface ReadAloudSettingsObject {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
+  previousStep: ReadAloudSettings["previousStep"] | null;
+  nextStep: ReadAloudSettings["nextStep"] | null;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -20,6 +22,9 @@ export interface ReadAloudSettingsObject {
   wordStyle: ReadAloudSettings["wordStyle"] | null;
   voice: ReadAloudSettings["voice"] | null;
   primaryLanguageOverride: string | null;
+  mediaOverlay: boolean | null;
+  classNames: boolean | null;
+  enableMediaSession: boolean | null;
 }
 
 export interface ReadAloudSettingsCache {
@@ -35,13 +40,18 @@ export const useReadAloudSettingsCache = (
   segmentation: ReadAloudSettings["segmentation"] | null,
   pauseDuration: number | null,
   autoPause: ReadAloudSettings["autoPause"] | null,
+  previousStep: ReadAloudSettings["previousStep"] | null,
+  nextStep: ReadAloudSettings["nextStep"] | null,
   rate: number | null,
   pitch: number | null,
   volume: number | null,
   utteranceStyle: ReadAloudSettings["utteranceStyle"] | null,
   wordStyle: ReadAloudSettings["wordStyle"] | null,
   voice: ReadAloudSettings["voice"] | null,
-  languageOverride: string | null
+  languageOverride: string | null,
+  mediaOverlay: boolean | null,
+  classNames: boolean | null,
+  enableMediaSession: boolean | null
 ) => {
   const cache = useRef<ReadAloudSettingsCache>({
     settings: {
@@ -53,6 +63,8 @@ export const useReadAloudSettingsCache = (
       segmentation,
       pauseDuration,
       autoPause,
+      previousStep,
+      nextStep,
       rate,
       pitch,
       volume,
@@ -60,6 +72,9 @@ export const useReadAloudSettingsCache = (
       wordStyle,
       voice,
       primaryLanguageOverride: languageOverride,
+      mediaOverlay,
+      classNames,
+      enableMediaSession,
     },
   });
 
@@ -73,6 +88,8 @@ export const useReadAloudSettingsCache = (
       segmentation,
       pauseDuration,
       autoPause,
+      previousStep,
+      nextStep,
       rate,
       pitch,
       volume,
@@ -80,6 +97,9 @@ export const useReadAloudSettingsCache = (
       wordStyle,
       voice,
       primaryLanguageOverride: languageOverride,
+      mediaOverlay,
+      classNames,
+      enableMediaSession,
     },
   }), [
     format,
@@ -90,6 +110,8 @@ export const useReadAloudSettingsCache = (
     segmentation,
     pauseDuration,
     autoPause,
+    previousStep,
+    nextStep,
     rate,
     pitch,
     volume,
@@ -97,6 +119,9 @@ export const useReadAloudSettingsCache = (
     wordStyle,
     voice,
     languageOverride,
+    mediaOverlay,
+    classNames,
+    enableMediaSession,
   ]);
 
   cache.current = memoizedCache;

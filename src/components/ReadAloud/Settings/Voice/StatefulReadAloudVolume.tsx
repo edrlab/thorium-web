@@ -10,24 +10,27 @@ import { StatefulSettingsItemProps } from "../../../Settings/models/settings";
 import { StatefulNumberField } from "../../../Settings/StatefulNumberField";
 import { StatefulSlider } from "../../../Settings/StatefulSlider";
 
-import { usePreferences } from "@/preferences/hooks/usePreferences";
+import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 import { useNavigator } from "@/core/Navigator";
 import { useI18n } from "@/i18n/useI18n";
 import { usePlaceholder } from "../../../Settings/hooks/usePlaceholder";
 import { useEffectiveRange } from "../../../Settings/hooks/useEffectiveRange";
+import { useReadAloudMediaOverlay } from "../../Hooks/useReadAloudMediaOverlay";
+import { isIOSish } from "@/core/Helpers/getPlatform";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { setReadAloudVolume } from "@/lib/readAloudSettingsReducer";
 
 export const StatefulReadAloudVolume = ({ standalone = true }: StatefulSettingsItemProps) => {
-  const { preferences } = usePreferences();
+  const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
 
-  const config = preferences.readAloud.settings.keys[ThReadAloudKeys.volume];
+  const config = preferences.settings.keys[ThReadAloudKeys.volume];
 
   const readAloud = useNavigator().readAloud;
   const volume = useAppSelector(state => state.readAloudSettings.volume);
   const dispatch = useAppDispatch();
+  const { isActive: readsMediaOverlay } = useReadAloudMediaOverlay();
 
   const { range } = useEffectiveRange(config.range, readAloud?.preferencesEditor?.volume?.supportedRange);
 
@@ -41,6 +44,9 @@ export const StatefulReadAloudVolume = ({ standalone = true }: StatefulSettingsI
   const placeholderText = usePlaceholder(volumeRangeConfig.placeholder, volumeRangeConfig.range, "percent");
 
   const prefKey = getPreferenceKey(ThReadAloudKeys.volume, "readAloud");
+
+  // iOS ignores media element volume changes
+  const isDisabled = !readAloud || (readsMediaOverlay && isIOSish());
 
   const updatePreference = useCallback(async (value: number | number[] | null) => {
     if (!readAloud) return;
@@ -61,7 +67,8 @@ export const StatefulReadAloudVolume = ({ standalone = true }: StatefulSettingsI
         defaultValue={ undefined }
         value={ volume ?? readAloud?.getSetting(prefKey) }
         onChange={ async(value) => await updatePreference(value as number) }
-        onReset={ volume !== null ? async() => await updatePreference(null) : undefined }
+        onReset={ volume !== null && !isDisabled ? async() => await updatePreference(null) : undefined }
+        isDisabled={ isDisabled }
         range={ volumeRangeConfig.range }
         step={ volumeRangeConfig.step }
         steppers={{
@@ -80,7 +87,8 @@ export const StatefulReadAloudVolume = ({ standalone = true }: StatefulSettingsI
         defaultValue={ undefined }
         value={ volume ?? readAloud?.getSetting(prefKey) }
         onChange={ async(value) => await updatePreference(value as number) }
-        onReset={ volume !== null ? async() => await updatePreference(null) : undefined }
+        onReset={ volume !== null && !isDisabled ? async() => await updatePreference(null) : undefined }
+        isDisabled={ isDisabled }
         range={ volumeRangeConfig.range }
         step={ volumeRangeConfig.step }
         formatOptions={ { style: "percent" } }

@@ -25,16 +25,22 @@ export const StatefulReadAloudAutoPause = ({ standalone = true }: StatefulSettin
 
   const autoPause = useAppSelector(state => state.readAloudSettings.autoPause);
   const isScroll = useIsScroll();
+  const isFXL = useAppSelector(state => state.publication.isFXL);
   const dispatch = useAppDispatch();
 
   const readAloud = useNavigator().readAloud;
 
   const supportedValues = readAloud?.preferencesEditor?.autoPause.supportedValues ?? [];
 
-  const items = supportedValues.map((value) => ({
-    id: value,
-    label: t(`reader.playback.preferences.readAloud.autoPause.${ value }`)
-  }));
+  // In fixed layout, each resource is a page
+  const items = supportedValues
+    .filter((value) => !(isFXL && value === ReadAloudAutoPause.resource))
+    .map((value) => ({
+      id: value,
+      label: value === ReadAloudAutoPause.resource || value === ReadAloudAutoPause.timelineItem
+        ? t(`_pendingThoriumLocales.reader.playback.preferences.readAloud.autoPause.${ value }`)
+        : t(`reader.playback.preferences.readAloud.autoPause.${ value }`)
+    }));
 
   // There are no pages to pause at when scrolling
   const disabledKeys = isScroll ? [ReadAloudAutoPause.page] : [];

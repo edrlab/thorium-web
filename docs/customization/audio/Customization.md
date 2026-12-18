@@ -155,9 +155,10 @@ Available affordance types:
 
 When using `timeline` or `toc` affordances, the player supports fragment-based navigation and pause behavior:
 
-- **Sleep Timer Integration**: The sleep timer's `endOfFragment` preset works with these affordances to pause playback at fragment boundaries
-- **Continuous Play Control**: When `autoPlay` is disabled, playback automatically pauses when reaching the next fragment
-- **Timeline Monitoring**: The player monitors `timelineItemChanged` events to detect fragment transitions
+- **Sleep Timer Integration**: The sleep timer's `endOfFragment` preset pauses playback at the start of the next fragment
+- **Continuous Play Control**: When `autoPlay` is disabled, playback pauses at the start of the next fragment
+
+With `readingOrder`, both pause at the end of the track instead. The navigator pauses exactly there, through its `autoPause` preference.
 
 Example configuration with fragment-based sleep timer:
 

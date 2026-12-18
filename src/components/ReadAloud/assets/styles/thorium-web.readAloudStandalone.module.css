@@ -1,0 +1,49 @@
+/* Safe centering falls back to the start once content overflows, instead of clipping its top */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  box-sizing: border-box;
+  gap: var(--th-layout-spacing);
+  padding: var(--th-layout-spacing);
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.wrapperExpanded {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  box-sizing: border-box;
+  gap: var(--th-layout-spacing);
+  padding: var(--th-layout-spacing);
+  height: 100%;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.expandedStart,
+.expandedEnd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-y: auto;
+  gap: var(--th-layout-spacing);
+  container-type: inline-size;
+}
+
+.coverMetadataGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--th-layout-spacing);
+  flex: 0 1 auto;
+  width: 100%;
+}

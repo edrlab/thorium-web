@@ -2,10 +2,14 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { ReadAloudSettings, ReadAloudState } from "@readium/navigator";
 import { ThReadAloudSettingsContainerKeys } from "@/preferences/models";
+import { TimelineItemRef } from "./publicationReducer";
+import { RemotePlaybackState } from "./playerReducer";
 
 export interface ReadAloudSleepTimerState {
   remainingSeconds: number | null;
   duration: number | null;
+  onTrackEnd: boolean;
+  onFragmentEnd: boolean;
 }
 
 export interface ReadAloudMetadata {
@@ -24,6 +28,19 @@ export interface ReadAloudVoiceControls {
 
 export type ReadAloudLayout = "mini" | "expanded";
 
+export interface ReadAloudAdjacentItems {
+  previous: TimelineItemRef | null;
+  next: TimelineItemRef | null;
+}
+
+// Of the text being read, which the reader may have moved away from
+export interface ReadAloudNavigationState {
+  chapter: string | null;
+  tocEntryHref: string | null;
+  adjacentTimelineItems: ReadAloudAdjacentItems;
+  adjacentReadingOrderItems: ReadAloudAdjacentItems;
+}
+
 export interface ReadAloudPlayerReducerState {
   isActive: boolean;
   layout: ReadAloudLayout;
@@ -38,7 +55,17 @@ export interface ReadAloudPlayerReducerState {
   anyVoiceHasBoundaries: boolean | null;
   sleepTimer: ReadAloudSleepTimerState;
   settingsContainer: ThReadAloudSettingsContainerKeys;
+  navigation: ReadAloudNavigationState;
+  // With media overlays, the remote playback of their audio
+  remotePlaybackState: RemotePlaybackState | null;
 }
+
+export const emptyNavigation: ReadAloudNavigationState = {
+  chapter: null,
+  tocEntryHref: null,
+  adjacentTimelineItems: { previous: null, next: null },
+  adjacentReadingOrderItems: { previous: null, next: null }
+};
 
 const initialState: ReadAloudPlayerReducerState = {
   isActive: false,
@@ -51,8 +78,10 @@ const initialState: ReadAloudPlayerReducerState = {
   voiceControls: { boundary: true, speed: true, pitch: true },
   navigatorVoice: null,
   anyVoiceHasBoundaries: null,
-  sleepTimer: { remainingSeconds: null, duration: null },
-  settingsContainer: ThReadAloudSettingsContainerKeys.initial
+  sleepTimer: { remainingSeconds: null, duration: null, onTrackEnd: false, onFragmentEnd: false },
+  settingsContainer: ThReadAloudSettingsContainerKeys.initial,
+  navigation: emptyNavigation,
+  remotePlaybackState: null
 };
 
 export const readAloudPlayerSlice = createSlice({
@@ -95,6 +124,12 @@ export const readAloudPlayerSlice = createSlice({
     setReadAloudSettingsContainer: (state, action: PayloadAction<ThReadAloudSettingsContainerKeys>) => {
       state.settingsContainer = action.payload;
     },
+    setReadAloudNavigation: (state, action: PayloadAction<ReadAloudNavigationState>) => {
+      state.navigation = action.payload;
+    },
+    setReadAloudRemotePlaybackState: (state, action: PayloadAction<RemotePlaybackState | null>) => {
+      state.remotePlaybackState = action.payload;
+    },
     resetReadAloudPlayer: (state) => ({ ...initialState, isActive: state.isActive, layout: state.layout, metadata: state.metadata }),
     hydrateReadAloudPlayer: (state, action: PayloadAction<Partial<Pick<ReadAloudPlayerReducerState, "isActive" | "layout">>>) => ({
       ...state,
@@ -117,6 +152,8 @@ export const {
   setReadAloudSleepTimer,
   setReadAloudMetadata,
   setReadAloudSettingsContainer,
+  setReadAloudNavigation,
+  setReadAloudRemotePlaybackState,
   resetReadAloudPlayer,
   hydrateReadAloudPlayer
 } = readAloudPlayerSlice.actions;

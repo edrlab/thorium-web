@@ -19,6 +19,9 @@ export interface PublicationReducerState {
   isRTL: boolean;
   scriptMode: ScriptMode;
   hasDisplayTransformability: boolean;
+  hasMediaOverlays: boolean;
+  /** The media overlays declare an `activeClass` */
+  hasMediaOverlayActiveClass: boolean;
   positionsList: SerializedLocator[],
   atPublicationStart: boolean;
   atPublicationEnd: boolean;
@@ -41,6 +44,8 @@ const initialState: PublicationReducerState = {
   isRTL: false,
   scriptMode: "ltr",
   hasDisplayTransformability: false,
+  hasMediaOverlays: false,
+  hasMediaOverlayActiveClass: false,
   positionsList: [],
   atPublicationStart: false,
   atPublicationEnd: false,
@@ -71,6 +76,12 @@ export const publicationSlice = createSlice({
     },
     setHasDisplayTransformability: (state: PublicationReducerState, action) => {
       state.hasDisplayTransformability = action.payload
+    },
+    setHasMediaOverlays: (state: PublicationReducerState, action) => {
+      state.hasMediaOverlays = action.payload
+    },
+    setHasMediaOverlayActiveClass: (state: PublicationReducerState, action) => {
+      state.hasMediaOverlayActiveClass = action.payload
     },
     setPositionsList: (state: PublicationReducerState, action) => {
       state.positionsList = action.payload
@@ -108,6 +119,8 @@ export const {
   setRTL,
   setScriptMode,
   setHasDisplayTransformability,
+  setHasMediaOverlays,
+  setHasMediaOverlayActiveClass,
   setPositionsList,
   setPublicationStart,
   setPublicationEnd,

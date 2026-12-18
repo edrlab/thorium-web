@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useContext, useEffect, useRef } from "react";
 
 import { ThemeKeyType } from "@/preferences";
 import { useSharedPreferences } from "@/preferences/hooks/useSharedPreferences";
@@ -9,7 +9,8 @@ import settingsStyles from "../Settings/assets/styles/thorium-web.reader.setting
 
 import CheckIcon from "./assets/icons/check.svg";
 
-import { ThActionsKeys, ThLayoutDirection } from "@/preferences/models";
+import { ThActionsKeys, ThLayoutDirection, ThReadAloudActionKeys } from "@/preferences/models";
+import { ThReadAloudStandaloneContext } from "@/preferences/ThReadAloudStandaloneContext";
 
 import { StatefulRadioGroup } from "./StatefulRadioGroup";
 import { Radio } from "react-aria-components";
@@ -28,7 +29,8 @@ import { buildThemeObject } from "@/preferences/helpers/buildThemeObject";
 export const StatefulTheme = () => {
   const profile = useAppSelector(state => state.reader.profile);
   const { theming } = useSharedPreferences();
-  const { systemThemes, keys: themeKeys, audioOrder: audioThemeOrder, reflowOrder: reflowThemeOrder, fxlOrder: fxlThemeOrder } = theming.themes;
+  const { systemThemes, keys: themeKeys, audioOrder: audioThemeOrder, readAloudStandaloneOrder: readAloudStandaloneThemeOrder, reflowOrder: reflowThemeOrder, fxlOrder: fxlThemeOrder } = theming.themes;
+  const isReadAloudStandalone = useContext(ThReadAloudStandaloneContext);
   const { t } = useI18n();
 
   const radioGroupRef = useRef<HTMLDivElement | null>(null);
@@ -43,6 +45,8 @@ export const StatefulTheme = () => {
 
   const themeArray: (ThemeKeyType | "auto")[] = profile === "audio"
     ? ((audioThemeOrder ?? []) as (ThemeKeyType | "auto")[])
+    : isReadAloudStandalone
+    ? ((readAloudStandaloneThemeOrder ?? []) as (ThemeKeyType | "auto")[])
     : (usesFXLTheme
         ? ((fxlThemeOrder ?? []) as (ThemeKeyType | "auto")[])
         : ((reflowThemeOrder ?? []) as (ThemeKeyType | "auto")[]));
@@ -50,6 +54,8 @@ export const StatefulTheme = () => {
   const themeObject = useAppSelector(state => state.theming.theme);
   const theme = profile === "audio"
     ? (themeObject.audio ?? "auto")
+    : isReadAloudStandalone
+    ? (themeObject.readAloudStandalone ?? "auto")
     : (usesFXLTheme ? (themeObject.fxl ?? "auto") : (themeObject.reflow ?? "auto"));
   const colorScheme = useAppSelector(state => state.theming.colorScheme);
   const coverTheme = useAppSelector(state => state.publication.coverTheme);
@@ -79,7 +85,7 @@ export const StatefulTheme = () => {
     onEscape: () => {
       if (profile) {
         dispatch(setActionOpen({
-          key: ThActionsKeys.settings,
+          key: isReadAloudStandalone ? ThReadAloudActionKeys.settings : ThActionsKeys.settings,
           isOpen: false,
           profile
         }));
@@ -100,16 +106,16 @@ export const StatefulTheme = () => {
       systemThemes: systemThemes as { light: ThemeKeyType; dark: ThemeKeyType } | undefined,
       colorScheme
     })
-    // Audio has no visual navigator, its theme only lives in the store
-    if (profile !== "audio") {
+    // Audio and read aloud standalone have no visual navigator, their theme only lives in the store
+    if (readerNavigator.hasVisual) {
       await readerNavigator.visual.submitPreferences(themeProps);
     }
 
     dispatch(setTheme({
-      key: profile === "audio" ? "audio" : (usesFXLTheme ? "fxl" : "reflow"),
+      key: profile === "audio" ? "audio" : isReadAloudStandalone ? "readAloudStandalone" : (usesFXLTheme ? "fxl" : "reflow"),
       value: value
     }));
-  }, [usesFXLTheme, themeKeys, systemThemes, readerNavigator, dispatch, colorScheme, profile]);
+  }, [usesFXLTheme, themeKeys, systemThemes, readerNavigator, dispatch, colorScheme, profile, isReadAloudStandalone]);
 
   // It's easier to inline styles from preferences for these
   // than spamming the entire app with all custom properties right now
@@ -122,7 +128,7 @@ export const StatefulTheme = () => {
     };
 
     if (t === "auto") {
-      if (profile === "audio" && coverTheme) {
+      if ((profile === "audio" || isReadAloudStandalone) && coverTheme) {
         cssProps.background = coverTheme.background;
         cssProps.color = coverTheme.text;
         cssProps.border = `1px solid ${ coverTheme.subdue }`;
@@ -145,7 +151,7 @@ export const StatefulTheme = () => {
     };
 
     return cssProps;
-  }, [themeKeys, systemThemes, isRTL, profile, coverTheme]);
+  }, [themeKeys, systemThemes, isRTL, profile, isReadAloudStandalone, coverTheme]);
 
   // Edge case where the value stored is auto, but the array doesn't have it
   useEffect(() => {

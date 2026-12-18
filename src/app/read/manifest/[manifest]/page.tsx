@@ -19,12 +19,14 @@ type Params = { manifest: string };
 
 type Props = {
   params: Promise<Params>;
+  searchParams: Promise<{ listen?: string }>;
 };
 
-export default function ManifestPage({ params }: Props) {
+export default function ManifestPage({ params, searchParams }: Props) {
   const [domainError, setDomainError] = useState<ProcessedError | null>(null);
   const isLoading = useAppSelector(state => state.reader.isLoading);
   const manifestUrl = use(params).manifest;
+  const listen = use(searchParams).listen !== undefined;
 
   useEffect(() => {
     if (manifestUrl) {
@@ -71,6 +73,7 @@ export default function ManifestPage({ params }: Props) {
           profile={ profile }
           publication={ publication }
           localDataKey={ localDataKey }
+          listen={ listen }
           publicationKey={ selfLink }
           isLoading={ isLoading || publicationLoading }
           resolveCoverUrl={ proxyCoverUrl }
