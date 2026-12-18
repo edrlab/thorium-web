@@ -105,7 +105,7 @@ export const useReadAloudInit = ({
   const segmentation = useAppSelector(state => state.readAloudSettings.segmentation);
   const pauseDuration = useAppSelector(state => state.readAloudSettings.pauseDuration);
   const autoPause = useAppSelector(state => state.readAloudSettings.autoPause);
-  const autoPlay = useAppSelector(state => state.readAloudSettings.autoPlay);
+  const autoPlay = useAppSelector(state => state.readAloudSettings.standaloneAutoPlay);
   const sleepOnTrackEnd = useAppSelector(state => state.readAloudPlayer.sleepTimer.onTrackEnd);
   const sleepOnFragmentEnd = useAppSelector(state => state.readAloudPlayer.sleepTimer.onFragmentEnd);
   const rate = useAppSelector(state => state.readAloudSettings.rate);

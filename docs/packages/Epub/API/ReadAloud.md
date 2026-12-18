@@ -230,7 +230,7 @@ Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing
 
 ### StatefulReadAloudAutoPlay
 
-Standalone’s toggle for continuous play, as the audio player’s. It renders the shared [`StatefulAutoPlay`](../../Audio/API/Settings.md#statefulautoplay) and stores `readAloudSettings.autoPlay`, which standalone turns into the navigator’s `autoPause`, so it is not submitted itself and can be changed before read aloud loads. Players in a reader don’t use it: they pause with the auto pause setting.
+Standalone’s toggle for continuous play, as the audio player’s. It renders the shared [`StatefulAutoPlay`](../../Audio/API/Settings.md#statefulautoplay) and stores `readAloudSettings.standaloneAutoPlay`, which standalone turns into the navigator’s `autoPause`, so it is not submitted itself and can be changed before read aloud loads. Players in a reader don’t use it: they pause with the auto pause setting.
 
 ### StatefulReadAloudLanguageOverride
 

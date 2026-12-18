@@ -143,8 +143,8 @@ export interface ReadAloudSettingsReducerState {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
-  // The standalone player's, as the audio player's
-  autoPlay: boolean;
+  // Standalone's only, as the audio player's: the players in a reader pause with autoPause
+  standaloneAutoPlay: boolean;
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -168,7 +168,7 @@ const initialState: ReadAloudSettingsReducerState = {
   segmentation: null,
   pauseDuration: null,
   autoPause: null,
-  autoPlay: true,
+  standaloneAutoPlay: true,
   rate: null,
   pitch: null,
   volume: null,
@@ -198,8 +198,8 @@ export const readAloudSettingsSlice = createSlice({
     setReadAloudKeepCentered: (state, action) => {
       state.keepCentered = action.payload
     },
-    setReadAloudAutoPlay: (state, action: PayloadAction<boolean>) => {
-      state.autoPlay = action.payload
+    setReadAloudStandaloneAutoPlay: (state, action: PayloadAction<boolean>) => {
+      state.standaloneAutoPlay = action.payload
     },
     setReadAloudVerbosity: (state, action: ReadAloudVerbosityChangePayload) => {
       // Persisted before verbosity was stored per format
@@ -324,7 +324,7 @@ export const {
   setReadAloudSegmentation,
   setReadAloudPauseDuration,
   setReadAloudAutoPause,
-  setReadAloudAutoPlay,
+  setReadAloudStandaloneAutoPlay,
   setReadAloudRate,
   setReadAloudPitch,
   setReadAloudVolume,

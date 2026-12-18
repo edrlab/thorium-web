@@ -24,7 +24,7 @@ interface StatefulSettingsItemProps {
 }
 ```
 
-It uses `useAutoPlaySetting`, which reads and updates `audioSettings.autoPlay` or `readAloudSettings.autoPlay` from the reader profile. The player turns it, with the sleep timer, into the navigator's `autoPause`.
+It uses `useAutoPlaySetting`, which reads and updates `audioSettings.autoPlay` or `readAloudSettings.standaloneAutoPlay` from the reader profile. The player turns it, with the sleep timer, into the navigator's `autoPause`.
 
 ## StatefulAudioSkipInterval
 

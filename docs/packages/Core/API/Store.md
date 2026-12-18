@@ -149,7 +149,7 @@ interface ReadAloudSettingsReducerState {
   segmentation: ReadAloudSettings["segmentation"] | null;
   pauseDuration: number | null;
   autoPause: ReadAloudSettings["autoPause"] | null;
-  autoPlay: boolean;                  // Standalone’s, as the audio player’s: the player turns it into where the navigator pauses
+  standaloneAutoPlay: boolean;        // Standalone’s only, as the audio player’s: the players in a reader pause with autoPause
   rate: number | null;
   pitch: number | null;
   volume: number | null;
@@ -162,7 +162,7 @@ interface ReadAloudSettingsReducerState {
 
 **Actions:**
 - `setReadAloudVoice`: Set the voice of a language, with payload `{ language, voice }`: `language` is a publication language, as declared (`und` for publications that don’t declare one), `voice` a voice id (`getVoiceId(voice)`)
-- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudEnableMediaSession`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`, `setReadAloudAutoPlay`: Set the matching preference
+- `setReadAloudFormat`, `setReadAloudInterruptions`, `setReadAloudKeepCentered`, `setReadAloudLanguage`, `setReadAloudLanguageOverride`, `setReadAloudMediaOverlay`, `setReadAloudClassNames`, `setReadAloudEnableMediaSession`, `setReadAloudSegmentation`, `setReadAloudPitch`, `setReadAloudVolume`, `setReadAloudStandaloneAutoPlay`: Set the matching preference
 - `setReadAloudVerbosity`: Set the verbosity preset of a format, with payload `{ key, value }`: `key` is `reflow` for reflowable EPUB and WebPub, `fxl` for fixed-layout EPUB, `divina` for Divina
 - `setReadAloudRate`, `setReadAloudPauseDuration`, `setReadAloudAutoPause`: Set the matching preference, and switch the prosody to the custom preset, starting from the current preset’s values
 - `setReadAloudUtteranceStyle`, `setReadAloudWordStyle`: Set a highlight style. The payload is `{ value, effective, preset? }`: `value` is the style as the user picked it, `effective` the style submitted to the navigator. With `preset`, the highlight switches to the custom preset, starting from the current preset’s styles

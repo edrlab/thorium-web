@@ -61,7 +61,7 @@ State and setter of the auto play setting, used by the shared [`StatefulAutoPlay
 const { autoPlay, setAutoPlay } = useAutoPlaySetting();
 ```
 
-- `autoPlay`: `audioSettings.autoPlay` in audio, `readAloudSettings.autoPlay` in read aloud
+- `autoPlay`: `audioSettings.autoPlay` in audio, `readAloudSettings.standaloneAutoPlay` in read aloud
 - `setAutoPlay`: stores a new value. The player turns it into the navigator’s `autoPause`
 
 ### useRemotePlaybackAction
