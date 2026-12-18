@@ -688,7 +688,7 @@ The default highlight theme is built from highlighter inks, and its colors are g
 
 - `prosodyPresets`: the prosody presets;
 - `rate`, `pauseDuration`: ranges, see [Keys](#keys);
-- `autoPause`: pause after each sentence, paragraph, page or spread. Spreads only apply to fixed layout, and pausing after each page isn’t available in scroll mode.
+- `autoPause`: pause after each sentence, paragraph, page, spread, resource or chapter. Spreads only apply to fixed layout, where each resource is a page, so pausing after each resource isn’t offered there and a preset’s pauses after each resource become pauses after each page. Pausing after each page isn’t available in scroll mode.
 
 Its options are the same as the highlight group’s:
 

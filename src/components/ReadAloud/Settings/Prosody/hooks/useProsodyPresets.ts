@@ -83,7 +83,10 @@ export const useProsodyPresets = () => {
   }, [presets.keys, prosody?.custom]);
 
   const resolveAutoPause = useCallback((value: ReadAloudAutoPause | null) => {
-    return value === ReadAloudAutoPause.spread && !isFXL ? ReadAloudAutoPause.utterance : value;
+    if (value === ReadAloudAutoPause.spread && !isFXL) return ReadAloudAutoPause.utterance;
+    // In fixed layout, each resource is a page
+    if (value === ReadAloudAutoPause.resource && isFXL) return ReadAloudAutoPause.page;
+    return value;
   }, [isFXL]);
 
   // There are no pages to pause at when scrolling

@@ -226,7 +226,7 @@ Range settings, rendered according to their `variant` in `settings.keys`. Their 
 
 ### StatefulReadAloudAutoPause, StatefulReadAloudLanguage
 
-Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing after each page in scroll mode. Language, which switches voices for passages in other languages, is disabled while media overlays are read.
+Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing after each page in scroll mode, and leaves out pausing after each resource in fixed layout, where each resource is a page. Language, which switches voices for passages in other languages, is disabled while media overlays are read.
 
 ### StatefulReadAloudAutoPlay
 
