@@ -183,7 +183,7 @@ Trigger of the `ThReadAloudActionKeys.remotePlayback` action, casting the audio 
 
 ### StatefulReadAloudSettingsTrigger
 
-Trigger of the `ThReadAloudActionKeys.settings` action.
+Trigger of the `ThReadAloudActionKeys.settings` action. Under `ThReadAloudStandaloneContext`, it is titled as the audio player’s settings.
 
 ### StatefulReadAloudSettingsContainer
 
@@ -199,6 +199,10 @@ The read-aloud settings.
 - Switches to the voice, highlight, prosody or verbosity subpanel, with a back button in its header; Escape returns to the main panel
 - In popover and modal sheets, subpanels take the main panel’s height, scrolling when taller, so the header stays in place
 - Returns to the main panel when closed
+
+### StatefulReadAloudStandaloneSettingsContainer
+
+Standalone’s settings, as `StatefulReadAloudSettingsContainer` with the settings in `standalone.settings.order`, titled as the audio player’s settings.
 
 ## Settings Components
 

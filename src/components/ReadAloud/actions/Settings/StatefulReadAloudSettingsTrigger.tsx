@@ -1,5 +1,7 @@
 "use client";
 
+import { useContext } from "react";
+
 import TuneIcon from "../../../Actions/Settings/assets/icons/instant_mix.svg";
 
 import { ThReadAloudActionKeys } from "@/preferences/models";
@@ -13,11 +15,15 @@ import { useI18n } from "@/i18n/useI18n";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { toggleActionOpen } from "@/lib/actionsReducer";
 import { useActionsPreferences } from "@/preferences/hooks/useActionsPreferences";
+import { ThReadAloudStandaloneContext } from "@/preferences/ThReadAloudStandaloneContext";
 
 export const StatefulReadAloudSettingsTrigger = ({ ref, variant }: StatefulActionTriggerProps) => {
   const { t } = useI18n();
   const profile = useAppSelector(state => state.reader.profile);
   const { actionsKeys } = useActionsPreferences();
+  // Standalone's are titled as the audio player's
+  const isStandalone = useContext(ThReadAloudStandaloneContext);
+  const label = isStandalone ? t("reader.playback.preferences.audio.title") : t("reader.playback.preferences.readAloud.title");
 
   const shortcut = actionsKeys[ThReadAloudActionKeys.settings]?.shortcut;
 
@@ -32,7 +38,7 @@ export const StatefulReadAloudSettingsTrigger = ({ ref, variant }: StatefulActio
   if (variant === ThActionsTriggerVariant.menu) {
     return (
       <StatefulOverflowMenuItem
-        label={ t("reader.playback.preferences.readAloud.title") }
+        label={ label }
         SVGIcon={ TuneIcon }
         shortcut={ shortcut ?? null }
         id={ ThReadAloudActionKeys.settings }
@@ -44,8 +50,8 @@ export const StatefulReadAloudSettingsTrigger = ({ ref, variant }: StatefulActio
   return (
     <StatefulActionIcon
       ref={ ref }
-      aria-label={ t("reader.playback.preferences.readAloud.title") }
-      tooltipLabel={ t("reader.playback.preferences.readAloud.title") }
+      aria-label={ label }
+      tooltipLabel={ label }
       shortcut={ shortcut }
       placement="top"
       onPress={ toggleOpen }

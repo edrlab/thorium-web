@@ -35,13 +35,14 @@ import { setActionOpen } from "@/lib/actionsReducer";
 import { setReadAloudSettingsContainer } from "@/lib/readAloudPlayerReducer";
 
 export const StatefulReadAloudSettingsContainer = (props: StatefulActionContainerProps) => {
+  const { t } = useI18n();
   const { preferences } = useReadAloudPreferences();
 
-  return <StatefulReadAloudSettingsPanel { ...props } order={ preferences.settings.order } />;
+  return <StatefulReadAloudSettingsPanel { ...props } order={ preferences.settings.order } heading={ t("reader.playback.preferences.readAloud.title") } />;
 };
 
-// The settings of `order`, with the groups' subpanels
-export const StatefulReadAloudSettingsPanel = ({ triggerRef, placement = "top", order }: StatefulActionContainerProps & { order: string[] }) => {
+// The settings of `order`, with the groups' subpanels, under `heading`
+export const StatefulReadAloudSettingsPanel = ({ triggerRef, placement = "top", order, heading }: StatefulActionContainerProps & { order: string[]; heading: string }) => {
   const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { settingsComponentsMap } = usePlugins();
@@ -135,9 +136,9 @@ export const StatefulReadAloudSettingsPanel = ({ triggerRef, placement = "top", 
 
       case ThReadAloudSettingsContainerKeys.initial:
       default:
-        return t("reader.playback.preferences.readAloud.title");
+        return heading;
     }
-  }, [contains, t]);
+  }, [contains, heading, t]);
 
   const getHeaderVariant = useCallback(() => {
     switch (contains) {
