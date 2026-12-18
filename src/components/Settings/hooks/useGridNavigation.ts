@@ -2,6 +2,8 @@
 
 import React from "react";
 
+import { KeyboardEvent } from "react-aria-components";
+
 import { useGridTemplate } from "./useGridTemplate";
 
 export interface useGridNavigationProps {
@@ -25,7 +27,20 @@ export const useGridNavigation = ({
 }: useGridNavigationProps) => {
   const visibleColumns = useGridTemplate(containerRef, "columns");
 
-  const onKeyDown = React.useCallback((e: React.KeyboardEvent) => {
+  const onKeyDown = React.useCallback((e: KeyboardEvent) => {
+    // React Aria stops a key's propagation unless continuePropagation() is called, and the sheet owns Escape:
+    // it closes or leaves its subpanel. So Escape is passed on before the guards below, whose early
+    // returns (single column, no items, unknown value) would otherwise swallow it.
+    if (e.code === "Escape") {
+      if (onEscape) {
+        e.preventDefault();
+        onEscape();
+      } else {
+        e.continuePropagation();
+      }
+      return;
+    }
+
     const columns = visibleColumns || 1;
     if (columns <= 1 || !items.current?.length) return;
 
@@ -58,12 +73,6 @@ export const useGridNavigation = ({
         e.preventDefault();
         nextIdx = isRTL ? currentIdx - 1 : currentIdx + 1;
         break;
-      case "Escape":
-        if (onEscape) {
-          e.preventDefault();
-          onEscape();
-        }
-        return;
       default:
         return;
     }

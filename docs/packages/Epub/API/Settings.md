@@ -569,7 +569,8 @@ const { range, presets } = useEffectiveRange([0.5, 2], preferencesEditor?.fontSi
 Adds keyboard arrow-key navigation to a CSS grid of radio-like items, aware of the number of visible columns.
 
 ```typescript
-function useGridNavigation(props: useGridNavigationProps): { onKeyDown: React.KeyboardEventHandler }
+// KeyboardEvent from react-aria-components
+function useGridNavigation(props: useGridNavigationProps): { onKeyDown: (e: KeyboardEvent) => void }
 
 interface useGridNavigationProps {
   containerRef: React.RefObject<HTMLDivElement | null>;
@@ -586,6 +587,8 @@ interface useGridNavigationProps {
 - Arrow Up/Down move by one row (column count derived from `grid-template-columns`)
 - Arrow Left/Right move by one cell, direction-aware when `isRTL` is set
 - Items can be primitives or objects with a `value` property
+- Escape calls `onEscape` when set. Otherwise it is passed on to the sheet, which closes or leaves its subpanel
+- `onKeyDown` goes on React Aria components, such as `Radio`, which stop a key's propagation unless it is continued
 
 **Example:**
 ```typescript
