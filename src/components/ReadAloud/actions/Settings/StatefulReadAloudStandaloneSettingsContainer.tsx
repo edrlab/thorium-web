@@ -7,10 +7,17 @@ import { StatefulReadAloudSettingsPanel } from "./StatefulReadAloudSettingsConta
 import { useI18n } from "@/i18n/useI18n";
 import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
 
-// Titled as the audio player's settings
+// Titled and sized as the audio player's settings, opening from the header
 export const StatefulReadAloudStandaloneSettingsContainer = (props: StatefulActionContainerProps) => {
   const { t } = useI18n();
   const { preferences } = useReadAloudPreferences();
 
-  return <StatefulReadAloudSettingsPanel { ...props } order={ preferences.standalone.settings.order } heading={ t("reader.playback.preferences.audio.title") } />;
+  return (
+    <StatefulReadAloudSettingsPanel
+      { ...props }
+      order={ preferences.standalone.settings.order }
+      heading={ t("reader.playback.preferences.audio.title") }
+      uniformPanelHeight={ false }
+    />
+  );
 };

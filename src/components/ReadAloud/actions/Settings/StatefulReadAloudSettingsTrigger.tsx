@@ -23,7 +23,9 @@ export const StatefulReadAloudSettingsTrigger = ({ ref, variant }: StatefulActio
   const { actionsKeys } = useActionsPreferences();
   // Standalone's are titled as the audio player's
   const isStandalone = useContext(ThReadAloudStandaloneContext);
-  const label = isStandalone ? t("reader.playback.preferences.audio.title") : t("reader.playback.preferences.readAloud.title");
+  const label = isStandalone
+    ? t("reader.playback.preferences.audio.title")
+    : t("reader.playback.preferences.readAloud.title");
 
   const shortcut = actionsKeys[ThReadAloudActionKeys.settings]?.shortcut;
 

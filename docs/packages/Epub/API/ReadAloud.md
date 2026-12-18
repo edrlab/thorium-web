@@ -202,7 +202,7 @@ The read-aloud settings.
 
 ### StatefulReadAloudStandaloneSettingsContainer
 
-Standalone’s settings, as `StatefulReadAloudSettingsContainer` with the settings in `standalone.settings.order`, titled as the audio player’s settings.
+Standalone’s settings, as `StatefulReadAloudSettingsContainer` with the settings in `standalone.settings.order`, titled as the audio player’s settings. As they open from the header, subpanels take their own height.
 
 ## Settings Components
 

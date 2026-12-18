@@ -38,11 +38,29 @@ export const StatefulReadAloudSettingsContainer = (props: StatefulActionContaine
   const { t } = useI18n();
   const { preferences } = useReadAloudPreferences();
 
-  return <StatefulReadAloudSettingsPanel { ...props } order={ preferences.settings.order } heading={ t("reader.playback.preferences.readAloud.title") } />;
+  return (
+    <StatefulReadAloudSettingsPanel
+      { ...props }
+      order={ preferences.settings.order }
+      heading={ t("reader.playback.preferences.readAloud.title") }
+      uniformPanelHeight
+    />
+  );
 };
 
-// The settings of `order`, with the groups' subpanels, under `heading`
-export const StatefulReadAloudSettingsPanel = ({ triggerRef, placement = "top", order, heading }: StatefulActionContainerProps & { order: string[]; heading: string }) => {
+// The settings of `order`, with the groups' subpanels, under `heading`.
+// `uniformPanelHeight` keeps the header in place when the sheet grows away from it, as in popovers opening upwards from the players.
+export const StatefulReadAloudSettingsPanel = ({
+  triggerRef,
+  placement = "top",
+  order,
+  heading,
+  uniformPanelHeight
+}: StatefulActionContainerProps & {
+  order: string[];
+  heading: string;
+  uniformPanelHeight: boolean;
+}) => {
   const { preferences } = useReadAloudPreferences();
   const { t } = useI18n();
   const { settingsComponentsMap } = usePlugins();
@@ -195,7 +213,7 @@ export const StatefulReadAloudSettingsPanel = ({ triggerRef, placement = "top", 
         resetFocus: contains,
         scrollTopOnFocus: true,
         dismissEscapeKeyClose: contains !== ThReadAloudSettingsContainerKeys.initial,
-        uniformPanelHeight: true
+        uniformPanelHeight
       } }
     >
       { renderSettings() }

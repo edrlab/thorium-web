@@ -169,9 +169,17 @@ export const useReadAloudInit = ({
       : autoPause;
   const standaloneVerbosity = standalonePrefs.verbosity[verbosityKey === "fxl" ? "fxl" : "reflow"];
   // Read at load time, as the other settings
-  const standaloneRef = useRef({ autoPause: standaloneAutoPause, verbosity: standaloneVerbosity, interruptions: standalonePrefs.interruptions });
+  const standaloneRef = useRef({
+    autoPause: standaloneAutoPause,
+    verbosity: standaloneVerbosity,
+    interruptions: standalonePrefs.interruptions
+  });
   useEffect(() => {
-    standaloneRef.current = { autoPause: standaloneAutoPause, verbosity: standaloneVerbosity, interruptions: standalonePrefs.interruptions };
+    standaloneRef.current = {
+      autoPause: standaloneAutoPause,
+      verbosity: standaloneVerbosity,
+      interruptions: standalonePrefs.interruptions
+    };
   }, [standaloneAutoPause, standaloneVerbosity, standalonePrefs.interruptions]);
 
   const status = useAppSelector(state => state.readAloudPlayer.status);
@@ -215,7 +223,12 @@ export const useReadAloudInit = ({
     // Read at load time only: settings changes are submitted to the loaded navigator
     const { settings } = cache.current;
     const preferences = standalone
-      ? { ...settings, autoPause: standaloneRef.current.autoPause, verbosity: standaloneRef.current.verbosity, interruptions: standaloneRef.current.interruptions }
+      ? {
+          ...settings,
+          autoPause: standaloneRef.current.autoPause,
+          verbosity: standaloneRef.current.verbosity,
+          interruptions: standaloneRef.current.interruptions
+        }
       : settings;
 
     // Persisted with the player state, but only valid for the navigator they came from
