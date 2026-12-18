@@ -48,10 +48,10 @@ const {
 ```
 
 - `actionKey`: the action key of the current profile, e.g. `ThAudioActionKeys.volume` or `ThReadAloudActionKeys.volume`
-- `config`: the action’s preferences. The read-aloud sleep timer’s has no `"endOfResource"` and `"endOfFragment"` presets
+- `config`: the action’s preferences
 - `range`: the configured range, narrowed to the range the navigator supports
 - `duration`: the seconds the running sleep timer started with, to tell which preset is selected
-- `onTrackEnd`, `onFragmentEnd`: always `false` in read aloud, which has no track or fragment
+- `onTrackEnd`, `onFragmentEnd`: whether the end of resource or end of chapter preset is set
 
 ### useAutoPlaySetting
 

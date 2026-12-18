@@ -509,7 +509,7 @@ The `keys` object configures some of the settings.
 
 The range is limited to what the TS-Toolkit supports. `pauseDuration` is in milliseconds.
 
-`sleepTimer` configures the sleep timer action, like the [audio sleep timer](./audio/Settings.md#sleep-timer), with durations only: `"endOfResource"` and `"endOfFragment"` presets are ignored.
+`sleepTimer` configures the sleep timer action, like the [audio sleep timer](./audio/Settings.md#sleep-timer). Its `"endOfFragment"` and `"endOfResource"` presets pause as in the audio player: where the next button goes (see [Previous and Next Chapter](#previous-and-next-chapter)), or at the end of the resource. In a reader, they replace the auto pause setting until read aloud has paused there.
 
 For instance:
 

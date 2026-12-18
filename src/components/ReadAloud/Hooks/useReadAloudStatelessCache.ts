@@ -10,6 +10,8 @@ export interface ReadAloudStatelessCache {
   settings: ReadAloudSettingsObject;
   voiceControls: ReadAloudVoiceControls;
   publicationLanguage: string | undefined;
+  sleepTimerOnTrackEnd: boolean;
+  sleepTimerOnFragmentEnd: boolean;
 }
 
 export const useReadAloudStatelessCache = (
@@ -32,7 +34,9 @@ export const useReadAloudStatelessCache = (
   classNames: boolean | null,
   enableMediaSession: boolean | null,
   voiceControls: ReadAloudVoiceControls,
-  publicationLanguage: string | undefined
+  publicationLanguage: string | undefined,
+  sleepTimerOnTrackEnd: boolean,
+  sleepTimerOnFragmentEnd: boolean
 ) => {
   const settingsCache = useReadAloudSettingsCache(
     format,
@@ -59,12 +63,16 @@ export const useReadAloudStatelessCache = (
     settings: settingsCache.current.settings,
     voiceControls,
     publicationLanguage,
+    sleepTimerOnTrackEnd,
+    sleepTimerOnFragmentEnd
   });
 
   // Update cache synchronously on every render to ensure fresh values
   cache.current.settings = settingsCache.current.settings;
   cache.current.voiceControls = voiceControls;
   cache.current.publicationLanguage = publicationLanguage;
+  cache.current.sleepTimerOnTrackEnd = sleepTimerOnTrackEnd;
+  cache.current.sleepTimerOnFragmentEnd = sleepTimerOnFragmentEnd;
 
   return cache;
 };

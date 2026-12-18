@@ -8,6 +8,8 @@ import { RemotePlaybackState } from "./playerReducer";
 export interface ReadAloudSleepTimerState {
   remainingSeconds: number | null;
   duration: number | null;
+  onTrackEnd: boolean;
+  onFragmentEnd: boolean;
 }
 
 export interface ReadAloudMetadata {
@@ -76,7 +78,7 @@ const initialState: ReadAloudPlayerReducerState = {
   voiceControls: { boundary: true, speed: true, pitch: true },
   navigatorVoice: null,
   anyVoiceHasBoundaries: null,
-  sleepTimer: { remainingSeconds: null, duration: null },
+  sleepTimer: { remainingSeconds: null, duration: null, onTrackEnd: false, onFragmentEnd: false },
   settingsContainer: ThReadAloudSettingsContainerKeys.initial,
   navigation: emptyNavigation,
   remotePlaybackState: null

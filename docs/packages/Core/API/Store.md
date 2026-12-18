@@ -202,7 +202,7 @@ interface ReadAloudPlayerReducerState {
   voiceControls: ReadAloudVoiceControls;
   navigatorVoice: ReadAloudSettings["voice"]; // The navigator's voice for each language, picked when none is stored
   anyVoiceHasBoundaries: boolean | null; // Any voice for the publication's language reports word boundaries, null until known
-  sleepTimer: { remainingSeconds: number | null; duration: number | null };
+  sleepTimer: { remainingSeconds: number | null; duration: number | null; onTrackEnd: boolean; onFragmentEnd: boolean };
   settingsContainer: ThReadAloudSettingsContainerKeys;
 }
 ```

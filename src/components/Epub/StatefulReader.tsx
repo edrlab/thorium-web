@@ -598,7 +598,7 @@ const StatefulReaderInner = ({ publication, localDataKey, positionStorage, readA
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
-  useReadAloudInit({ navigatorReady, standalone: false, config: readAloud, getNavigator: epubNavigator.getInstance });
+  useReadAloudInit({ navigatorReady, config: readAloud, getNavigator: epubNavigator.getInstance });
   useReadAloudMetadata(publication);
 
   const applyConstraint = useCallback(async (value: number) => {

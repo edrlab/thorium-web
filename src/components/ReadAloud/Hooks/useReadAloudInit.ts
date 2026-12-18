@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useContext, useEffect, useMemo, useRef } from "react";
 
 import { Link, Locator, Publication, TimelineItem } from "@readium/shared";
 import {
@@ -10,6 +10,7 @@ import {
   MediaOverlays,
   PublicationGuidedNavigationProvider,
   ReadAloudListeners,
+  ReadAloudState,
   ReadiumSpeechPlaybackEngine,
   ReadiumSpeechVoice
 } from "@readium/navigator";
@@ -18,6 +19,7 @@ import { ReadAloudConfig } from "@/components/Reader/StatefulReaderWrapper";
 
 import { ReadAloudNavigatorLoadProps, useReadAloudNavigator } from "@/core/Hooks/ReadAloud/useReadAloudNavigator";
 import { useReadAloudPreferences } from "@/preferences/hooks/useReadAloudPreferences";
+import { ThReadAloudStandaloneContext } from "@/preferences/ThReadAloudStandaloneContext";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import {
@@ -30,6 +32,7 @@ import {
   setReadAloudNavigation,
   setReadAloudRemotePlaybackState,
   setReadAloudNavigatorVoice,
+  setReadAloudSleepTimer,
   setReadAloudStatus,
   setReadAloudVoiceControls,
   setReadAloudWaiting
@@ -74,16 +77,15 @@ const navigationOf = (publication: Publication, item: TimelineItem | undefined):
 
 interface UseReadAloudInitProps {
   navigatorReady: boolean;
-  // The standalone player pauses as the audio player does, and reads what its own verbosity and interruptions set
-  standalone: boolean;
   config?: ReadAloudConfig;
   getNavigator: () => ReadAloudNavigatorLoadProps["navigator"] | null;
   positionChanged?: (locator: Locator) => void;
 }
 
+// Other profiles set their navigator's listeners in their Stateful component. Read aloud's navigator is loaded by three hosts,
+// the EPUB and WebPub readers and standalone, so loading it and its listeners live here. Standalone's differences come from ThReadAloudStandaloneContext.
 export const useReadAloudInit = ({
   navigatorReady,
-  standalone,
   config,
   getNavigator,
   positionChanged
@@ -104,6 +106,8 @@ export const useReadAloudInit = ({
   const pauseDuration = useAppSelector(state => state.readAloudSettings.pauseDuration);
   const autoPause = useAppSelector(state => state.readAloudSettings.autoPause);
   const autoPlay = useAppSelector(state => state.readAloudSettings.autoPlay);
+  const sleepOnTrackEnd = useAppSelector(state => state.readAloudPlayer.sleepTimer.onTrackEnd);
+  const sleepOnFragmentEnd = useAppSelector(state => state.readAloudPlayer.sleepTimer.onFragmentEnd);
   const rate = useAppSelector(state => state.readAloudSettings.rate);
   const pitch = useAppSelector(state => state.readAloudSettings.pitch);
   const volume = useAppSelector(state => state.readAloudSettings.volume);
@@ -140,18 +144,29 @@ export const useReadAloudInit = ({
     classNames,
     enableMediaSession,
     voiceControls,
-    publicationLanguage
+    publicationLanguage,
+    sleepOnTrackEnd,
+    sleepOnFragmentEnd
   );
   const { generateFromMarkup, detachable, readFromPointer, startInViewport, keepAwake, affordances, standalone: standalonePrefs } = useReadAloudPreferences().preferences;
 
   const { ReadAloudNavigatorLoad, ReadAloudNavigatorDestroy, isLoaded, isDetachable, getVoices, getSetting, submitPreferences } = useReadAloudNavigator();
 
+  // Standalone has no settings for these: it pauses as the audio player does, and reads what its own verbosity and interruptions set
+  const standalone = useContext(ThReadAloudStandaloneContext);
   const standaloneAutoPause = getPlaybackAutoPause({
     autoPlay,
     nextAffordance: affordances.next,
-    sleepOnFragmentEnd: false,
-    sleepOnTrackEnd: false
+    sleepOnFragmentEnd,
+    sleepOnTrackEnd
   });
+  // In a reader, a sleep timer end preset replaces the auto pause setting until it has paused there
+  const hasSleepTimerEnd = sleepOnFragmentEnd || sleepOnTrackEnd;
+  const playerAutoPause = standalone
+    ? standaloneAutoPause
+    : hasSleepTimerEnd
+      ? getPlaybackAutoPause({ autoPlay: true, nextAffordance: affordances.next, sleepOnFragmentEnd, sleepOnTrackEnd })
+      : autoPause;
   const standaloneVerbosity = standalonePrefs.verbosity[verbosityKey === "fxl" ? "fxl" : "reflow"];
   // Read at load time, as the other settings
   const standaloneRef = useRef({ autoPause: standaloneAutoPause, verbosity: standaloneVerbosity, interruptions: standalonePrefs.interruptions });
@@ -186,9 +201,10 @@ export const useReadAloudInit = ({
     if (!standalone) applyLayout();
   }, [standalone, applyLayout]);
 
+  // Also after the auto pause setting is submitted, which a set end preset overrides
   useEffect(() => {
-    if (standalone && isLoaded) submitPreferences({ autoPause: standaloneAutoPause });
-  }, [standalone, isLoaded, standaloneAutoPause, submitPreferences]);
+    if (isLoaded) submitPreferences({ autoPause: playerAutoPause });
+  }, [isLoaded, playerAutoPause, autoPause, submitPreferences]);
 
   useEffect(() => {
     if (!navigatorReady || !isActive || !hasMetadata) return;
@@ -223,8 +239,39 @@ export const useReadAloudInit = ({
       }
     };
 
+    // The sleep timer's end presets end once the navigator pauses at the next item: before the item changes, or after it while the next resource loads
+    let navigatorState: ReadAloudState | null = null;
+    let navigation = emptyNavigation;
+    let crossed: "timelineItem" | "resource" | null = null;
+
+    const endSleepTimer = () => {
+      if (crossed === "resource" && cache.current.sleepTimerOnTrackEnd) dispatch(setReadAloudSleepTimer({ onTrackEnd: false }));
+      if (cache.current.sleepTimerOnFragmentEnd) dispatch(setReadAloudSleepTimer({ onFragmentEnd: false }));
+      crossed = null;
+    };
+
+    const followSleepTimerState = (state: ReadAloudState) => {
+      navigatorState = state;
+      if (crossed && state === "paused") endSleepTimer();
+      if (state === "playing") crossed = null;
+    };
+
+    const followSleepTimerItem = (item: TimelineItem | undefined, next: ReadAloudNavigationState) => {
+      const href = item ? navigator.publication.timeline.linkFor(item)?.href : undefined;
+      if (href && navigatorState !== "playing") {
+        if (navigation.adjacentReadingOrderItems.next?.href === href.split("#")[0]) {
+          crossed = "resource";
+        } else if (navigation.adjacentTimelineItems.next?.href === href) {
+          crossed = "timelineItem";
+        }
+        if (crossed && navigatorState === "paused") endSleepTimer();
+      }
+      navigation = next;
+    };
+
     const listeners: ReadAloudListeners = {
       stateChanged: (state) => {
+        followSleepTimerState(state);
         dispatch(setReadAloudStatus(state));
         // The toolkit only locks navigation in the content, the app's own navigation is locked with this
         dispatch(setReadAloudNavigationLocked(!isDetachable() && (state === "playing" || state === "loading")));
@@ -234,7 +281,11 @@ export const useReadAloudInit = ({
         const locator = utterance.locators[0];
         if (locator) positionChanged?.(locator);
       },
-      timelineItemChanged: (item) => dispatch(setReadAloudNavigation(navigationOf(navigator.publication, item))),
+      timelineItemChanged: (item) => {
+        const next = navigationOf(navigator.publication, item);
+        followSleepTimerItem(item, next);
+        dispatch(setReadAloudNavigation(next));
+      },
       waiting: (isWaiting) => dispatch(setReadAloudWaiting(isWaiting)),
       detachedChanged: (detached) => dispatch(setReadAloudDetached(detached)),
       // As in the audio player, AirPlay reports disconnections it never reconnects from

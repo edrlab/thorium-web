@@ -226,7 +226,7 @@ const StatefulReadAloudStandaloneInner = ({
     dispatch(setLoading(false));
   }, [setActive, dispatch]);
 
-  useReadAloudInit({ navigatorReady: true, standalone: true, config: readAloud, getNavigator, positionChanged });
+  useReadAloudInit({ navigatorReady: true, config: readAloud, getNavigator, positionChanged });
   useReadAloudMetadata(publication);
   useTocTreeBuilder(publication, true, getNavigatorTimeline);
 

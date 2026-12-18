@@ -190,7 +190,7 @@ interface Props<K extends CustomizableKeys = DefaultKeys> {
 
 ### ThReadAloudStandaloneContext
 
-`true` under standalone, which `StatefulReadAloudStandalone` provides. `useActionsPreferences` then adds the `standalone.actions` keys to the actions’ tokens, and `useSharedPreferences` gives the `standalone.theming.themes`, so that their shortcuts and tooltips stay out of a reader. Provide it when composing standalone from its components.
+`true` under standalone, which `StatefulReadAloudStandalone` provides. `useActionsPreferences` then adds the `standalone.actions` keys to the actions’ tokens, and `useSharedPreferences` gives the `standalone.theming.themes`, so that their shortcuts and tooltips stay out of a reader. `useReadAloudInit` then reads and pauses as standalone does. Provide it when composing standalone from its components.
 
 Without `initialPreferences`, it uses `defaultReadAloudPreferences`.
 

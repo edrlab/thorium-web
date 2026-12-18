@@ -144,6 +144,7 @@ Trigger and container of the `ThReadAloudActionKeys.sleepTimer` action. They ren
 
 **Features:**
 - Render a preset list or duration fields based on `settings.keys.sleepTimer.variant`
+- Pause at the end of the chapter or resource with the `"endOfFragment"` and `"endOfResource"` presets, which end once read aloud has paused there
 - Show the remaining time as a badge on the button while the timer runs
 - Pause read aloud when the timer expires; the countdown runs only while it is playing
 - Disabled until read aloud has loaded, and while it is loading
@@ -312,7 +313,9 @@ function useReadAloudInit(props: {
 - Keeps `readAloudPlayer.navigation` on the text being read: its chapter, TOC entry and adjacent timeline and reading order items, and while idle those of the navigator’s position, which reading starts from
 - Runs the sleep timer countdown
 - Recolors the highlight when the reading theme changes
-- Resolves the auto pause of the prosody preset against the layout, pausing after each sentence outside fixed layout
+- In a reader, resolves the auto pause of the prosody preset against the layout, pausing after each sentence outside fixed layout
+- Pauses where the sleep timer’s end presets set, in a reader in place of the auto pause setting, and ends them once paused there
+- Under `ThReadAloudStandaloneContext`, reads with `standalone.verbosity` and `standalone.interruptions`, and pauses as the audio player does, from auto play
 - Deactivates read aloud when the reader unmounts
 
 ### useReadAloudMetadata
