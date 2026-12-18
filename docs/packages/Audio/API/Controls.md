@@ -164,9 +164,9 @@ Sleep timer button with preset or custom duration modes. Shows a remaining-time 
 Supports both duration-based presets (15, 30, 45, 60, 90 minutes) and content-based presets:
 
 - **endOfResource**: Pause at the end of the current track/resource
-- **endOfFragment**: Pause at the end of the current fragment when using timeline or toc affordances
+- **endOfFragment**: Pause at the end of the current fragment
 
-When `endOfFragment` is selected, the player monitors timeline changes and pauses playback when reaching the next fragment. This works in conjunction with the `affordances.next` preference setting - when set to `"timeline"` or `"toc"`, fragment-based pausing is enabled.
+Both pause through the navigator's `autoPause` preference, and are cleared once they have paused playback. `endOfFragment` pauses at the next timeline item when `affordances.next` is `"timeline"` or `"toc"`, and at the end of the track with `"readingOrder"`.
 
 They render the shared `StatefulSleepTimerTrigger` and `StatefulSleepTimerContainer` with the audio classes (`.thorium_web_sleepTimer_*`), and take the plugin’s `StatefulActionTriggerProps` and `StatefulActionContainerProps`.
 

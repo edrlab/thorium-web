@@ -41,7 +41,6 @@ const SETTINGS_KEY_TO_PREFERENCE = {
     [ThSettingsKeys.theme]: "theme",
   },
   audio: {
-    [ThAudioKeys.autoPlay]: "autoPlay",
     [ThAudioKeys.playbackRate]: "playbackRate",
     [ThAudioKeys.skipBackwardInterval]: "skipBackwardInterval",
     [ThAudioKeys.skipForwardInterval]: "skipForwardInterval",

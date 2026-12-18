@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState, useMemo, useCallback, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useMemo, useCallback, useRef } from "react";
 
 import audioLayoutStyles from "./assets/styles/thorium-web.audio.app.module.css";
 import audioStyles from "./assets/styles/thorium-web.audioPlayer.module.css";
@@ -39,6 +39,7 @@ import { useAudioPlayerInit } from "./Hooks/useAudioPlayerInit";
 import { useAudioKeyboardPeripherals } from "./Hooks/useAudioKeyboardPeripherals";
 import { useFocusedDockableKey } from "../Docking/hooks/useFocusedDockableKey";
 import { useSleepTimerCountdown } from "../Playback/actions/SleepTimer/hooks/useSleepTimerCountdown";
+import { getPlaybackAutoPause } from "../Playback/helpers/getPlaybackAutoPause";
 
 import { useAppSelector, useAppDispatch } from "@/lib/hooks";
 import {
@@ -164,7 +165,7 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
   const getFocusedDockableKey = useFocusedDockableKey();
 
   const audioNavigator = useAudioNavigator();
-  const { canGoBackward, canGoForward, isTrackStart, isTrackEnd, submitPreferences, pause, isPlaying, timeline: getNavigatorTimeline } = audioNavigator;
+  const { canGoBackward, canGoForward, isTrackStart, isTrackEnd, submitPreferences, isPlaying, timeline: getNavigatorTimeline } = audioNavigator;
 
   useSleepTimerCountdown();
 
@@ -183,31 +184,6 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
     updateAdjacentItems(item);
     updateCurrentTocEntry(item);
   }, [updateAdjacentItems, updateCurrentTocEntry]);
-
-  // Callback to check if affordance is timeline or toc (fragment-based)
-  const isFragmentAffordance = useCallback((affordance: string) => {
-    return affordance === "timeline" || affordance === "toc";
-  }, []);
-
-  // Callback to handle sleep timer endOfFragment logic
-  const handleSleepTimerEndOfFragment = useCallback((isTransitionToNext: boolean) => {
-    if (!cache.current.sleepTimerOnFragmentEnd || !isTransitionToNext) return;
-    
-    const nextAffordance = preferences.affordances.next;
-    if (isFragmentAffordance(nextAffordance)) {
-      pause();
-      dispatch(setSleepTimerOnFragmentEnd(false));
-    }
-  }, [cache, preferences.affordances.next, isFragmentAffordance, pause, dispatch]);
-
-  // Callback to handle continuous play logic
-  const handleContinuousPlay = useCallback((isTransitionToNext: boolean) => {
-    if (!cache.current.settings.autoPlay && isTransitionToNext) {
-      if (isFragmentAffordance(preferences.affordances.next)) {
-        pause();
-      }
-    }
-  }, [cache, preferences.affordances.next, isFragmentAffordance, pause]);
 
   const listeners: AudioNavigatorListeners = useMemo(() => ({
     timelineItemChanged: (item: TimelineItem | undefined) => {
@@ -228,8 +204,10 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
       const isTransitionToNext = previousNextItem !== null &&
         previousNextItem.href === currentItemHref;
 
-      handleSleepTimerEndOfFragment(isTransitionToNext);
-      handleContinuousPlay(isTransitionToNext);
+      // The navigator paused there
+      if (isTransitionToNext && cache.current.sleepTimerOnFragmentEnd && !isPlaying()) {
+        dispatch(setSleepTimerOnFragmentEnd(false));
+      }
     },
     positionChanged: (locator) => {
       setLocalData(locator);
@@ -247,21 +225,13 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
       dispatch(setStalled(false));
       dispatch(setStatus(isPlaying() ? "playing" : "paused"));
     },
+    // Both presets stop playback here
     trackEnded: () => {
-      if (cache.current.sleepTimerOnTrackEnd) {
-        submitPreferences({ autoPlay: false });
-      }
-      if (cache.current.sleepTimerOnFragmentEnd) {
-        submitPreferences({ autoPlay: false });
-        dispatch(setSleepTimerOnFragmentEnd(false));
-      }
+      if (cache.current.sleepTimerOnTrackEnd) dispatch(setSleepTimerOnTrackEnd(false));
+      if (cache.current.sleepTimerOnFragmentEnd) dispatch(setSleepTimerOnFragmentEnd(false));
     },
     metadataLoaded: () => {},
     play: () => {
-      if (cache.current.sleepTimerOnTrackEnd) {
-        submitPreferences({ autoPlay: cache.current.settings.autoPlay });
-        dispatch(setSleepTimerOnTrackEnd(false));
-      }
       dispatch(setStatus("playing"));
     },
     pause: () => {
@@ -307,7 +277,7 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
       }
     },
     contextMenu: (_data: ContextMenuEvent) => {}
-  }), [setLocalData, canGoBackward, canGoForward, isTrackStart, isTrackEnd, isPlaying, dispatch, cache, submitPreferences, getNavigatorTimeline, handleTimelineNavigation, clearCurrentTocEntry, clearAdjacentItems, handleSleepTimerEndOfFragment, handleContinuousPlay, profile, getFocusedDockableKey]);
+  }), [setLocalData, canGoBackward, canGoForward, isTrackStart, isTrackEnd, isPlaying, dispatch, cache, getNavigatorTimeline, handleTimelineNavigation, clearCurrentTocEntry, clearAdjacentItems, profile, getFocusedDockableKey]);
 
   // getLocalData() returns a plain JSON.parse()'d object on cold load (not yet a real
   // Locator instance) — the navigator calls Timeline.locate() on this at startup, which
@@ -331,6 +301,17 @@ const StatefulPlayerInner = ({ publication, localDataKey, positionStorage, cover
   });
 
   useTocTreeBuilder(publication, navigatorReady, getNavigatorTimeline);
+
+  const autoPause = getPlaybackAutoPause({
+    autoPlay,
+    nextAffordance: preferences.affordances.next,
+    sleepOnFragmentEnd,
+    sleepOnTrackEnd
+  });
+
+  useEffect(() => {
+    if (navigatorReady) submitPreferences({ autoPause });
+  }, [navigatorReady, autoPause, submitPreferences]);
 
   const { compact, expanded } = preferences.theming.layout;
 

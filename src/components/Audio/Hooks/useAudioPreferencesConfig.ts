@@ -5,15 +5,20 @@ import { useMemo } from "react";
 import { ThAudioPreferences } from "@/preferences/audioPreferences";
 import { ThAudioKeys } from "@/preferences/models/audio";
 import { AudioSettings } from "@/core/Hooks/Audio/useAudioSettingsCache";
+import { getPlaybackAutoPause } from "../../Playback/helpers/getPlaybackAutoPause";
 
 interface UseAudioPreferencesConfigProps {
   settings: AudioSettings;
   preferences: ThAudioPreferences;
+  sleepOnFragmentEnd: boolean;
+  sleepOnTrackEnd: boolean;
 }
 
 export const useAudioPreferencesConfig = ({
   settings,
   preferences,
+  sleepOnFragmentEnd,
+  sleepOnTrackEnd,
 }: UseAudioPreferencesConfigProps) => {
   const audioPreferences = useMemo(() => {
     const isSkipIntervalMode = ThAudioKeys.skipInterval in preferences.settings.keys;
@@ -24,10 +29,15 @@ export const useAudioPreferencesConfig = ({
       skipBackwardInterval: isSkipIntervalMode ? settings.skipInterval : settings.skipBackwardInterval,
       skipForwardInterval: isSkipIntervalMode ? settings.skipInterval : settings.skipForwardInterval,
       pollInterval: settings.pollInterval,
-      autoPlay: settings.autoPlay,
+      autoPause: getPlaybackAutoPause({
+        autoPlay: settings.autoPlay,
+        nextAffordance: preferences.affordances.next,
+        sleepOnFragmentEnd,
+        sleepOnTrackEnd
+      }),
       enableMediaSession: settings.enableMediaSession,
     };
-  }, [settings, preferences.settings.keys]);
+  }, [settings, preferences.settings.keys, preferences.affordances.next, sleepOnFragmentEnd, sleepOnTrackEnd]);
 
   const audioDefaults = useMemo(() => {
     return {
@@ -37,7 +47,6 @@ export const useAudioPreferencesConfig = ({
       skipBackwardInterval: 10,
       skipForwardInterval: 10,
       pollInterval: 1000,
-      autoPlay: false,
       enableMediaSession: true,
     };
   }, []);

@@ -2,13 +2,9 @@
 
 import { useCallback } from "react";
 
-import { ThAudioKeys } from "@/preferences/models";
-import { getPreferenceKey } from "../../Settings/helpers/settingsKeyMapping";
-
 import { StatefulSwitch } from "../../Settings/StatefulSwitch";
 
 import { useI18n } from "@/i18n/useI18n";
-import { useNavigator } from "@/core/Navigator";
 
 import { useAppSelector, useAppDispatch } from "@/lib/hooks";
 import { setAutoPlay } from "@/lib/audioSettingsReducer";
@@ -24,15 +20,11 @@ export const StatefulAudioAutoPlay = ({
 
   const autoPlay = useAppSelector(state => state.audioSettings.autoPlay);
   const dispatch = useAppDispatch();
-  const { submitPreferences, getSetting } = useNavigator().media;
 
-  const prefKey = getPreferenceKey(ThAudioKeys.autoPlay, "audio");
-
-  const updatePreference = useCallback(async (isSelected: boolean) => {
-    await submitPreferences({ [prefKey]: isSelected });
-    const effectiveAutoPlay = getSetting(prefKey);
-    dispatch(setAutoPlay(effectiveAutoPlay));
-  }, [prefKey, submitPreferences, getSetting, dispatch]);
+  // The player turns it into where the navigator pauses
+  const updatePreference = useCallback((isSelected: boolean) => {
+    dispatch(setAutoPlay(isSelected));
+  }, [dispatch]);
 
   return (
     <StatefulSwitch

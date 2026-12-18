@@ -44,6 +44,8 @@ export const useAudioPlayerInit = ({
   const { audioPreferences, audioDefaults } = useAudioPreferencesConfig({
     settings: cache.current.settings,
     preferences,
+    sleepOnFragmentEnd: cache.current.sleepTimerOnFragmentEnd,
+    sleepOnTrackEnd: cache.current.sleepTimerOnTrackEnd,
   });
 
   const handleCleanup = useCallback(() => {
