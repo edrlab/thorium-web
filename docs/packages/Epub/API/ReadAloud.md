@@ -214,7 +214,7 @@ A dropdown of the voices for the publication’s main language, or its language 
 
 ### StatefulReadAloudAdditionalVoices
 
-A dropdown of voices for each language the publication declares besides its main one, or nothing when it declares only one.
+A dropdown of voices for each language the publication declares besides its main one, or nothing when it declares only one. They are disabled while media overlays are read.
 
 ### StatefulReadAloudLanguageVoice
 
@@ -226,7 +226,7 @@ Range settings, rendered according to their `variant` in `settings.keys`. Their 
 
 ### StatefulReadAloudAutoPause, StatefulReadAloudLanguage
 
-Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing after each page in scroll mode.
+Dropdowns of the values supported by the TS-Toolkit. Auto pause disables pausing after each page in scroll mode. Language, which switches voices for passages in other languages, is disabled while media overlays are read.
 
 ### StatefulReadAloudAutoPlay
 
@@ -234,7 +234,7 @@ Standalone’s toggle for continuous play, as the audio player’s. It renders t
 
 ### StatefulReadAloudLanguageOverride
 
-A dropdown of the languages the TS-Toolkit’s `getLanguages()` lists, after the publication’s declared language. Picking one corrects the publication’s language: the voices listed, and the language its content is spoken in, follow it.
+A dropdown of the languages the TS-Toolkit’s `getLanguages()` lists, after the publication’s declared language. Picking one corrects the publication’s language: the voices listed, and the language its content is spoken in, follow it. It is disabled while media overlays are read, as they are recorded in their own language.
 
 ### StatefulReadAloudVerbosity
 

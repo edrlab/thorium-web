@@ -100,13 +100,16 @@ export const StatefulReadAloudLanguageVoice = ({ standalone = true, language, la
 
   const mediaOverlayLabel = t("reader.playback.preferences.readAloud.voice.prerecorded");
 
+  // Only the main language offers media overlays, which don't use the voices of other languages
+  const isDisabled = !readAloud || (!offersMediaOverlay && (voiceGroups.length === 0 || mediaOverlay.isActive));
+
   return (
     <StatefulDropdown
       standalone={ standalone }
       label={ label }
       selectedKey={ selectedKey }
       onSelectionChange={ updatePreference }
-      isDisabled={ !readAloud || (voiceGroups.length === 0 && !offersMediaOverlay) }
+      isDisabled={ isDisabled }
       compounds={ {
         listbox: (
           <ListBox className={ settingsStyles.dropdownListbox }>
